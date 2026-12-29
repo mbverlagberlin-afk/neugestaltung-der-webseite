@@ -1,0 +1,81 @@
+diff -ruN alt/app/build.gradle neu/app/build.gradle
+--- alt/app/build.gradle	2026-12-29 08:02:34.972723460 +0000
++++ neu/app/build.gradle	2026-12-29 08:02:34.980891141 +0000
+@@ -4,7 +4,7 @@
+ def schluessel = System.getenv('HDA_KEYSTORE')
+ // Nur für Tests: andere Adressen und Version (-Pseite=... -Pupdate=http://10.0.2.2:8000/version.json -Pnummer=1)
+ def testUpdate = findProperty('update')
+-def version = '1.1.0'
++def version = '1.2.0'
+ 
+ android {
+     namespace 'de.onemultimedia.holdirnews'
+@@ -13,7 +13,7 @@
+         applicationId 'de.onemultimedia.holdirnews'
+         minSdk 26
+         targetSdk 36
+-        versionCode((findProperty('nummer') ?: 10100) as int)
++        versionCode((findProperty('nummer') ?: 10200) as int)
+         versionName version
+         buildConfigField 'String', 'UPDATE', "\"${testUpdate ?: 'https://raw.githubusercontent.com/mbverlagberlin-afk/eigener-app-store-auf-webseite/main/news/update/version.json'}\""
+         buildConfigField 'String', 'NEUES', "\"${testUpdate ? testUpdate.replace('version.json', 'neu.json') : 'https://oneberlinmedia.de/wp-json/holdirnews/v1/neu'}\""
+diff -ruN alt/app/src/main/java/de/onemultimedia/holdirnews/MainActivity.java neu/app/src/main/java/de/onemultimedia/holdirnews/MainActivity.java
+--- alt/app/src/main/java/de/onemultimedia/holdirnews/MainActivity.java	2026-12-29 08:02:34.972848398 +0000
++++ neu/app/src/main/java/de/onemultimedia/holdirnews/MainActivity.java	2026-12-29 08:02:34.975054736 +0000
+@@ -71,7 +71,7 @@
+         ImageView symbol = new ImageView(this);
+         symbol.setImageResource(R.drawable.symbol);
+         kopf.addView(symbol, new LinearLayout.LayoutParams(dp(32), dp(32)));
+-        TextView name = text("HolDirNews", 20, true, R.color.text);
++        TextView name = text("OneBerlin News", 20, true, R.color.text);
+         name.setLetterSpacing(-.03f);
+         name.setPadding(dp(10), 0, 0, 0);
+         kopf.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+diff -ruN alt/app/src/main/res/drawable/icon_vorn.xml neu/app/src/main/res/drawable/icon_vorn.xml
+--- alt/app/src/main/res/drawable/icon_vorn.xml	2026-12-29 08:02:34.973063071 +0000
++++ neu/app/src/main/res/drawable/icon_vorn.xml	1970-01-01 00:00:00.000000000 +0000
+@@ -1,9 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="864" android:viewportHeight="864">
+-    <group android:translateX="176" android:translateY="176">
+-        <path android:fillColor="#FFFFFF" android:pathData="M118,96h218a34,34 0 0 1 34,34v52h28a34,34 0 0 1 34,34v144a56,56 0 0 1 -56,56H130a46,46 0 0 1 -46,-46V130a34,34 0 0 1 34,-34Z" />
+-        <path android:strokeColor="#D3091C" android:strokeWidth="22" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M370,182v176" />
+-        <path android:strokeColor="#D3091C" android:strokeWidth="32" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M134,156h186" />
+-        <path android:strokeColor="#D3091C" android:strokeWidth="40" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M227,214v134M173,296l54,54 54,-54" />
+-    </group>
+-</vector>
+diff -ruN alt/app/src/main/res/drawable/symbol.xml neu/app/src/main/res/drawable/symbol.xml
+--- alt/app/src/main/res/drawable/symbol.xml	2026-12-29 08:02:34.973072675 +0000
++++ neu/app/src/main/res/drawable/symbol.xml	1970-01-01 00:00:00.000000000 +0000
+@@ -1,8 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="32dp" android:height="32dp" android:viewportWidth="512" android:viewportHeight="512">
+-    <path android:fillColor="#D3091C" android:pathData="M116,0h280a116,116 0 0 1 116,116v280a116,116 0 0 1 -116,116h-280a116,116 0 0 1 -116,-116v-280a116,116 0 0 1 116,-116z" />
+-    <path android:fillColor="#FFFFFF" android:pathData="M118,96h218a34,34 0 0 1 34,34v52h28a34,34 0 0 1 34,34v144a56,56 0 0 1 -56,56H130a46,46 0 0 1 -46,-46V130a34,34 0 0 1 34,-34Z" />
+-    <path android:strokeColor="#D3091C" android:strokeWidth="22" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M370,182v176" />
+-    <path android:strokeColor="#D3091C" android:strokeWidth="32" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M134,156h186" />
+-    <path android:strokeColor="#D3091C" android:strokeWidth="40" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M227,214v134M173,296l54,54 54,-54" />
+-</vector>
+diff -ruN alt/app/src/main/res/mipmap-anydpi/ic_launcher.xml neu/app/src/main/res/mipmap-anydpi/ic_launcher.xml
+--- alt/app/src/main/res/mipmap-anydpi/ic_launcher.xml	2026-12-29 08:02:34.973240053 +0000
++++ neu/app/src/main/res/mipmap-anydpi/ic_launcher.xml	2026-12-29 08:02:34.985492735 +0000
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+-    <background android:drawable="@color/rot" />
++    <background android:drawable="@android:color/black" />
+     <foreground android:drawable="@drawable/icon_vorn" />
+-    <monochrome android:drawable="@drawable/icon_vorn" />
++    <monochrome android:drawable="@drawable/icon_einfarbig" />
+ </adaptive-icon>
+diff -ruN alt/app/src/main/res/values/werte.xml neu/app/src/main/res/values/werte.xml
+--- alt/app/src/main/res/values/werte.xml	2026-12-29 08:02:34.973292700 +0000
++++ neu/app/src/main/res/values/werte.xml	2026-12-29 08:02:34.977608395 +0000
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">HolDirNews</string>
++    <string name="app_name">OneBerlin News</string>
+     <color name="rot">#D3091C</color>
+     <color name="gelb">#FFC629</color>
+     <color name="text">#1C1413</color>

@@ -11,7 +11,7 @@
 header.wp-block-template-part,.ogs-header{margin-bottom:0!important}
 /* Kopf */
 .hdn-oben{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 0}.hdn .hdn-datum{font-size:14px;font-weight:600}
-.hdn-kopf h1{line-height:0}.hdn-logo img{width:228px}.hdn-kopf.gross .hdn-oben{padding:20px 0 18px}.hdn-kopf.gross .hdn-logo img{width:340px}
+.hdn-kopf h1{line-height:0}.hdn-logo img{width:96px;height:auto}.hdn-kopf.gross .hdn-oben{padding:20px 0 18px}.hdn-kopf.gross .hdn-logo img{width:150px}
 .hdn form.hdn-suche{justify-self:end;display:flex;width:210px;margin:0;border-bottom:2px solid #111}.hdn .hdn-suche input{flex:1;width:100%;height:44px;border:0;background:none;padding:0;font:16px Inter,sans-serif;color:#111;box-shadow:none;border-radius:0}.hdn .hdn-suche button{width:44px;height:44px;border:0;background:none;color:#111;padding:12px;cursor:pointer}
 .hdn-kopf nav{background:#d3091c}.hdn-kopf nav a:first-child{margin-left:auto}.hdn-kopf nav a:last-child{margin-right:auto}.hdn-kopf nav .hdn-w{display:flex;overflow-x:auto;scrollbar-width:none}.hdn-kopf nav .hdn-w::-webkit-scrollbar{display:none}
 .hdn .hdn-kopf nav a,.hdn-kopf nav a{color:#fff;font-weight:800;text-transform:uppercase;font-size:15px;text-decoration:none;white-space:nowrap;flex:none;padding:14px 16px}.hdn-kopf nav a:hover{background:#a80616}.hdn-kopf nav a[aria-current]{background:#111}
@@ -60,9 +60,9 @@ header.wp-block-template-part,.ogs-header{margin-bottom:0!important}
 .hdn-mehr{padding-bottom:56px}
 .hdn-kopf+.ar .ar-bar,.hdn-kopf~.ar .ar-bar{display:none}.hdn-kopf~.ar h1,.hdn-kopf~.ar h2,.hdn-kopf~.ar p,.hdn-kopf~.ar .ar-lead{font-family:HDNSerif,Georgia,serif}.hdn-kopf~.ar h1,.hdn-kopf~.ar h2{font-weight:700}
 
-@media(max-width:900px){.hdn-kopf.gross .hdn-logo img{width:260px}.hdn-eins{grid-template-columns:minmax(0,1fr)}.hdn-drei{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hdn-kopf.gross .hdn-logo img{width:130px}.hdn-eins{grid-template-columns:minmax(0,1fr)}.hdn-drei{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
-.hdn-oben,.hdn-kopf.gross .hdn-oben{display:block;padding:12px 0}.hdn .hdn-datum{margin-bottom:8px}.hdn-logo img,.hdn-kopf.gross .hdn-logo img{width:230px}.hdn form.hdn-suche{width:100%;margin-top:6px;border-bottom-width:1px}
+.hdn-oben,.hdn-kopf.gross .hdn-oben{display:block;padding:12px 0}.hdn .hdn-datum{margin-bottom:8px}.hdn-logo img,.hdn-kopf.gross .hdn-logo img{width:104px}.hdn form.hdn-suche{width:100%;margin-top:6px;border-bottom-width:1px}
 .hdn-kopf nav .hdn-w{justify-content:flex-start;padding:0}.hdn-kopf nav a{padding:12px 12px}
 .hdn-eins{padding-top:0;gap:22px}.hdn-auf{margin:0 -16px}.hdn-aufmacher .hdn-t{margin:0;padding:16px 16px 18px}.hdn-aufmacher h2{font-size:30px}.hdn-aufmacher .hdn-x{font-size:16px}.hdn-aufmacher .hdn-bild.leer{min-height:200px}
 .hdn-links .hdn-a{grid-template-columns:112px minmax(0,1fr)}.hdn-links h3{font-size:17px}

@@ -118,7 +118,7 @@ function hdn_senden( WP_REST_Request $r ) {
 	if ( $mit_foto ) {
 		$foto = hdn_foto( $dateien['foto'], $id );
 		if ( is_wp_error( $foto ) ) { wp_delete_post( $id, true ); return $foto; }
-		wp_mail( get_option( 'admin_email' ), 'HolDirNews: neues Leserfoto ist online', "Von: $name\n\n$text\n\nAnsehen oder löschen: " . admin_url( 'edit.php?post_type=hdn_leserpost' ) );
+		wp_mail( get_option( 'admin_email' ), 'OneBerlin News: neues Leserfoto ist online', "Von: $name\n\n$text\n\nAnsehen oder löschen: " . admin_url( 'edit.php?post_type=hdn_leserpost' ) );
 	}
 	wp_publish_post( $id );
 	return array( 'ok' => true );
@@ -175,7 +175,7 @@ function hdn_melden( WP_REST_Request $r ) {
 	if ( $n >= ( 'post' === $art && has_post_thumbnail( $id ) ? 1 : 2 ) ) {
 		update_metadata( $art, $id, '_hdn_ausgeblendet', 1 );
 		if ( 'comment' === $art ) { wp_set_comment_status( $id, 'hold' ); } else { wp_update_post( array( 'ID' => $id, 'post_status' => 'pending' ) ); }
-		wp_mail( get_option( 'admin_email' ), 'HolDirNews: Leserbeitrag gemeldet und ausgeblendet', 'Bitte prüfen: ' . admin_url( 'comment' === $art ? 'edit-comments.php?comment_status=moderated' : 'edit.php?post_type=hdn_leserpost' ) );
+		wp_mail( get_option( 'admin_email' ), 'OneBerlin News: Leserbeitrag gemeldet und ausgeblendet', 'Bitte prüfen: ' . admin_url( 'comment' === $art ? 'edit-comments.php?comment_status=moderated' : 'edit.php?post_type=hdn_leserpost' ) );
 	}
 	return array( 'ok' => true );
 }
@@ -202,7 +202,7 @@ function hdn_formular( $post_id ) {
 		. '<div class="hdn-emojis" role="group" aria-label="Emoji einfügen">' . $emojis . '</div>'
 		. ( $post_id ? '' : '<label class="hdn-foto-wahl">Foto dazu (freiwillig)<input type="file" name="foto" accept="image/jpeg,image/png,image/webp"></label>' )
 		. '<input class="hdn-falle" name="webseite" tabindex="-1" autocomplete="off" aria-hidden="true">'
-		. '<label class="hdn-regeln"><input type="checkbox" name="regeln" value="1"> <span>Ich bleibe fair, ' . ( $post_id ? '' : 'das Foto ist von mir und abgebildete Personen sind einverstanden, ' ) . 'und mein Beitrag darf sofort mit meinem Namen auf HolDirNews erscheinen.'
+		. '<label class="hdn-regeln"><input type="checkbox" name="regeln" value="1"> <span>Ich bleibe fair, ' . ( $post_id ? '' : 'das Foto ist von mir und abgebildete Personen sind einverstanden, ' ) . 'und mein Beitrag darf sofort mit meinem Namen auf OneBerlin News erscheinen.'
 		. ( $datenschutz ? ' <a href="' . esc_url( $datenschutz ) . '">Datenschutz</a>' : '' ) . '</span></label>'
 		. '<button class="hdn-btn" type="submit">' . ( $post_id ? 'Kommentar posten' : 'Jetzt posten' ) . '</button><p class="hdn-status" role="status"></p></form>';
 }
