@@ -1,0 +1,10 @@
+/* Filmseite /medien/film/, Grundlage ist buecher.css */
+.bl .bl-kopf p{margin-top:8px;font-size:18px;color:#fff!important}.bl .bl-autor p a{color:#fff!important;text-decoration:underline}
+.fi .fi-w{padding-top:44px!important;padding-bottom:56px!important}html body main .bl.fi :is(.fi-w,.fi-band,.fi-profi) h2{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:#0F4C5C!important}
+.fi-z{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:64px;align-items:center;margin-top:28px}.fi-z+.fi-z{margin-top:56px;padding-top:56px;border-top:1px solid #cfdcd8}.fi-z.ohne{grid-template-columns:minmax(0,1fr)}.fi-c img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 14px 40px rgba(15,76,92,.28)}
+html body main .bl.fi h3{margin:14px 0 0;padding:0;font:700 clamp(32px,4.4vw,54px)/1.08 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#0F4C5C!important;overflow-wrap:break-word;text-align:left}.fi .bl-g{margin:0}.fi .fi-u{margin-top:8px;font-size:21px;font-weight:600}.fi .fi-i .bl-t{margin-top:18px;font-size:18px;line-height:1.6}html body main .bl.fi .fi-i .bl-btn{display:inline-flex;margin-top:26px}
+.fi-band{background:#E2ECE9;padding:40px 0}.fi :is(.fi-band,.fi-profi) p{margin-top:8px;max-width:68ch}
+.fi .fi-profi{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center;padding-top:44px!important;padding-bottom:44px!important}html body main .bl.fi .fi-profi .bl-btn{margin:0}
+@media(max-width:900px){.fi-z{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px}}
+@media(max-width:760px){.fi .fi-w{padding-top:28px!important;padding-bottom:40px!important}html body main .bl.fi :is(.fi-w,.fi-band,.fi-profi) h2{font-size:24px}.fi-z{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:20px}.fi-c{max-width:340px}.fi .fi-i .bl-t{font-size:17px}.fi .fi-profi{grid-template-columns:minmax(0,1fr)}html body main .bl.fi .fi-i .bl-btn{display:flex}}
+.fi .bl-kopf .hdm-w{grid-template-columns:minmax(0,1fr)}
