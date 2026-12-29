@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name: HolDirGebraucht
- * Description: Aussehen und Name des Marktplatzes HolDirGebraucht (/markt/), einfache Registrierung für Käufer und Verkäufer, Ansicht für die Android-App. Ergänzt „OneBerlin Markt“, das Anzeigen und Konten verwaltet.
- * Version: 1.1.0
+ * Plugin Name: OneBerlinNews Kleinanzeigen
+ * Description: Aussehen der Kleinanzeigen in OneBerlinNews (/markt/), einfache Registrierung für Käufer und Verkäufer, Ansicht für die Android-App. Ergänzt „OneBerlin Markt“, das Anzeigen und Konten verwaltet.
+ * Version: 1.1.1
  * Author: OneBerlinMedia
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const HDG_VERSION = '1.1.0';
+const HDG_VERSION = '1.1.1';
 
 /** Pfad der aufgerufenen Seite, ohne Fragezeichen-Teil. */
 function hdg_pfad() {
@@ -36,12 +36,12 @@ add_action( 'wp_head', function () {
 
 /** Kopfzeile mit Logo und Menü über jeder Marktplatz-Seite, auch über einzelnen Anzeigen. */
 function hdg_kopf() {
-	$punkte = array( '/markt/' => 'Anzeigen', '/markt/verkaufen/' => 'Verkaufen', '/markt/#app' => 'App', '/markt/meine-anzeigen/' => 'Meine Anzeigen' );
+	$punkte = array( '/markt/' => 'Anzeigen', '/markt/verkaufen/' => 'Verkaufen', '/markt/meine-anzeigen/' => 'Meine Anzeigen' );
 	$menue  = '';
 	foreach ( $punkte as $ziel => $name ) {
 		$menue .= '<a href="' . esc_url( $ziel ) . '"' . ( hdg_pfad() === $ziel ? ' aria-current="page"' : '' ) . '>' . esc_html( $name ) . '</a>';
 	}
-	return '<div class="hdg hdg-bar"><div class="hdg-w"><a class="hdg-logo" href="/markt/"><img src="' . esc_url( plugins_url( 'logo.png', __FILE__ ) ) . '" alt="HolDirGebraucht" width="236" height="38"></a><nav aria-label="HolDirGebraucht">' . $menue . '</nav></div></div>';
+	return '<div class="hdg hdg-bar"><div class="hdg-w"><nav aria-label="Kleinanzeigen">' . $menue . '</nav></div></div>';
 }
 add_filter( 'the_content', function ( $inhalt ) {
 	static $fertig = false;
@@ -55,7 +55,7 @@ add_filter( 'do_shortcode_tag', function ( $html, $tag ) {
 	if ( strpos( $tag, 'obm_' ) !== 0 || ! is_string( $html ) ) { return $html; }
 	$html = str_replace(
 		array( 'Der Gebrauchtmarkt vermittelt', 'OneOfferMarket' ),
-		array( 'HolDirGebraucht vermittelt', 'HolDirGebraucht' ),
+		array( 'OneBerlinNews vermittelt', 'Kleinanzeigen' ),
 		$html
 	);
 	$html = preg_replace( '#(href="[^"]*/mein-konto/)"#', '$1?von=markt"', $html );
@@ -73,7 +73,7 @@ add_filter( 'do_shortcode_tag', function ( $html, $tag ) {
 add_filter( 'wp_mail', function ( $mail ) {
 	foreach ( array( 'subject', 'message' ) as $teil ) {
 		if ( isset( $mail[ $teil ] ) && is_string( $mail[ $teil ] ) ) {
-			$mail[ $teil ] = str_replace( 'OneOfferMarket', 'HolDirGebraucht', $mail[ $teil ] );
+			$mail[ $teil ] = str_replace( 'OneOfferMarket', 'OneBerlinNews', $mail[ $teil ] );
 		}
 	}
 	return $mail;
@@ -135,7 +135,7 @@ function hdg_preis( $name, $sonst ) {
 	};
 }
 OBM_Abos::bereich( 'gebraucht', array(
-	'name' => 'HolDirGebraucht', 'seite' => '/markt/verkaufen/',
+	'name' => 'Kleinanzeigen', 'seite' => '/markt/verkaufen/',
 	'tarife' => array(
 		'top7'  => array( 'name' => 'Top 7 Tage', 'preis' => hdg_preis( 'top7_preis', 4.99 ), 'n' => 7, 'zeit' => 'tage', 'fuer' => 'privat', 'text' => array( 'Deine Anzeige steht ganz oben', 'Mit TOP-Markierung' ) ),
 		'top30' => array( 'name' => 'Top 30 Tage', 'preis' => hdg_preis( 'top30_preis', 12.99 ), 'n' => 30, 'zeit' => 'tage', 'fuer' => 'privat', 'text' => array( 'Deine Anzeige steht ganz oben', 'Mit TOP-Markierung' ) ),

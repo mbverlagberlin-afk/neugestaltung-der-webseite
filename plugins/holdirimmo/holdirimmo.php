@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name: HolDirImmo
- * Description: Aussehen und Name der Immobilienbörse HolDirImmo (/immobilien/), einfache Registrierung für Anbieter, Ansicht für die Android-App. Ergänzt „OneBerlin Immobilien“, das Objekte, Tarife und Konten verwaltet.
- * Version: 1.1.0
+ * Plugin Name: OneBerlinNews Immobilien
+ * Description: Aussehen der Immobilien in OneBerlinNews (/immobilien/), einfache Registrierung für Anbieter, Ansicht für die Android-App. Ergänzt „OneBerlin Immobilien“, das Objekte, Tarife und Konten verwaltet.
+ * Version: 1.1.1
  * Author: OneBerlinMedia
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const HDI_VERSION = '1.1.0';
+const HDI_VERSION = '1.1.1';
 
 /** Pfad der aufgerufenen Seite, ohne Fragezeichen-Teil. */
 function hdi_pfad() {
@@ -39,12 +39,12 @@ add_action( 'wp_head', function () {
 
 /** Kopfzeile mit Logo und Menü über jeder Seite der Börse, auch über einzelnen Objekten. */
 function hdi_kopf() {
-	$punkte = array( '/immobilien/' => 'Objekte', '/immobilien/tarife/' => 'Anbieten', '/immobilien/#app' => 'App', '/immobilien/meine-objekte/' => 'Meine Objekte' );
+	$punkte = array( '/immobilien/' => 'Objekte', '/immobilien/tarife/' => 'Anbieten', '/immobilien/meine-objekte/' => 'Meine Objekte' );
 	$menue  = '';
 	foreach ( $punkte as $ziel => $name ) {
 		$menue .= '<a href="' . esc_url( $ziel ) . '"' . ( hdi_pfad() === $ziel ? ' aria-current="page"' : '' ) . '>' . esc_html( $name ) . '</a>';
 	}
-	return '<div class="hdi hdi-bar"><div class="hdi-w"><a class="hdi-logo" href="/immobilien/"><img src="' . esc_url( plugins_url( 'logo.png', __FILE__ ) ) . '" alt="HolDirImmo" width="181" height="38"></a><nav aria-label="HolDirImmo">' . $menue . '</nav></div></div>';
+	return '<div class="hdi hdi-bar"><div class="hdi-w"><nav aria-label="Immobilien">' . $menue . '</nav></div></div>';
 }
 add_filter( 'the_content', function ( $inhalt ) {
 	static $fertig = false;
@@ -55,7 +55,7 @@ add_filter( 'the_content', function ( $inhalt ) {
 
 /** Texte des Plugins „OneBerlin Immobilien“ auf den neuen Namen bringen, Knöpfe auf die passenden Seiten führen. */
 function hdi_namen( $text ) {
-	return str_replace( array( 'OneBerlin Immobilien', 'OneBerlin vermittelt' ), array( 'HolDirImmo', 'HolDirImmo vermittelt' ), $text );
+	return str_replace( array( 'OneBerlin Immobilien', 'OneBerlin vermittelt' ), array( 'Immobilien', 'OneBerlinNews vermittelt' ), $text );
 }
 add_filter( 'do_shortcode_tag', function ( $html, $tag ) {
 	if ( strpos( $tag, 'obi_' ) !== 0 || ! is_string( $html ) ) { return $html; }
@@ -97,7 +97,7 @@ add_filter( 'wp_mail', function ( $mail ) {
 } );
 
 /*
- * Registrierung: Wer von HolDirImmo kommt, braucht keine Angaben zu Firma und Funktion.
+ * Registrierung: Wer von den Immobilien kommt, braucht keine Angaben zu Firma und Funktion.
  * Diese Felder gehören zum Drehbuch-Bereich und bleiben dort unverändert Pflicht.
  */
 function hdi_von_immo() { return isset( $_REQUEST['von'] ) && 'immo' === $_REQUEST['von']; }
@@ -134,7 +134,7 @@ add_filter( 'woocommerce_registration_errors', function ( $fehler ) {
 	return $fehler;
 }, PHP_INT_MAX );
 
-/** Nach Anmeldung oder Registrierung zurück zu HolDirImmo. */
+/** Nach Anmeldung oder Registrierung zurück zu den Immobilien. */
 function hdi_zurueck( $ziel ) {
 	if ( ! hdi_von_immo() || strpos( (string) $ziel, '/immobilien/' ) !== false ) { return $ziel; }
 	return home_url( '/immobilien/meine-objekte/' );
@@ -166,7 +166,7 @@ function hdi_verschieben( $uid, $tage ) {
 	return true;
 }
 OBM_Abos::bereich( 'immo', array(
-	'name' => 'HolDirImmo', 'seite' => '/immobilien/tarife/',
+	'name' => 'Immobilien', 'seite' => '/immobilien/tarife/',
 	'tarife' => array(
 		'plus'    => array( 'name' => 'Plus', 'preis' => hdi_preis( 'plus', 9.90 ), 'n' => 60, 'zeit' => 'tage', 'fuer' => 'privat', 'text' => array( 'Ein Objekt, bis zu 8 Fotos', 'Steht vor Basis-Objekten' ) ),
 		'premium' => array( 'name' => 'Premium', 'preis' => hdi_preis( 'premium', 24.90 ), 'n' => 90, 'zeit' => 'tage', 'fuer' => 'privat', 'text' => array( 'Ein Objekt, bis zu 8 Fotos', 'Ganz oben und hervorgehoben' ) ),

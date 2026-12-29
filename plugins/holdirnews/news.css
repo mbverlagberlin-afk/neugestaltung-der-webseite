@@ -124,4 +124,7 @@ html body .hdn .hdn-boerse-immo:not(#x){background:#cc0204!important}html body .
 html body .hdn .hdn-boerse :is(h2,p,.hdn-zwei){color:#fff!important}.hdn .hdn-boerse .hdn-zwei{font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
 html body .hdn .hdn-boerse-immo .hdn-btn:not(#x){background:#fff!important;color:#b00103!important}
 @media(max-width:700px){.hdn-boersen{grid-template-columns:1fr;gap:14px;margin:24px 0}.hdn-boerse{padding:22px}}
-@media(min-width:901px){.hdn .hdn-kopf nav a,.hdn-kopf nav a{font-size:13.5px;padding:11px 7px}}
+@media(min-width:901px){.hdn .hdn-kopf nav a,.hdn-kopf nav a{font-size:14px;padding:12px 8px}}
+
+/* Kopf der Börsen ohne das frühere App-Bild */
+.hdg-start .hdg-hero .hdg-w,.hdi-start .hdi-hero .hdi-w{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:44px;padding-bottom:44px}
