@@ -2,16 +2,25 @@
 /**
  * Plugin Name: OneBerlin News
  * Description: Die Online-Zeitung OneBerlin News (/news/): führt Blogbeiträge, OneNews-Meldungen und Magazinseiten auf einer Titelseite mit Rubriken, Tageshoroskop, Suche und Live-Bereich zusammen. Shortcodes: [holdirnews], [holdirnews_kopf], [holdirnews_rubrik], [holdirnews_vorspann], [holdirnews_mehr].
- * Version: 3.0.0
+ * Version: 3.0.1
  * Author: OneBerlinMedia
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const HDN_VERSION  = '3.0.0';
+const HDN_VERSION  = '3.0.1';
 const HDN_MAGAZIN  = 'testmagazin'; // Seiten darunter sind Magazinbeiträge
 const HDN_JE_SEITE = 20;
+
+/** Früherer Name in Menü, Ticker und Texten: beim Anzeigen ersetzen. Adressen, Dateinamen und die App-Kennung bleiben. */
+function hdn_umbenannt( $html ) {
+	$neu = preg_replace( '~(?<![\\w/.-])HolDirNews(?!App|[/_-]|\\.apk)~u', 'OneBerlin News', $html );
+	return null === $neu ? $html : $neu;
+}
+add_action( 'template_redirect', function () {
+	if ( ! is_feed() && ! is_robots() ) { ob_start( 'hdn_umbenannt' ); }
+}, 0 );
 
 require_once __DIR__ . '/horoskop.php';
 require_once __DIR__ . '/leser.php';

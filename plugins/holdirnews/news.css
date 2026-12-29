@@ -1,4 +1,4 @@
-/* HolDirNews: Zeitungslayout, Farben und Knöpfe wie bei HolDirApps */
+/* OneBerlin News: Zeitungslayout */
 @font-face{font-family:HDNSerif;src:url(schrift.woff2) format("woff2");font-weight:200 900;font-display:swap}
 .hdn{position:relative;margin-top:0!important;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);background:#fff;color:#1c1413;font:16px/1.55 Inter,system-ui,sans-serif}
 .hdn *{box-sizing:border-box;min-width:0}.hdn img{max-width:100%;height:auto;display:block}
@@ -101,3 +101,18 @@ header.wp-block-template-part,.ogs-header{margin-bottom:0!important}
 .hdn-bz button b{font-weight:400}
 .hdn-bz button.meins,.hdn .hdn-bz button.meins{color:#d3091c}
 .hdn .hdn-einreichen{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px 0}
+
+/* Farben aus dem Logo: Schwarz, Rot, Weiß. Gelten nur für die Zeitung und gehen vor dem Farbdesign der übrigen Webseite. */
+html body .hdn.hdn-kopf:not(#x){background:#050506!important;color:#fff!important}
+html body .hdn.hdn-kopf .hdn-datum,html body .hdn.hdn-kopf .hdn-suche input,html body .hdn.hdn-kopf .hdn-suche button{color:#fff!important;background:none!important}
+html body .hdn.hdn-kopf .hdn-suche input::placeholder{color:#cfcfcf!important;opacity:1}html body .hdn.hdn-kopf form.hdn-suche{border-bottom-color:#fff!important}
+html body .hdn.hdn-kopf nav{background:#cc0204!important}html body .hdn.hdn-kopf nav a{color:#fff!important}html body .hdn.hdn-kopf nav a:hover{background:#970103!important}html body .hdn.hdn-kopf nav a[aria-current]{background:#fff!important;color:#b00103!important}
+html body .hdn .hdn-btn,html body .hdn .hdn-r,html body .hdn-h h2,html body .hdn .hdn-form button{background:#cc0204!important;color:#fff!important}html body .hdn .hdn-btn:hover,html body .hdn .hdn-form button:hover{background:#970103!important}
+html body .hdn-h{border-bottom-color:#cc0204!important}html body .hdn-h a,html body .hdn-krumen a,html body .hdn-ticker time,html body .hdn .hdn-stern,html body .hdn-zeichen:target h2,html body .hdn-bz button.meins{color:#b00103!important}
+html body .hdn-a h2 a,html body .hdn-a h3 a{color:#111!important}html body .hdn-a:hover h2 a,html body .hdn-a:hover h3 a{color:#b00103!important}
+html body .hdn .hdn-aufmacher .hdn-t{background:#050506!important}html body .hdn .hdn-aufmacher h2 a,html body .hdn .hdn-aufmacher:hover h2 a,html body .hdn .hdn-aufmacher .hdn-x,html body .hdn .hdn-aufmacher .hdn-z{color:#fff!important}html body .hdn .hdn-aufmacher:hover h2 a{text-decoration:underline;text-decoration-color:#e0070a}
+html body .hdn-bild.leer{background-image:linear-gradient(135deg,#cc0204,#5f0102)!important}html body .hdn .hdn-ki{background:rgba(5,5,6,.7)!important}
+html body .hdn-stimmen li{border-left-color:#cc0204!important}html body .hdn-form{border-top-color:#cc0204!important}
+html body .hdn-app:not(#x){background:#050506!important;color:#fff!important}html body .hdn-app.hdn-app :is(h2,p,small,small a){color:#fff!important}
+html body .hdn .hdn-sterne a:hover{background:#cc0204!important;color:#fff!important}html body .hdn .hdn-sterne a:hover .hdn-stern{color:#fff!important}
+html body .hdn-artikel .wp-block-post-content :is(p,li)>a:not([class]){color:#b00103!important}html body .hdn :focus-visible{outline-color:#ffc629!important}
