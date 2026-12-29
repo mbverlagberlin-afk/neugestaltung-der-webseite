@@ -116,3 +116,12 @@ html body .hdn-stimmen li{border-left-color:#cc0204!important}html body .hdn-for
 html body .hdn-app:not(#x){background:#050506!important;color:#fff!important}html body .hdn-app.hdn-app :is(h2,p,small,small a){color:#fff!important}
 html body .hdn .hdn-sterne a:hover{background:#cc0204!important;color:#fff!important}html body .hdn .hdn-sterne a:hover .hdn-stern{color:#fff!important}
 html body .hdn-artikel .wp-block-post-content :is(p,li)>a:not([class]){color:#b00103!important}html body .hdn :focus-visible{outline-color:#ffc629!important}
+
+/* Immobilien und Kleinanzeigen auf der Titelseite */
+.hdn-boersen{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:36px 0}
+.hdn-boerse{padding:28px;color:#fff}.hdn-boerse h2{font-size:28px;line-height:1.15;margin:0}.hdn-boerse p{margin:8px 0 20px;font-size:17px;line-height:1.5}.hdn-boerse div{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+html body .hdn .hdn-boerse-immo:not(#x){background:#cc0204!important}html body .hdn .hdn-boerse-markt:not(#x){background:#050506!important}
+html body .hdn .hdn-boerse :is(h2,p,.hdn-zwei){color:#fff!important}.hdn .hdn-boerse .hdn-zwei{font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+html body .hdn .hdn-boerse-immo .hdn-btn:not(#x){background:#fff!important;color:#b00103!important}
+@media(max-width:700px){.hdn-boersen{grid-template-columns:1fr;gap:14px;margin:24px 0}.hdn-boerse{padding:22px}}
+@media(min-width:901px){.hdn .hdn-kopf nav a,.hdn-kopf nav a{font-size:13.5px;padding:11px 7px}}

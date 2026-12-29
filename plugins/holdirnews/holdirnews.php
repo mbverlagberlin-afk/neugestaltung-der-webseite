@@ -2,14 +2,14 @@
 /**
  * Plugin Name: OneBerlinNews
  * Description: Die Online-Zeitung OneBerlinNews (/news/): führt Blogbeiträge, OneNews-Meldungen und Magazinseiten auf einer Titelseite mit Rubriken, Tageshoroskop, Suche und Live-Bereich zusammen. Shortcodes: [holdirnews], [holdirnews_kopf], [holdirnews_rubrik], [holdirnews_vorspann], [holdirnews_mehr].
- * Version: 3.0.3
+ * Version: 3.1.1
  * Author: OneBerlinMedia
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const HDN_VERSION  = '3.0.3';
+const HDN_VERSION  = '3.1.1';
 const HDN_MAGAZIN  = 'testmagazin'; // Seiten darunter sind Magazinbeiträge
 const HDN_JE_SEITE = 20;
 
@@ -36,6 +36,36 @@ function hdn_rubriken() {
 		'verbraucher' => 'Verbraucher', 'sport' => 'Sport', 'leute' => 'Leute', 'kultur' => 'Kultur', 'panorama' => 'Panorama', 'auto' => 'Auto & Verkehr', 'gesundheit' => 'Gesundheit',
 		'reise' => 'Reise', 'wissen' => 'Wissen', 'technik' => 'Technik', 'horoskop' => 'Horoskop', 'ratgeber' => 'Ratgeber', 'oneberlin' => 'In eigener Sache' );
 }
+/** Immobilien und Kleinanzeigen gehören zur Zeitung. Die Seiten selbst liefern HolDirImmo und HolDirGebraucht. */
+function hdn_boersen() {
+	return array(
+		'immo'  => array( 'name' => 'Immobilien', 'pfad' => '/immobilien/', 'text' => 'Wohnungen, Häuser und Gewerbe zum Mieten und Kaufen.', 'knopf' => 'Objekte ansehen', 'neu' => '/immobilien/tarife/', 'neutext' => 'Objekt anbieten' ),
+		'markt' => array( 'name' => 'Kleinanzeigen', 'pfad' => '/markt/', 'text' => 'Gebrauchtes finden, Eigenes verkaufen oder verschenken.', 'knopf' => 'Anzeigen ansehen', 'neu' => '/markt/anzeige-aufgeben/', 'neutext' => 'Anzeige aufgeben' ),
+	);
+}
+/** Welche der beiden Börsen ist gerade offen? Leer heißt: keine. */
+function hdn_boerse() {
+	foreach ( hdn_boersen() as $k => $b ) {
+		if ( 0 === strpos( trailingslashit( hdn_pfad() ), $b['pfad'] ) ) { return $k; }
+	}
+	return did_action( 'wp' ) && is_singular() && 0 === strpos( (string) get_post_type(), 'obi' ) ? 'immo' : '';
+}
+function hdn_boersen_kasten() {
+	$html = '';
+	foreach ( hdn_boersen() as $k => $b ) {
+		$html .= '<section class="hdn-boerse hdn-boerse-' . $k . '"><h2>' . esc_html( $b['name'] ) . '</h2><p>' . esc_html( $b['text'] ) . '</p><div><a class="hdn-btn" href="' . esc_url( home_url( $b['pfad'] ) ) . '">' . esc_html( $b['knopf'] )
+			. '</a><a class="hdn-zwei" href="' . esc_url( home_url( $b['neu'] ) ) . '">' . esc_html( $b['neutext'] ) . '</a></div></section>';
+	}
+	return '<div class="hdn-boersen">' . $html . '</div>';
+}
+/** Zeitungskopf auch über Immobilien und Kleinanzeigen. */
+add_filter( 'the_content', function ( $inhalt ) {
+	static $fertig = false;
+	if ( $fertig || ! is_singular() || ! in_the_loop() || ! is_main_query() || ! hdn_boerse() ) { return $inhalt; }
+	$fertig = true;
+	return hdn_kopf( hdn_boerse() ) . $inhalt;
+}, 100 );
+
 /** Rubrik => Kürzel der OneNews-Rubrik, wenn es anders heißt. */
 function hdn_kuerzel( $k ) {
 	$anders = array( 'verbraucher' => 'verbraucher-geld', 'kultur' => 'kultur-musik', 'auto' => 'auto-verkehr' );
@@ -183,6 +213,9 @@ function hdn_kopf( $aktiv = '', $titelseite = false ) {
 	$logo  = '<img src="' . esc_url( plugins_url( 'oneberlin-news.png', __FILE__ ) ) . '" alt="OneBerlinNews" width="120" height="120">';
 	$logo  = '<a class="hdn-logo" href="' . hdn_adresse() . '">' . $logo . '</a>';
 	$menue = '<a href="' . hdn_adresse() . '"' . ( 'start' === $aktiv ? ' aria-current="page"' : '' ) . '>Titelseite</a>';
+	foreach ( hdn_boersen() as $k => $b ) {
+		$menue .= '<a href="' . esc_url( home_url( $b['pfad'] ) ) . '"' . ( $k === $aktiv ? ' aria-current="page"' : '' ) . '>' . esc_html( $b['name'] ) . '</a>';
+	}
 	foreach ( hdn_rubriken() as $k => $n ) {
 		$menue .= '<a href="' . hdn_adresse( array( 'thema' => $k ) ) . '"' . ( $k === $aktiv ? ' aria-current="page"' : '' ) . '>' . esc_html( $n ) . '</a>';
 	}
@@ -237,7 +270,7 @@ function hdn_titelseite() {
 	if ( ! $auf ) { return $html . '<p class="hdn-leer">Noch sind keine Artikel erschienen.</p></div></div>'; }
 	$neben = $nimm( 3, $news );
 	$html .= '<div class="hdn-eins"><div class="hdn-auf">' . hdn_karte( $auf[0], 'aufmacher', 'h2' ) . '</div><div class="hdn-links">' . implode( '', array_map( function ( $p ) { return hdn_karte( $p, 'zeile' ); }, $neben ) ) . '</div></div>';
-	$html .= hdn_leser_kasten();
+	$html .= hdn_boersen_kasten() . hdn_leser_kasten();
 	// Jede Rubrik zeigt ihre neuesten Meldungen der letzten vier Tage.
 	$grenze = wp_date( 'Y-m-d 00:00:00', time() - 4 * DAY_IN_SECONDS );
 	foreach ( array_keys( hdn_rubriken() ) as $k ) {
@@ -321,7 +354,7 @@ add_filter( 'the_content', function ( $inhalt ) {
 }, 99 );
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( hdn_ist_zeitung() ) { wp_enqueue_style( 'holdirnews', plugins_url( 'news.css', __FILE__ ), array(), HDN_VERSION ); }
+	if ( hdn_ist_zeitung() || hdn_boerse() ) { wp_enqueue_style( 'holdirnews', plugins_url( 'news.css', __FILE__ ), array(), HDN_VERSION ); }
 }, 99 );
 
 /** Der Nachrichten-Ticker im Seitenkopf und das Live-Studio tragen den neuen Namen. */
@@ -374,7 +407,7 @@ add_action( 'rest_api_init', function () {
 add_action( 'wp_head', function () {
 	?>
 <script>if(/HolDirNewsApp/.test(navigator.userAgent))document.documentElement.classList.add('hdn-in-app')</script>
-<style>.hdn-in-app header.wp-block-template-part,.hdn-in-app footer.wp-block-template-part,.hdn-in-app .hdn-nur-web,.hdn-in-app .hdn-logo,.hdn-in-app .woocommerce-store-notice,.hdn-in-app .wordads-tag,.hdn-in-app .onx-slot,.hdn-in-app .onx-overlay,.hdn-in-app .oneradio-bar,.hdn-in-app #oneradio-bar{display:none!important}.hdn-in-app body{padding-bottom:0!important}</style>
+<style>.hdn-in-app header.wp-block-template-part,.hdn-in-app footer.wp-block-template-part,.hdn-in-app .hdn-nur-web,.hdn-in-app .hdi-nur-web,.hdn-in-app .hdg-nur-web,.hdn-in-app .hdn-logo,.hdn-in-app .woocommerce-store-notice,.hdn-in-app .wordads-tag,.hdn-in-app .onx-slot,.hdn-in-app .onx-overlay,.hdn-in-app .oneradio-bar,.hdn-in-app #oneradio-bar{display:none!important}.hdn-in-app body{padding-bottom:0!important}</style>
 	<?php
 }, 1 );
 
