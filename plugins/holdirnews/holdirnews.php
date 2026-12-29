@@ -2,14 +2,14 @@
 /**
  * Plugin Name: OneBerlinNews
  * Description: Die Online-Zeitung OneBerlinNews (/news/): führt Blogbeiträge, OneNews-Meldungen und Magazinseiten auf einer Titelseite mit Rubriken, Tageshoroskop, Suche und Live-Bereich zusammen. Shortcodes: [holdirnews], [holdirnews_kopf], [holdirnews_rubrik], [holdirnews_vorspann], [holdirnews_mehr].
- * Version: 3.2.1
+ * Version: 3.3.0
  * Author: OneBerlinMedia
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const HDN_VERSION  = '3.2.1';
+const HDN_VERSION  = '3.3.0';
 const HDN_MAGAZIN  = 'testmagazin'; // Seiten darunter sind Magazinbeiträge
 const HDN_JE_SEITE = 20;
 
@@ -23,23 +23,37 @@ function hdn_umbenannt( $html ) {
 add_filter( 'jetpack_photon_skip_image', function ( $aus, $src ) {
 	return $aus || ( is_string( $src ) && strpos( $src, 'holdirnews/oneberlin-news.png' ) !== false );
 }, 10, 2 );
+/** Das frühere App-Symbol und die frühere Kachel zeigen überall das neue Logo. */
+function hdn_neues_logo( $html ) {
+	$logo = esc_url( plugins_url( 'oneberlin-news.png', __FILE__ ) );
+	$neu  = preg_replace_callback( '~<img\b[^>]*/holdirnews-(symbol|kachel)[\w-]*\.png[^>]*>~i', function ( $m ) use ( $logo ) {
+		$bild = preg_replace( array( '~\ssrc="[^"]*"~i', '~\s(?:srcset|sizes|data-recalc-dims)="[^"]*"~i' ), array( ' src="' . $logo . '"', '' ), $m[0] );
+		return 'kachel' === strtolower( $m[1] ) ? str_replace( '<img', '<img style="object-fit:contain"', $bild ) : $bild;
+	}, $html );
+	return null === $neu ? $html : $neu;
+}
+function hdn_ausgabe( $html ) {
+	$html = hdn_neues_logo( hdn_umbenannt( $html ) );
+	return hdn_ist_zeitung() || hdn_boerse() ? hdn_ohne_braun( $html ) : $html;
+}
 add_action( 'template_redirect', function () {
-	if ( ! is_feed() && ! is_robots() ) { ob_start( 'hdn_umbenannt' ); }
+	if ( ! is_feed() && ! is_robots() ) { ob_start( 'hdn_ausgabe' ); }
 }, 0 );
 
 require_once __DIR__ . '/horoskop.php';
 require_once __DIR__ . '/leser.php';
 require_once __DIR__ . '/ohne-namen.php';
+require_once __DIR__ . '/farben.php';
 
 /** Rubriken in der Reihenfolge des Menüs. */
 function hdn_rubriken() {
-	return array( 'berlin' => 'Berlin & Blaulicht', 'politik' => 'Politik & Welt', 'wirtschaft' => 'Wirtschaft', 'sport' => 'Sport', 'leute' => 'Leute & Kultur', 'leben' => 'Leben',
+	return array( 'berlin' => 'Berlin', 'blaulicht' => 'Blaulicht Berlin', 'aktuell' => 'News', 'politik' => 'Politik', 'wirtschaft' => 'Wirtschaft', 'sport' => 'Sport', 'leute' => 'Leute', 'leben' => 'Leben',
 		'ratgeber' => 'Ratgeber', 'horoskop' => 'Horoskop', 'leser' => 'Leser-Ticker', 'oneberlin' => 'In eigener Sache' );
 }
 /** Die einzelnen Rubriken der Redaktion => gemeinsame Rubrik in der Zeitung. Alte Adressen führen genauso dorthin. */
 function hdn_gemeinsam() {
-	return array( 'politik' => 'politik', 'deutschland' => 'politik', 'welt' => 'politik', 'berlin' => 'berlin', 'blaulicht' => 'berlin', 'wirtschaft' => 'wirtschaft', 'verbraucher' => 'wirtschaft', 'sport' => 'sport',
-		'leute' => 'leute', 'kultur' => 'leute', 'panorama' => 'leute', 'auto' => 'leben', 'gesundheit' => 'leben', 'reise' => 'leben', 'wissen' => 'leben', 'technik' => 'leben',
+	return array( 'politik' => 'politik', 'deutschland' => 'aktuell', 'welt' => 'aktuell', 'berlin' => 'berlin', 'blaulicht' => 'blaulicht', 'wirtschaft' => 'wirtschaft', 'verbraucher' => 'wirtschaft', 'sport' => 'sport',
+		'leute' => 'leute', 'kultur' => 'leute', 'panorama' => 'aktuell', 'aktuell' => 'aktuell', 'auto' => 'leben', 'gesundheit' => 'leben', 'reise' => 'leben', 'wissen' => 'leben', 'technik' => 'leben',
 		'horoskop' => 'horoskop', 'ratgeber' => 'ratgeber', 'oneberlin' => 'oneberlin', 'leser' => 'leser' );
 }
 /** Immobilien und Kleinanzeigen gehören zur Zeitung. Die Seiten selbst liefern HolDirImmo und HolDirGebraucht. */
@@ -118,8 +132,8 @@ function hdn_rubrik( $p ) {
 	foreach ( hdn_gemeinsam() as $k => $gemeinsam ) {
 		if ( in_array( hdn_kuerzel( $k ), $namen, true ) ) { return $gemeinsam; }
 	}
-	if ( 'onenews_story' === $p->post_type ) { return 'leute'; }
-	return in_array( 'nachrichten-aktuelles', $namen, true ) ? 'leute' : 'oneberlin';
+	if ( 'onenews_story' === $p->post_type ) { return 'aktuell'; }
+	return in_array( 'nachrichten-aktuelles', $namen, true ) ? 'aktuell' : 'oneberlin';
 }
 
 function hdn_titel( $p ) {
@@ -137,6 +151,15 @@ function hdn_anriss( $p ) {
 	}
 	$t = trim( html_entity_decode( wp_strip_all_tags( $t ), ENT_QUOTES, 'UTF-8' ) );
 	$t = hdn_ohne_datum( $t );
+	$t = trim( preg_replace( array( '/\s*Quellen?: [^.!?]*\.?[^.!?]*$/u', '/\s*(\[(…|\.\.\.)\]|…)$/u' ), array( '', ' …' ), $t ) );
+	if ( mb_strlen( $t ) > 170 ) { // Anriss: ganze Sätze, höchstens etwa zwei
+		$kurz = '';
+		foreach ( preg_split( '/(?<=[a-zäöüß)“"][.!?]) (?=[A-ZÄÖÜ„"])/u', $t ) as $satz ) {
+			if ( '' !== $kurz && mb_strlen( $kurz . $satz ) > 170 ) { break; }
+			$kurz = trim( $kurz . ' ' . $satz );
+		}
+		$t = mb_strlen( $kurz ) > 230 ? preg_replace( '/\s+\S*$/u', '', mb_substr( $kurz, 0, 170 ) ) . ' …' : $kurz;
+	}
 	return false !== mb_strpos( hdn_titel( $p ), $t ) ? '' : $t;
 }
 
@@ -199,20 +222,34 @@ function hdn_ki( $p ) {
 	return $id && false !== strpos( (string) wp_get_attachment_caption( $id ), 'KI' );
 }
 /** Ein Artikel in der Übersicht. $art: aufmacher, foto, text oder zeile. */
-function hdn_karte( $p, $art = 'text', $h = 'h3' ) {
-	$rubrik = hdn_rubrik( $p );
-	$name   = hdn_rubriken()[ $rubrik ];
-	$bild   = 'text' !== $art ? hdn_bild( $p ) : null;
-	$html   = '<article class="hdn-a hdn-' . $art . ( 'text' !== $art ? ' mit-bild' : '' ) . '">';
+/** „Trump: US-Militär hat Kuba angegriffen“ => Spitzmarke „Trump“ und Schlagzeile „US-Militär hat Kuba angegriffen“. */
+function hdn_schlagzeile( $p ) {
+	$t = html_entity_decode( hdn_titel( $p ), ENT_QUOTES, 'UTF-8' );
+	if ( preg_match( '/^([^:]{2,34}): (.{12,})$/us', $t, $m ) ) { return array( $m[1], mb_strtoupper( mb_substr( $m[2], 0, 1 ) ) . mb_substr( $m[2], 1 ) ); }
+	return array( '', $t );
+}
+/** Eine Meldung. Ohne Bild bleibt sie eine reine Schlagzeile. $marke: Rubrik nennen, wenn der Titel keine eigene Spitzmarke hat. */
+function hdn_karte( $p, $art = 'text', $h = 'h3', $marke = true ) {
+	$bild = 'text' !== $art ? hdn_bild( $p ) : null;
+	list( $spitze, $zeile ) = hdn_schlagzeile( $p );
+	if ( '' === $spitze && $marke ) { $spitze = hdn_rubriken()[ hdn_rubrik( $p ) ]; }
+	$html = '<article class="hdn-a hdn-' . $art . ( $bild ? ' mit-bild' : ' ohne-bild' ) . '">';
 	if ( $bild ) {
 		$html .= '<div class="hdn-bild' . ( $bild[2] ? ' hoch' : '' ) . '"><img src="' . esc_url( $bild[0] ) . '" alt="' . esc_attr( $bild[1] ) . '"' . ( 'aufmacher' === $art ? '' : ' loading="lazy"' ) . '>' . ( hdn_ki( $p ) ? '<span class="hdn-ki">Symbolbild · KI</span>' : '' ) . '</div>';
-	} elseif ( 'text' !== $art ) {
-		$html .= '<div class="hdn-bild leer" aria-hidden="true"><span>' . esc_html( $name ) . '</span></div>';
 	}
-	$html  .= '<div class="hdn-t"><p class="hdn-r">' . esc_html( $name ) . '</p><' . $h . '><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( html_entity_decode( hdn_titel( $p ), ENT_QUOTES, 'UTF-8' ) ) . '</a></' . $h . '>';
-	$anriss = hdn_anriss( $p );
+	$html  .= '<div class="hdn-t"><' . $h . '><a href="' . esc_url( get_permalink( $p ) ) . '">' . ( '' !== $spitze ? '<span class="hdn-k">' . esc_html( $spitze ) . '<i>: </i></span>' : '' ) . esc_html( $zeile ) . '</a></' . $h . '>';
+	$anriss = 'kurz' === $art ? '' : hdn_anriss( $p );
 	$html  .= $anriss ? '<p class="hdn-x">' . esc_html( $anriss ) . '</p>' : '';
 	return $html . '</div></article>';
+}
+/** Eine Rubrik auf der Titelseite: eine große Meldung, daneben die übrigen klein. Jede zweite Rubrik ist gespiegelt. */
+function hdn_block( $k, $teil, $nr ) {
+	foreach ( $teil as $i => $p ) {
+		if ( hdn_bild( $p ) ) { unset( $teil[ $i ] ); array_unshift( $teil, $p ); break; }
+	}
+	$gross = hdn_karte( array_shift( $teil ), 'top', 'h3', false );
+	$klein = implode( '', array_map( function ( $p ) { return hdn_karte( $p, 'kurz', 'h3', false ); }, $teil ) );
+	return '<section class="hdn-block hdn-block-' . $k . ( $nr % 2 ? ' andersrum' : '' ) . ( $klein ? '' : ' allein' ) . '"><div class="hdn-innen">' . hdn_ueberschrift( $k ) . '<div class="hdn-paar">' . $gross . ( $klein ? '<div class="hdn-reihe">' . $klein . '</div>' : '' ) . '</div></div></section>';
 }
 
 /** Zeitungskopf: Datum, Logo, Suche, Rubriken. */
@@ -221,8 +258,8 @@ function hdn_kopf( $aktiv = '', $titelseite = false ) {
 	$logo  = '<a class="hdn-logo" href="' . hdn_adresse() . '">' . $logo . '</a>';
 	$menue = '<a href="' . hdn_adresse() . '"' . ( 'start' === $aktiv ? ' aria-current="page"' : '' ) . '>Titelseite</a>';
 	foreach ( hdn_rubriken() as $k => $n ) {
-		if ( 'oneberlin' === $k ) { continue; }
-		$menue .= '<a href="' . hdn_adresse( array( 'thema' => $k ) ) . '"' . ( $k === $aktiv ? ' aria-current="page"' : '' ) . '>' . esc_html( trim( explode( '&', $n )[0] ) ) . '</a>'; // In der Leiste kurz: „Berlin“ statt „Berlin & Blaulicht“
+		if ( 'oneberlin' === $k || 'leser' === $k ) { continue; } // beide stehen auf der Titelseite
+		$menue .= '<a href="' . hdn_adresse( array( 'thema' => $k ) ) . '"' . ( $k === $aktiv ? ' aria-current="page"' : '' ) . '>' . esc_html( $n ) . '</a>';
 	}
 	foreach ( hdn_boersen() as $k => $b ) {
 		$menue .= '<a href="' . esc_url( home_url( $b['pfad'] ) ) . '"' . ( $k === $aktiv ? ' aria-current="page"' : '' ) . '>' . esc_html( $b['name'] ) . '</a>';
@@ -243,7 +280,7 @@ function hdn_wetter() {
 	return $muster && 'wp_block' === $muster->post_type && 'publish' === $muster->post_status ? '<div class="hdn-wetter">' . do_blocks( $muster->post_content ) . '</div>' : '';
 }
 function hdn_app() {
-	return '<div class="hdn-app hdn-nur-web" id="app"><div class="hdn-w"><div><h2>OneBerlinNews als App</h2><p>Die Zeitung auf deinem Android-Handy. Auf Wunsch meldet sie dir neue Artikel, Updates kommen automatisch.</p></div><div><a class="hdn-btn" href="https://raw.githubusercontent.com/mbverlagberlin-afk/eigener-app-store-auf-webseite/main/news/update/HolDirNews.apk" rel="nofollow">App herunterladen</a><small>Kostenlos, ab Android 8. Auch bei <a href="/app-store/#holdirnews">HolDirApps</a>.</small></div></div></div>';
+	return '<div class="hdn-app hdn-nur-web" id="app"><div class="hdn-w"><img class="hdn-app-logo" src="' . esc_url( plugins_url( 'oneberlin-news.png', __FILE__ ) ) . '" alt="" width="120" height="120" loading="lazy"><div><h2>OneBerlinNews als App</h2><p>Die Zeitung auf deinem Android-Handy. Auf Wunsch meldet sie dir neue Artikel, Updates kommen automatisch.</p></div><div><a class="hdn-btn" href="https://raw.githubusercontent.com/mbverlagberlin-afk/eigener-app-store-auf-webseite/main/news/update/HolDirNews.apk" rel="nofollow">App herunterladen</a><small>Kostenlos, ab Android 8. Auch bei <a href="/app-store/#holdirnews">HolDirApps</a>.</small></div></div></div>';
 }
 
 /** Auf die Titelseite kommt nur Frisches (heute und gestern). Ratgeber bleiben. Reicht es nicht, füllen die neuesten auf. */
@@ -276,18 +313,19 @@ function hdn_titelseite() {
 	$auf  = $nimm( 1, $news );
 	if ( ! $auf ) { $auf = $nimm( 1 ); }
 	if ( ! $auf ) { return $html . '<p class="hdn-leer">Noch sind keine Artikel erschienen.</p></div></div>'; }
-	$neben = $nimm( 3, $news );
+	$neben = $nimm( 5, function ( $p ) { return ! in_array( hdn_rubrik( $p ), array( 'ratgeber', 'blaulicht', 'oneberlin' ), true ); } );
 	$html .= '<div class="hdn-eins"><div class="hdn-auf">' . hdn_karte( $auf[0], 'aufmacher', 'h2' ) . '</div><div class="hdn-links">' . implode( '', array_map( function ( $p ) { return hdn_karte( $p, 'zeile' ); }, $neben ) ) . '</div></div>';
-	$html .= hdn_boersen_kasten() . hdn_leser_kasten();
+	$nr = 0;
 	// Jede Rubrik zeigt ihre neuesten Meldungen der letzten vier Tage.
 	$grenze = wp_date( 'Y-m-d 00:00:00', time() - 4 * DAY_IN_SECONDS );
 	foreach ( array_keys( hdn_rubriken() ) as $k ) {
 		if ( 'horoskop' === $k || 'ratgeber' === $k || 'leser' === $k ) { continue; }
 		$teil = array();
 		foreach ( hdn_artikel() as $p ) {
-			if ( count( $teil ) < 6 && ! isset( $gezeigt[ $p->ID ] ) && $p->post_date >= $grenze && hdn_rubrik( $p ) === $k ) { $gezeigt[ $p->ID ] = 1; $teil[] = $p; }
+			if ( count( $teil ) < 5 && ! isset( $gezeigt[ $p->ID ] ) && $p->post_date >= $grenze && hdn_rubrik( $p ) === $k && ( 'oneberlin' === $k || ! preg_match( '/Weihnachtstag|Heiligabend|Advent/u', $p->post_title ) || $p->post_date >= wp_date( 'Y-m-d 00:00:00' ) ) ) { $gezeigt[ $p->ID ] = 1; $teil[] = $p; }
 		}
-		if ( $teil ) { $html .= hdn_ueberschrift( $k ) . '<div class="hdn-drei">' . implode( '', array_map( $foto, $teil ) ) . '</div>'; }
+		if ( 'oneberlin' === $k ) { $html .= hdn_boersen_kasten() . hdn_leser_kasten(); }
+		if ( $teil ) { $html .= hdn_block( $k, $teil, $nr++ ); }
 	}
 	$html .= hdn_horoskop_vorschau() . '<aside class="hdn-rechts"><section class="hdn-ticker" id="hdn-ticker" hidden><h2>Kurz gemeldet</h2><ol></ol></section>' . hdn_wetter() . '</aside>';
 	$ratgeber = $nimm( 3, function ( $p ) { return 'ratgeber' === hdn_rubrik( $p ); } );
@@ -313,7 +351,7 @@ add_shortcode( 'holdirnews', function () {
 	if ( ! $treffer ) {
 		return $html . '<p class="hdn-leer">' . ( '' !== $suche ? 'Dazu haben wir keinen Artikel. Versuch es mit einem anderen Wort.' : 'In dieser Rubrik ist gerade kein Artikel erschienen.' ) . ' <a href="' . hdn_adresse() . '">Zur Titelseite</a></p></div></div>';
 	}
-	$html .= '<div class="hdn-liste">' . implode( '', array_map( function ( $p ) { return hdn_karte( $p, 'zeile', 'h2' ); }, array_slice( $treffer, ( $seite - 1 ) * HDN_JE_SEITE, HDN_JE_SEITE ) ) ) . '</div>';
+	$html .= '<div class="hdn-liste">' . implode( '', array_map( function ( $p ) { return hdn_karte( $p, 'zeile', 'h2', false ); }, array_slice( $treffer, ( $seite - 1 ) * HDN_JE_SEITE, HDN_JE_SEITE ) ) ) . '</div>';
 	$basis = '' !== $suche ? array( 'suche' => $suche ) : array( 'thema' => $thema );
 	$html .= '<p class="hdn-weiter">' . ( $seite > 1 ? '<a class="hdn-btn" href="' . hdn_adresse( $basis + array( 'seite' => $seite - 1 ) ) . '">Neuere Artikel</a> ' : '' )
 		. ( count( $treffer ) > $seite * HDN_JE_SEITE ? '<a class="hdn-btn" href="' . hdn_adresse( $basis + array( 'seite' => $seite + 1 ) ) . '">Ältere Artikel</a>' : '' ) . '</p>';

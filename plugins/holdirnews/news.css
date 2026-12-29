@@ -128,3 +128,30 @@ html body .hdn .hdn-boerse-immo .hdn-btn:not(#x){background:#fff!important;color
 
 /* Kopf der Börsen ohne das frühere App-Bild */
 .hdg-start .hdg-hero .hdg-w,.hdi-start .hdi-hero .hdi-w{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:44px;padding-bottom:44px}
+
+/* Boulevard: weißer Grund, Spitzmarke über der Schlagzeile, große und kleine Meldungen im Wechsel */
+html body .hdn:not(.hdn-kopf):not(#x){background:#fff!important}
+.hdn .hdn-k{display:block;color:#cc0204;font-size:.62em;line-height:1.25;letter-spacing:0;margin-bottom:3px;text-transform:none}.hdn .hdn-k i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html body .hdn .hdn-aufmacher .hdn-k{display:table;background:#cc0204;color:#fff;font-size:.5em;padding:4px 10px;margin-bottom:10px}
+.hdn-links .hdn-a{padding-bottom:13px;margin-bottom:13px}.hdn-links .hdn-a:last-child{border:0;margin:0}.hdn-links h3{line-height:1.18}.hdn-links .hdn-k{font-size:14px}.hdn-links .ohne-bild{display:block}
+.hdn-block{margin-top:36px}.hdn-block .hdn-h{margin:0 0 18px}
+.hdn-paar{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+.hdn-top h3{font-size:clamp(28px,2.9vw,38px);line-height:1.06}.hdn-top .hdn-x{font-size:17px}
+.hdn-kurz{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid #ddd}.hdn-kurz:last-child{border:0;margin:0;padding:0}
+.hdn-kurz.mit-bild{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start}.hdn-kurz .hdn-bild{margin:0}.hdn-kurz .hdn-bild img{aspect-ratio:4/3}.hdn-kurz .hdn-ki{display:none}
+.hdn-kurz h3{font-size:19px;line-height:1.18}.hdn-kurz .hdn-k{font-size:14px}.hdn-kurz.ohne-bild h3{font-size:21px}
+.hdn-links .hdn-bild::after,.hdn-kurz .hdn-bild::after{content:"KI";position:absolute;right:0;top:0;background:rgba(5,5,6,.7);color:#fff;font-size:10px;line-height:1;padding:3px 5px}.hdn-bild:not(:has(.hdn-ki))::after{display:none}
+.hdn-liste .ohne-bild{display:block}
+@media(min-width:901px){.andersrum .hdn-paar{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}.andersrum .hdn-top{order:2}
+.allein .hdn-paar{display:block}.allein .hdn-top.mit-bild{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}.allein .hdn-top .hdn-bild{margin:0}}
+@media(max-width:900px){.hdn-paar{grid-template-columns:minmax(0,1fr);gap:20px}.hdn-kurz.mit-bild{grid-template-columns:112px minmax(0,1fr)}}
+@media(max-width:640px){.hdn-block .hdn-top .hdn-bild{margin:0 -16px 12px}.hdn-kurz h3,.hdn-kurz.ohne-bild h3{font-size:18px}}
+/* Blaulicht Berlin: schwarzer Streifen über die ganze Breite */
+.hdn-block-blaulicht{width:100vw;margin-left:calc(50% - 50vw);background:#050506;padding:30px 0 34px}.hdn-block-blaulicht .hdn-innen{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+html body .hdn .hdn-block-blaulicht :is(h3 a,.hdn-x,.hdn-h a){color:#fff!important}html body .hdn .hdn-block-blaulicht .hdn-a:hover h3 a{color:#fff!important;text-decoration:underline}html body .hdn .hdn-block-blaulicht .hdn-k{color:#ff5a5c}
+.hdn-block-blaulicht .hdn-kurz{border-color:#444}
+/* Rote Leiste in einer Zeile */
+@media(min-width:1200px){.hdn .hdn-kopf nav a,.hdn-kopf nav a{font-size:13.5px;padding:13px 7px}}
+.hdn-app .hdn-w{grid-template-columns:auto minmax(0,1fr) auto}.hdn .hdn-app-logo{width:120px;height:120px}
+@media(max-width:640px){.hdn .hdn-app-logo{width:96px;height:96px;margin-bottom:16px}}
+.hdn .hdn-a .hdn-x{line-height:1.5}
