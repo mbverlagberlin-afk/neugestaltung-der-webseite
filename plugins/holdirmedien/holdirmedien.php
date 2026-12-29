@@ -2,14 +2,14 @@
 /**
  * Plugin Name: HolDirMedien
  * Description: Bücher, Musik und Film auf einer gemeinsamen Seite (/medien/). Führt OneBerlin Verlag, OneBerlin Records und OneBerlin Pictures zusammen. Neue Filme mit Starttermin werden im Menü „Filme“ eingetragen. Shortcode: [holdirmedien] oder [holdirmedien bereich="buecher|musik|film"].
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: OneBerlin Media
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const HDM_VERSION = '1.1.0';
+const HDM_VERSION = '1.2.0';
 
 function hdm_bereiche() { return array( 'buecher' => 'Bücher', 'musik' => 'Musik', 'film' => 'Film' ); }
 function hdm_pfad() {
@@ -348,3 +348,43 @@ add_action( 'wp_head', function () {
 <style>.hdm-in-app header.wp-block-template-part,.hdm-in-app footer.wp-block-template-part,.hdm-in-app .hdm-nur-web,.hdm-in-app .hdm-bar,.hdm-in-app .woocommerce-store-notice,.hdm-in-app .wordads-tag,.hdm-in-app .onx-slot,.hdm-in-app .onx-overlay,.hdm-in-app .oneradio-bar,.hdm-in-app #oneradio-bar{display:none!important}.hdm-in-app body{padding-bottom:0!important}</style>
 	<?php
 }, 1 );
+
+// ---- Drehbuchseite /film/drehbuecher/ ----
+// Registrierung, Freigabe, Preise, Unterlagen und Bestellung verwalten weiter die Pictures-Plugins. Hier entsteht nur der Aufbau der Seite.
+
+function hdm_ist_drehbuch() { return (bool) preg_match( '#^/film/drehbuecher/?$#', hdm_pfad() ); }
+function hdm_drehbuchzeile( $p ) {
+	$frei  = OBP_Katalog::available( $p );
+	$teile = preg_split( '/\s[–-]\s/u', $p->get_name(), 2 );
+	$titel = trim( $teile[0] );
+	$folge = trim( preg_replace( '/^Drehbuch\s+|\s*\(PDF\)\s*$/u', '', $teile[1] ?? '' ) );
+	$text  = array_values( array_filter( hdm_absaetze( $p->get_description() ), function ( $x ) { return ! preg_match( '/^(Umfang|Format):/u', $x ); } ) );
+	$alles = hdm_klar( $p->get_short_description() . ' ' . $p->get_description() );
+	$daten = array( 'Umfang' => preg_match( '/ca\. \d+ Seiten/u', $alles, $m ) ? $m[0] : '', 'Laufzeit' => preg_match( '/ca\. \d+ Minuten/u', $alles, $m ) ? $m[0] : '', 'Format' => false !== stripos( $alles, 'PDF' ) ? 'PDF' : '' );
+	$bild  = $p->get_image_id() ? (string) wp_get_attachment_image_url( $p->get_image_id(), 'large' ) : '';
+	$html  = '<article class="bl-b"><div class="bl-c">' . hdm_bild( $bild, 'Cover: ' . trim( $titel . ', ' . $folge, ', ' ), true ) . '</div><div class="bl-i"><h2>' . esc_html( $titel ) . '</h2>' . ( $folge ? '<p class="bl-a">' . esc_html( $folge ) . '</p>' : '' )
+		. ( $text ? '<p class="bl-t">' . implode( '</p><p class="bl-t">', array_map( 'esc_html', $text ) ) . '</p>' : '' ) . '<dl>';
+	foreach ( $daten as $n => $w ) { $html .= $w ? '<div><dt>' . $n . '</dt><dd>' . esc_html( $w ) . '</dd></div>' : ''; }
+	return $html . '</dl></div><div class="bl-k"><p class="bl-st' . ( $frei ? '' : ' weg' ) . '">' . ( $frei ? 'Verfügbar' : 'Vergeben' ) . '</p><p class="bl-e">' . ( $frei ? 'Einzelstück, wird nur einmal vergeben. Den Preis sehen Sie nach der Freischaltung.' : 'Dieses Drehbuch ist bereits verkauft.' ) . '</p>'
+		. ( $frei ? '<a class="bl-btn" href="#anmeldung">Kostenlos registrieren</a>' : '' ) . '</div></article>';
+}
+function hdm_seite_drehbuch( $bereich ) {
+	$kopf = '<div class="bl bl-dreh"><div class="bl-kopf"><div class="hdm-w"><div><h1>Drehbücher</h1><p>Für Produktionsfirmen, Sender, Redaktionen und Regie. Von OneBerlin Pictures.</p></div>' . ( is_user_logged_in() ? '' : '<a class="bl-btn" href="#anmeldung">Anmelden oder registrieren</a>' ) . '</div></div>';
+	$ende = '<div class="bl-autor"><div class="hdm-w"><div><h2>Fragen zu Option, Lizenz oder Zusammenarbeit?</h2><p>OneBerlin Pictures, Michel Nörenberg, Telefon <a href="tel:+493043970651">030 43970651</a></p></div><a class="bl-btn" href="mailto:kontakt@oneberlinmedia.de?subject=Anfrage%20OneBerlin%20Pictures">E-Mail schreiben</a></div></div></div>';
+	$ab   = strpos( $bereich, '<h2 id="anmeldung"' );
+	// Angemeldete sehen den vollständigen Bereich mit Unterlagen, Preisen und Bestellung.
+	if ( is_user_logged_in() || false === $ab || ! is_callable( array( 'OBP_Katalog', 'scripts' ) ) ) { return $kopf . '<div class="hdm-w bl-konto">' . $bereich . '</div>' . $ende; }
+	$html = $kopf . '<div class="hdm-w bl-liste">';
+	$alle = OBP_Katalog::scripts();
+	foreach ( $alle as $p ) { $html .= hdm_drehbuchzeile( $p ); }
+	if ( ! $alle ) { $html .= '<p class="bl-leer">Zurzeit ist kein Drehbuch im Angebot.</p>'; }
+	$html .= '</div><div class="bl-weg"><div class="hdm-w"><h2>So kommen Sie zum Drehbuch</h2><ol><li><b>Registrieren</b>Mit E-Mail, Firma und Funktion. Das Konto ist kostenlos.</li><li><b>Freischaltung</b>Wir prüfen Ihr Konto. Danach sehen Sie Preis, Exposé und Serienbibel.</li><li><b>Bestellen</b>Sie erhalten den Vertrag per E-Mail und schicken ihn unterschrieben zurück.</li><li><b>Herunterladen</b>Wir schalten das Drehbuch als PDF in Ihrem Kundenkonto frei.</li></ol><p class="bl-hin">Nur für Fachleute der Film- und Fernsehbranche, kein Verkauf an Privatpersonen. Preise netto zuzüglich Mehrwertsteuer.</p></div></div>';
+	// Der Rest von [obp_bereich] ab „anmeldung“: Anmeldung und Registrierung samt Meldungen. Das letzte </div> gehört zur weggelassenen Hülle.
+	return $html . '<div class="hdm-w bl-konto">' . preg_replace( '#</div>\s*$#', '', substr( $bereich, $ab ) ) . '</div>' . $ende;
+}
+add_filter( 'do_shortcode_tag', function ( $html, $tag ) { return 'obp_bereich' === $tag && hdm_ist_drehbuch() ? hdm_seite_drehbuch( $html ) : $html; }, 10, 2 );
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! hdm_ist_drehbuch() ) { return; }
+	wp_enqueue_style( 'hdm-buecher', plugins_url( 'buecher.css', __FILE__ ), array(), HDM_VERSION );
+	wp_enqueue_style( 'hdm-drehbuch', plugins_url( 'drehbuch.css', __FILE__ ), array( 'hdm-buecher' ), HDM_VERSION );
+}, 99 );
