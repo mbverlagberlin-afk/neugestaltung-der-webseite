@@ -1,0 +1,39 @@
+/* HolDirPartner: Farben, Schrift und Knöpfe wie bei den anderen HolDir-Seiten */
+.hdp-bar{position:relative;background:#fff;color:#1c1413;border-bottom:1px solid #e6dbd8;font:16px/1.55 Inter,system-ui,sans-serif;margin:0!important;max-width:none!important}
+.hdp-bar *{box-sizing:border-box;min-width:0}
+.hdp-w{max-width:1240px;margin:0 auto;padding:12px max(4vw,16px) 0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px}
+.hdp-logo{padding-bottom:10px}.hdp-logo img{display:block;width:215px;height:auto}
+.hdp-bar nav{margin-left:auto;display:flex}.hdp-bar nav a{color:#1c1413;text-decoration:none;padding:14px 12px 11px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}.hdp-bar nav a:hover{color:#d3091c}.hdp-bar nav a[aria-current]{color:#d3091c;border-color:#d3091c}
+.hdp-bar :focus-visible{outline:3px solid #ffc629;outline-offset:-3px;border-radius:8px}
+.hdp-seite header.wp-block-template-part,.hdp-seite .ogs-header{margin-bottom:0!important}
+.hdp-seite main .wordads-tag,.hdp-seite main .sharedaddy{display:none!important}
+
+.hdp-seite .ano{--ano-navy:#1c1413;--ano-navy-2:#1c1413;--ano-blue:#d3091c;--ano-blue-d:#b00516;--ano-red:#1c1413;--ano-red-d:#3a2c2a;--ano-text:#1c1413;--ano-muted:#665855;--ano-line:#e6dbd8;--ano-bg:#faf5f3;--ano-r:20px;font-family:Inter,system-ui,sans-serif}
+.hdp-seite .ano h1{letter-spacing:-.035em;line-height:1.05}.hdp-seite .ano h2{letter-spacing:-.025em}
+.hdp-seite .ano-card,.hdp-seite .ano-price,.hdp-seite .ano-price--featured{box-shadow:none}
+.hdp-seite .ano-btn{min-height:48px;border-radius:14px}.hdp-seite .ano-btn--sm{min-height:38px;border-radius:10px}
+.hdp-seite .ano-btn:focus-visible,.hdp-seite .ano a:focus-visible,.hdp-seite .ano input:focus-visible,.hdp-seite .ano select:focus-visible,.hdp-seite .ano textarea:focus-visible,.hdp-seite .ano summary:focus-visible{outline-color:#ffc629}
+.hdp-seite .ano input:not([type=checkbox]):not([type=radio]),.hdp-seite .ano select,.hdp-seite .ano textarea{border-color:#a39390;border-radius:12px}
+.hdp-seite .ano input:focus,.hdp-seite .ano select:focus,.hdp-seite .ano textarea:focus{box-shadow:0 0 0 3px rgba(211,9,28,.15)}
+.hdp-seite .ano input[type=checkbox]{accent-color:#d3091c}
+.hdp-seite .ano-eyebrow{display:none}
+
+.hdp-seite .ano-hero{background:#d3091c;border-radius:0;padding:64px max(4vw,16px)}
+.hdp-seite .ano-hero__lead,.hdp-seite .ano-hero__points{color:#fff}.hdp-seite .ano-hero__points li::before{color:#ffc629}
+.hdp-seite .ano-hero .ano-btn--accent,.hdp-seite .ano-cta .ano-btn--accent{background:#ffc629;color:#1c1413!important}.hdp-seite .ano-hero .ano-btn--accent:hover,.hdp-seite .ano-cta .ano-btn--accent:hover{background:#f5b800}
+.hdp-seite .ano-cta{border-radius:0}.hdp-seite .ano-cta p{color:#fff}
+
+.hdp-seite .ano-dash__head{background:#d3091c}.hdp-seite .ano-dash__head .ano-muted{color:#fff}
+.hdp-seite .ano-nav__item.is-active{background:#fdecea}
+.hdp-seite .ano-alert:not(.ano-alert--warn){background:#faf5f3;border-color:#e6dbd8}
+.hdp-seite .ano-badge--paid{background:#efe8e6;color:#1c1413}
+.hdp-seite .ano-chart__bar{fill:#f0b9b5}.hdp-seite .ano-dot--bar{background:#f0b9b5}
+
+@media(max-width:1100px){.hdp-bar nav{margin-left:-8px;max-width:calc(100% + 16px);overflow-x:auto}.hdp-bar nav a{padding:10px 9px 9px;font-size:15px}.hdp-logo{padding-bottom:0}}
+@media(max-width:600px){.hdp-seite .ano-hero{padding-top:36px;padding-bottom:36px}}
+.hdp-bar nav a{flex:none}
+.hdp-seite .ano-narrow{margin-top:40px!important;margin-bottom:48px!important}
+.hdp-seite .ano-section--tint>*{margin-left:auto!important;margin-right:auto!important}
+.hdp-seite .ano-section--tint>.ano-section__lead{max-width:1152px}
+.hdp-seite .ano-login__links{margin-top:16px!important}.hdp-seite .ano-price__buy{margin-top:12px!important}
+.hdp-seite .ano-check{display:block;position:relative;padding-left:26px}.hdp-seite .ano-check input{position:absolute;left:0;top:3px;margin:0}

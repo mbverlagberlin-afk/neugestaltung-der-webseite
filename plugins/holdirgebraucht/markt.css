@@ -1,0 +1,50 @@
+/* HolDirGebraucht: gleiche Gestaltung wie HolDirApps */
+.hdg{position:relative;margin-top:0!important;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);background:#fff;color:#1c1413;font:16px/1.55 Inter,system-ui,sans-serif}
+.hdg *{box-sizing:border-box;min-width:0}.hdg img{max-width:100%;height:auto;display:block}
+.hdg h1,.hdg h2,.hdg h3,.hdg p{margin:0;padding:0;border:0;background:none;color:inherit;font-family:inherit;text-transform:none;text-align:left}.hdg a{color:#b80617}
+.hdg h1{font-size:36px;font-size:clamp(34px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.035em}
+.hdg h2{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.025em}.hdg h3{font-size:19px;line-height:1.25;font-weight:700}
+.hdg :focus-visible,.obm :focus-visible{outline:3px solid #ffc629;outline-offset:3px}
+.hdg-w{max-width:1240px;margin:0 auto;padding:0 16px;padding:0 max(4vw,16px)}.hdg-s{padding:36px 0;padding:clamp(32px,4vw,56px) 0}
+.hdg-bar .hdg-w{display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;padding-top:12px;padding-bottom:12px}.hdg-bar .hdg-logo img{width:236px}
+.hdg-bar nav{margin-left:auto;display:flex;flex-wrap:wrap}.hdg-bar nav a{color:#1c1413;text-decoration:none;padding:10px 12px;font-weight:500}.hdg-bar nav a:hover,.hdg-bar nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.hdg-hero{background:#d3091c;color:#fff;overflow:hidden}.hdg-hero .hdg-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:32px;align-items:center;min-height:460px}
+.hdg-hero p{margin:16px 0 24px;font-size:18px;max-width:36ch}
+.hdg form.hdg-find{display:flex;gap:10px;max-width:500px;margin:0}.hdg .hdg-find input{flex:1;height:54px;border:0;border-radius:16px;padding:0 20px;font:500 16px Inter,sans-serif;background:#fff;color:#1c1413;box-shadow:none}
+.hdg .hdg-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:16px;background:#ffc629;color:#1c1413;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer}.hdg .hdg-btn:hover{background:#f5b800}
+.hdg .hdg-btn.rot{background:#d3091c;color:#fff}.hdg .hdg-btn.rot:hover{background:#b00516}.hdg .hdg-btn.dunkel{background:#1c1413;color:#fff}.hdg .hdg-btn.dunkel:hover{background:#3a2c2a}
+.hdg-hero .hdg-btn{margin-top:14px}.hdg .hdg-find .hdg-btn{margin:0}.hdg .hdg-hero a.frei{color:#fff;margin-left:18px;font-weight:500}
+.hdg-tel{width:290px;justify-self:center;align-self:end;background:#fff;border:8px solid #1c1413;border-bottom:0;border-radius:36px 36px 0 0;overflow:hidden;height:410px;margin-top:40px}.hdg-tel img{width:100%}
+.hdg-klein .hdg-w{display:block;min-height:0;padding-top:44px;padding-bottom:44px}.hdg-klein h1{font-size:32px;font-size:clamp(30px,3.6vw,44px)}.hdg-klein p{margin-bottom:0;max-width:60ch}
+.hdg-kat{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:12px;margin-top:22px}.hdg .hdg-kat a{border:1px solid #e6dbd8;border-radius:20px;padding:16px;font-weight:700;font-size:15px;color:#1c1413;text-decoration:none;line-height:1.3}.hdg .hdg-kat a:hover{border-color:#d3091c;background:#fdf6f5}.hdg-kat svg{width:32px;height:32px;color:#d3091c;display:block;margin-bottom:12px}
+.hdg-app-band{background:#ffc629;scroll-margin-top:90px}.hdg-app-band .hdg-w{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:center}.hdg-app-band .t{padding:48px 0}.hdg-app-band p{margin-top:12px;max-width:56ch}.hdg-app-band ul{padding-left:20px;margin:14px 0 22px}.hdg-app-band small{display:block;margin-top:10px;font-size:14px}.hdg-app-band .hdg-tel{width:260px;height:330px}
+.hdg-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:20px}.hdg-3 p{color:#665855;margin-top:4px}
+.hdg-preis{border:1px solid #e6dbd8;border-radius:20px;padding:22px}.hdg-preis b{display:block;font-size:34px;letter-spacing:-.03em;margin:6px 0 2px}.hdg-preis.top{border:2px solid #ffc629}
+.hdg-text{max-width:70ch}.hdg-text h2{margin:34px 0 10px;font-size:24px}.hdg-text h2:first-child{margin-top:0}.hdg-text ul{margin:0;padding-left:22px}.hdg-text li{margin-bottom:6px}
+
+/* Suche mit Treffern: nur Liste und Filter zeigen */
+.hdg-suche .hdg-start{display:none}
+html:not(.hdg-suche) .obm-markt .obm-chips{display:none}
+
+/* Bereiche von OneBerlin Markt: Liste, Anzeige, Formular, Konto */
+.obm{--navy:#1c1413;--gold:#ffc629;--grau:#665855;--hell:#f7f1ef;--rand:#e6dbd8;max-width:1240px;padding:24px 16px 56px;padding:clamp(24px,3vw,40px) max(4vw,16px) 56px;color:#1c1413;font-family:Inter,system-ui,sans-serif}
+.obm a{color:#b80617}.obm h1.obm-titel,.obm h2.obm-titel{font-size:28px;font-weight:800;letter-spacing:-.025em;color:#1c1413;border:0;padding:0}
+.obm-markt .obm-kopf{display:none}
+.obm .obm-btn{border-radius:14px;border:1px solid #1c1413;background:#fff;color:#1c1413!important;padding:14px 22px;font-family:inherit}.obm .obm-btn:hover{background:#1c1413;color:#fff!important}
+.obm .obm-btn-gold,.obm .obm-filter .obm-btn,.obm .obm-form button[type=submit]{background:#d3091c;border-color:#d3091c;color:#fff!important}.obm .obm-btn-gold:hover,.obm .obm-filter .obm-btn:hover,.obm .obm-form button[type=submit]:hover{background:#b00516;border-color:#b00516;color:#fff!important}
+.obm .obm-btn-klein{padding:9px 14px;border-radius:11px}
+.obm .obm-filter{border:0;border-radius:20px;padding:16px}.obm .obm-filter input,.obm .obm-filter select,.obm .obm-form input[type=text],.obm .obm-form input[type=number],.obm .obm-form select,.obm .obm-form textarea{min-height:48px;border:1px solid #a39390;border-radius:12px;padding:10px 14px;color:#1c1413;font-size:16px}
+.obm-mehr{grid-column:1/-1}.obm-mehr summary{cursor:pointer;font-weight:500;padding:6px 0}.obm-mehr-inhalt{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:8px}
+.obm .obm-chip{border-radius:14px;padding:10px 18px;font-weight:500;font-size:15px;color:#1c1413}.obm .obm-chip.aktiv,.obm .obm-chip:hover{background:#1c1413;border-color:#1c1413;color:#fff!important}
+.obm-karte,.obm-box,.obm-konto-zeile,.obm-leer,.obm-login,.obm-galerie .obm-gross{border-radius:20px!important}.obm-karte:hover{transform:none;box-shadow:none;border-color:#d3091c}
+.obm-karte.top{box-shadow:none;border:2px solid #ffc629}.obm-preis{font-size:20px;letter-spacing:-.02em}.obm-badge{border-radius:8px}.obm-badge-verkauft{background:#1c1413}
+.obm-karte-text h3{font-weight:700;letter-spacing:0}.obm-form fieldset{border-radius:16px}.obm-hinweis{border-left:0;border-radius:14px}
+.obm-tipps{background:#fff6dc;border-color:#ffc629;border-radius:20px}.obm-seiten a,.obm-seiten span{border-radius:12px;padding:10px 16px}
+.obm-leer p,.obm-login p{max-width:52ch;margin-left:auto;margin-right:auto}
+
+@media(max-width:820px){.hdg-hero .hdg-w{grid-template-columns:1fr;padding-top:32px;gap:0}.hdg-klein .hdg-w{padding-top:30px;padding-bottom:30px}.hdg-app-band .hdg-w{grid-template-columns:1fr;gap:0}.hdg-app-band .t{padding-bottom:0}.hdg-hero .hdg-tel{display:none}.hdg-hero .hdg-w{padding-bottom:32px}.hdg-app-band .hdg-tel{height:300px}.hdg-bar nav{margin-left:-8px}.hdg-bar nav a{padding:8px;font-size:15px}.hdg-kat{grid-template-columns:1fr 1fr;gap:10px}.hdg-kat a:last-child:nth-child(odd){grid-column:1/-1}}
+.hdg-app .hdg-hero .hdg-tel{display:none}.hdg-app .hdg-hero .hdg-w{min-height:0;padding-top:28px;padding-bottom:28px;grid-template-columns:1fr}
+@media(max-width:400px){.hdg .hdg-hero a.frei{display:inline-block;margin:14px 0 0}}
+
+/* Die Überschrift steht schon im roten Kopf */
+.obm-login .obm-titel{display:none}

@@ -1,0 +1,45 @@
+/* HolDirShop: Farben, Schrift und Knöpfe wie bei den anderen HolDir-Seiten */
+.hds{position:relative;margin:0!important;width:100%;max-width:none!important;background:#fff;color:#1c1413;font:16px/1.55 Inter,system-ui,sans-serif}
+.hds *{box-sizing:border-box;min-width:0}.hds img{max-width:100%;height:auto;display:block}
+.hds h1,.hds p{margin:0;padding:0;color:inherit;font-family:inherit;text-align:left}
+.hds :focus-visible{outline:3px solid #ffc629;outline-offset:3px;border-radius:8px}
+.hds-w{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.hds-seite header.wp-block-template-part,.hds-seite .ogs-header{margin-bottom:0!important}
+
+.hds-bar{border-bottom:1px solid #e6dbd8}.hds-bar .hds-w{display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;padding-top:12px}.hds-logo{padding-bottom:10px}.hds-logo img{width:190px}
+.hds-bar nav{margin-left:auto;display:flex}.hds-bar nav a{color:#1c1413;text-decoration:none;padding:14px 14px 11px;font-weight:600;border-bottom:3px solid transparent}.hds-bar nav a:hover{color:#d3091c}.hds-bar nav a[aria-current]{color:#d3091c;border-color:#d3091c}
+
+.hds-hero{background:#d3091c;color:#fff;overflow:hidden}.hds-hero .hds-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;height:460px}
+.hds h1{font-size:clamp(34px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.035em}.hds-hero p{margin:16px 0 24px;font-size:18px;max-width:38ch}
+.hds-find{display:flex;gap:10px;max-width:500px;margin:0}.hds .hds-find input[type=search]{flex:1;height:54px;border:0;border-radius:16px;padding:0 20px;font:500 16px Inter,sans-serif;background:#fff;color:#1c1413;box-shadow:none}
+.hds .hds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:16px;background:#ffc629;color:#1c1413;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer;margin-top:14px}.hds .hds-btn:hover{background:#f5b800}.hds .hds-btn.dunkel{background:#1c1413;color:#fff;margin:0}.hds .hds-btn.dunkel:hover{background:#3a2c2a}
+.hds-stapel{display:flex;align-self:start;align-items:flex-start;justify-content:center;gap:22px}.hds-stapel a{flex:0 1 200px;margin-top:84px;background:#fff;box-shadow:0 14px 30px rgba(60,0,6,.35)}.hds-stapel a:nth-child(2){margin-top:140px}.hds-stapel a:nth-child(3){margin-top:48px}.hds-stapel img{width:100%}
+
+/* Produktlisten und Produktseiten */
+.hds-seite main{color:#1c1413}
+.hds-seite .ogs-shop{padding-top:32px!important}
+.hds-seite .wc-block-product{border-color:#e6dbd8!important;border-radius:20px!important;box-shadow:none!important}.hds-seite .wc-block-product:hover{border-color:#d3091c!important;transform:none!important}
+.hds-seite .wc-block-product .wp-block-post-title a,.hds-seite .wc-block-product .wc-block-components-product-price,.hds-seite .wc-block-product .wc-block-components-product-price *{color:#1c1413!important}
+.hds-seite .wc-block-product .wp-block-button__link{border-radius:14px!important;background:#d3091c!important;color:#fff!important;font-weight:700}.hds-seite .wc-block-product .wp-block-button__link:hover{background:#b00516!important}
+.hds-seite select.orderby{min-height:46px;border:1px solid #a39390;border-radius:12px;padding:8px 14px;background:#fff;color:#1c1413;font:500 15px Inter,sans-serif}
+
+@media(max-width:820px){.hds-hero .hds-w{grid-template-columns:1fr;height:auto;padding-top:32px;padding-bottom:32px}.hds-stapel{display:none}.hds-bar nav{margin-left:-8px;max-width:calc(100% + 16px);overflow-x:auto}.hds-bar nav a{padding:10px 9px 9px;font-size:15px;white-space:nowrap}.hds-logo{padding-bottom:0}}
+
+/* Inhalt bündig zum Logo, alte Blau- und Goldtöne ersetzen */
+.hds-seite main{max-width:1240px!important;margin-left:auto!important;margin-right:auto!important;padding-left:max(4vw,16px)!important;padding-right:max(4vw,16px)!important;box-sizing:border-box}
+.hds-seite main>*,.hds-seite main .alignwide{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0;padding-right:0}
+.hds-seite main .wc-block-breadcrumbs{padding-top:24px}
+.hds-seite main h1,.hds-seite main h2,.hds-seite main h3{color:#1c1413!important}
+.hds-seite .single-product-page .price,.hds-seite .single-product-page .price *,.hds-seite .single-product-page .wc-block-components-product-price,.hds-seite .single-product-page .wc-block-components-product-price *{color:#1c1413!important}
+.hds-seite .ogs-cat-box{border-color:#e6dbd8!important;border-radius:20px!important}.hds-seite .ogs-cat-box a{color:#1c1413!important}.hds-seite .ogs-cat-box .ogs-cur>a{background:#d3091c!important;border-color:#d3091c!important;box-shadow:none!important;color:#fff!important}.hds-seite .ogs-cat-box .ogs-cur>a *{color:#fff!important}.hds-seite .ogs-tg{color:#d3091c!important}
+.hds-seite .filter-toggle{color:#1c1413!important;border-color:#a39390!important}
+.hds-leer .hds-w{padding-top:32px}.hds-leer p+p{margin-top:6px}.hds-leer b{font-size:20px}
+
+/* Produktseite auf dem Handy: nichts breiter als der Bildschirm */
+.hds-seite main,.hds-seite main>*,.hds-seite main .wp-block-columns,.hds-seite main .wp-block-column,.hds-seite main .wp-block-woocommerce-product-image-gallery,.hds-seite main .woocommerce-product-gallery{min-width:0;box-sizing:border-box}
+.hds-seite main>*,.hds-seite main .wp-block-column,.hds-seite main .woocommerce-product-gallery{max-width:100%!important}
+@media(max-width:781px){.hds-seite main .woocommerce-product-gallery{width:100%!important;margin-left:0!important;margin-right:0!important}.hds-seite.single-product main ul.wc-block-product-template{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}.hds-seite.single-product main ul.wc-block-product-template>li{width:auto!important;max-width:none!important;min-width:0!important}}
+
+/* Hinweis auf die App */
+.hds-appband{background:#ffc629;margin-top:64px;scroll-margin-top:20px}.hds-appband .hds-w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding-top:40px;padding-bottom:40px}.hds-appband h2{margin:0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.025em;color:#1c1413}.hds-appband p{max-width:56ch;margin:8px 0 0;color:#1c1413}.hds-appband small{display:block;margin-top:10px;font-size:14px;color:#1c1413}.hds-appband small a{color:#1c1413!important;text-decoration:underline}
+@media(max-width:820px){.hds-appband .hds-w{display:block;padding-top:32px;padding-bottom:32px}.hds-appband .hds-w>div+div{margin-top:20px}}

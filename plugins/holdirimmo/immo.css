@@ -1,0 +1,49 @@
+/* HolDirImmo: gleiche Gestaltung wie HolDirApps */
+.hdi{position:relative;margin-top:0!important;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);background:#fff;color:#1c1413;font:16px/1.55 Inter,system-ui,sans-serif}
+.hdi *{box-sizing:border-box;min-width:0}.hdi img{max-width:100%;height:auto;display:block}
+.hdi h1,.hdi h2,.hdi h3,.hdi p{margin:0;padding:0;border:0;background:none;color:inherit;font-family:inherit;text-transform:none;text-align:left}.hdi a{color:#b80617}
+.hdi h1{font-size:36px;font-size:clamp(34px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.035em}
+.hdi h2{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.025em}.hdi h3{font-size:19px;line-height:1.25;font-weight:700}
+.hdi :focus-visible,.obm :focus-visible{outline:3px solid #ffc629;outline-offset:3px}
+.hdi-w{max-width:1240px;margin:0 auto;padding:0 16px;padding:0 max(4vw,16px)}.hdi-s{padding:36px 0;padding:clamp(32px,4vw,56px) 0}
+.hdi-bar .hdi-w{display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;padding-top:12px;padding-bottom:12px}.hdi-bar .hdi-logo img{width:236px}
+.hdi-bar nav{margin-left:auto;display:flex;flex-wrap:wrap}.hdi-bar nav a{color:#1c1413;text-decoration:none;padding:10px 12px;font-weight:500}.hdi-bar nav a:hover,.hdi-bar nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.hdi-hero{background:#d3091c;color:#fff;overflow:hidden}.hdi-hero .hdi-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:32px;align-items:center;min-height:460px}
+.hdi-hero p{margin:16px 0 24px;font-size:18px;max-width:36ch}
+.hdi form.hdi-find{display:flex;gap:10px;max-width:500px;margin:0}.hdi .hdi-find input{flex:1;height:54px;border:0;border-radius:16px;padding:0 20px;font:500 16px Inter,sans-serif;background:#fff;color:#1c1413;box-shadow:none}
+.hdi .hdi-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:16px;background:#ffc629;color:#1c1413;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer}.hdi .hdi-btn:hover{background:#f5b800}
+.hdi .hdi-btn.rot{background:#d3091c;color:#fff}.hdi .hdi-btn.rot:hover{background:#b00516}.hdi .hdi-btn.dunkel{background:#1c1413;color:#fff}.hdi .hdi-btn.dunkel:hover{background:#3a2c2a}
+.hdi-hero .hdi-btn{margin-top:14px}.hdi .hdi-find .hdi-btn{margin:0}.hdi .hdi-hero a.frei{color:#fff;margin-left:18px;font-weight:500}
+.hdi-tel{width:290px;justify-self:center;align-self:end;background:#fff;border:8px solid #1c1413;border-bottom:0;border-radius:36px 36px 0 0;overflow:hidden;height:410px;margin-top:40px}.hdi-tel img{width:100%}
+.hdi-klein .hdi-w{display:block;min-height:0;padding-top:44px;padding-bottom:44px}.hdi-klein h1{font-size:32px;font-size:clamp(30px,3.6vw,44px)}.hdi-klein p{margin-bottom:0;max-width:60ch}
+.hdi-kat{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:22px}.hdi .hdi-kat a{border:1px solid #e6dbd8;border-radius:20px;padding:16px;font-weight:700;font-size:15px;color:#1c1413;text-decoration:none;line-height:1.3}.hdi .hdi-kat a:hover{border-color:#d3091c;background:#fdf6f5}.hdi-kat svg{width:32px;height:32px;color:#d3091c;display:block;margin-bottom:12px}
+.hdi-app-band{background:#ffc629;scroll-margin-top:90px}.hdi-app-band .hdi-w{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:center}.hdi-app-band .t{padding:48px 0}.hdi-app-band p{margin-top:12px;max-width:56ch}.hdi-app-band ul{padding-left:20px;margin:14px 0 22px}.hdi-app-band small{display:block;margin-top:10px;font-size:14px}.hdi-app-band .hdi-tel{width:260px;height:330px}
+.hdi-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:20px}.hdi-3 p{color:#665855;margin-top:4px}
+.hdi-preis{border:1px solid #e6dbd8;border-radius:20px;padding:22px}.hdi-preis b{display:block;font-size:34px;letter-spacing:-.03em;margin:6px 0 2px}.hdi-preis.top{border:2px solid #ffc629}
+.hdi-text{max-width:70ch}.hdi-text h2{margin:34px 0 10px;font-size:24px}.hdi-text h2:first-child{margin-top:0}.hdi-text ul{margin:0;padding-left:22px}.hdi-text li{margin-bottom:6px}
+
+/* Suche mit Treffern: nur Liste und Filter zeigen */
+.hdi-suche .hdi-start{display:none}
+
+/* Bereiche von OneBerlin Immobilien: Liste, Objekt, Formular, Tarife, Konto */
+.obi{--n:#1c1413;--g:#ffc629;--m:#665855;--l:#e6dbd8;--rand:16px;position:relative;box-sizing:border-box;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);padding:24px var(--rand) 56px;color:#1c1413!important;font-family:Inter,system-ui,sans-serif}
+.obi a{color:#b80617}.obi :focus-visible{outline:3px solid #ffc629;outline-offset:3px}
+.obi .obi-kopf{display:none}
+.obi .obi-btn,.obi a.obi-btn{background:#d3091c!important;color:#fff!important;border-radius:14px;padding:14px 22px;min-height:48px;font-family:inherit;font-size:16px;line-height:1.25}.obi .obi-btn:hover,.obi a.obi-btn:hover{background:#b00516!important}
+.obi .obi-link{color:#b80617;font-size:15px;padding:8px 0}
+.obi form.obi-filter{background:#f7f1ef!important;border:0;border-radius:20px;padding:16px}.obi-filter label,.obi-form label{font-weight:500;color:#1c1413}
+.obi .obi-filter input,.obi .obi-filter select,.obi-form input[type=text],.obi-form input[type=number],.obi-form input[type=email],.obi-form input[type=date],.obi-form input[type=tel],.obi-form select,.obi-form textarea{min-height:48px;border:1px solid #a39390;border-radius:12px;padding:10px 14px;color:#1c1413;background:#fff;font-size:16px}
+.obi .obi-karte{border-radius:20px}.obi .obi-karte:hover{transform:none;box-shadow:none;border-color:#d3091c}.obi .obi-rang-2{border:2px solid #ffc629;box-shadow:none}.obi .obi-rang-1{border-color:#1c1413}
+.obi .obi-bild{background:#f7f1ef}.obi .obi-preis{font-size:20px;font-weight:800;letter-spacing:-.02em}.obi .obi-badge,.obi .obi-tag{border-radius:8px}.obi .obi-badge-miete{background:#d3091c}.obi .obi-tag{background:#f7f1ef;color:#1c1413}.obi .obi-tag-2{background:#ffc629}
+.obi .obi-seiten .page-numbers{border-radius:12px;padding:10px 16px}
+.obi .obi-hinweis{border-radius:16px;border:0}.obi .obi-hinweis-info{background:#f7f1ef!important}
+.obi .obi-form fieldset,.obi .obi-zeile-objekt{border-radius:20px}.obi .obi-gross img{border-radius:20px}.obi .obi-mini img{border-radius:12px}
+.obi .obi-h,.obi .obi-detail h2,.obi-detail h2{font-size:24px;font-weight:800;letter-spacing:-.025em;color:#1c1413!important;font-family:inherit;border:0;padding:0}
+.obi .obi-tarif{border-width:1px;border-radius:20px;padding:22px}.obi .obi-tarif-premium,.obi .obi-tarif.aktiv{border:2px solid #ffc629!important;box-shadow:none}.obi .obi-tarif:has(input:checked){border:2px solid #ffc629!important;box-shadow:none}
+.obi .obi-tp{font-size:30px;letter-spacing:-.03em}.obi .obi-tarif ul{color:#1c1413}.obi .obi-tarif li:before{color:#d3091c}.obi .obi-tarif-band{background:#ffc629!important;color:#1c1413!important;border-radius:8px}
+.obi-form .obi-tarif{display:flex}
+
+@media(max-width:820px){.hdi-hero .hdi-w{grid-template-columns:1fr;padding-top:32px;gap:0}.hdi-klein .hdi-w{padding-top:30px;padding-bottom:30px}.hdi-app-band .hdi-w{grid-template-columns:1fr;gap:0}.hdi-app-band .t{padding-bottom:0}.hdi-hero .hdi-tel{display:none}.hdi-hero .hdi-w{padding-bottom:32px}.hdi-app-band .hdi-tel{height:300px}.hdi-bar nav{margin-left:-8px}.hdi-bar nav a{padding:8px;font-size:15px}.hdi-kat{grid-template-columns:1fr 1fr;gap:10px}.hdi-kat a:last-child:nth-child(odd){grid-column:1/-1}}
+.hdi-app .hdi-hero .hdi-tel{display:none}.hdi-app .hdi-hero .hdi-w{min-height:0;padding-top:28px;padding-bottom:28px;grid-template-columns:1fr}
+@media(max-width:400px){.hdi .hdi-hero a.frei{display:inline-block;margin:14px 0 0}}
+@supports (width:max(1px,2px)){.obi{--rand:calc(max(0px,(100vw - 1240px)/2) + max(4vw,16px));padding-top:clamp(24px,3vw,40px)}}
