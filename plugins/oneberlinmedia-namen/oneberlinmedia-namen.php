@@ -2,7 +2,7 @@
 /*
 Plugin Name: OneBerlinMedia Namen
 Description: Zeigt auf der ganzen Webseite die neuen Namen (OneBerlinShop, OneBerlinMedien, OneBerlinMusic und so weiter) statt der alten. Ausschalten bringt die alten Namen zurück.
-Version: 1.1.2
+Version: 1.2.0
 Author: OneBerlinMedia
 */
 if (!defined('ABSPATH')) exit;
@@ -51,6 +51,9 @@ function obn_seite($h) {
         $h = preg_replace('~https?://(?:i\d\.wp\.com/)?[a-z0-9.-]+/wp-content/' . preg_quote($alt, '~') . '(?:\?[^"\'\s<>]*)?~', $url, $h) ?? $h;
         $h = preg_replace('~https?:\\\\/\\\\/(?:i\d\.wp\.com\\\\/)?[a-z0-9.-]+\\\\/wp-content\\\\/' . str_replace('/', '\\\\\\\\/', preg_quote($alt, '~')) . '(?:\?[^"\'\s<>]*)?~', str_replace('/', '\/', $url), $h) ?? $h;
     }
+    // Neue Bilder der App und der neue Dateiname beim Herunterladen.
+    $h = preg_replace('~klangblick-([1-4])\.png~', 'oneberlinmusic-$1.png', $h) ?? $h;
+    $h = str_replace(array('oneberlinmusic-4.png|einzelne Titel und Hörbücher', 'onestream-app1/releases/latest/download/Klangblick.apk'), array('oneberlinmusic-4.png|Downloads zum Hören ohne Internet', 'onestream-app1/releases/latest/download/OneBerlinMusic.apk'), $h);
     return obn_text($h);
 }
 add_action('template_redirect', function () {
