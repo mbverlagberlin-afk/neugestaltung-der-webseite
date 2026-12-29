@@ -1,21 +1,21 @@
 <?php
 /**
- * Plugin Name: OneBerlin News
- * Description: Die Online-Zeitung OneBerlin News (/news/): führt Blogbeiträge, OneNews-Meldungen und Magazinseiten auf einer Titelseite mit Rubriken, Tageshoroskop, Suche und Live-Bereich zusammen. Shortcodes: [holdirnews], [holdirnews_kopf], [holdirnews_rubrik], [holdirnews_vorspann], [holdirnews_mehr].
- * Version: 3.0.2
+ * Plugin Name: OneBerlinNews
+ * Description: Die Online-Zeitung OneBerlinNews (/news/): führt Blogbeiträge, OneNews-Meldungen und Magazinseiten auf einer Titelseite mit Rubriken, Tageshoroskop, Suche und Live-Bereich zusammen. Shortcodes: [holdirnews], [holdirnews_kopf], [holdirnews_rubrik], [holdirnews_vorspann], [holdirnews_mehr].
+ * Version: 3.0.3
  * Author: OneBerlinMedia
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const HDN_VERSION  = '3.0.2';
+const HDN_VERSION  = '3.0.3';
 const HDN_MAGAZIN  = 'testmagazin'; // Seiten darunter sind Magazinbeiträge
 const HDN_JE_SEITE = 20;
 
 /** Früherer Name in Menü, Ticker und Texten: beim Anzeigen ersetzen. Adressen, Dateinamen und die App-Kennung bleiben. */
 function hdn_umbenannt( $html ) {
-	$neu = preg_replace( '~(?<![\\w/.-])HolDirNews(?!App|[/_-]|\\.apk)~u', 'OneBerlin News', $html );
+	$neu = preg_replace( '~(?<![\\w/.-])HolDirNews(?!App|[/_-]|\\.apk)~u', 'OneBerlinNews', $html );
 	// Ein älteres Skript im Seiteninhalt ersetzt „OneBerlin“ am Titelanfang; den Namen der Zeitung lässt es damit in Ruhe.
 	return null === $neu ? $html : str_replace( 'document.title.replace(/^OneBerlin /', 'document.title.replace(/^OneBerlin (?!News)/', $neu );
 }
@@ -111,7 +111,7 @@ function hdn_anfang( $p ) {
 }
 /** Ältere Texte nennen die Bereiche noch mit ihren früheren Namen. */
 function hdn_namen( $t ) {
-	return strtr( $t, array( 'OneTest-Magazin' => 'Ratgeber von OneBerlin News', 'OneBerlin Gebrauchtmarkt' => 'Kleinanzeigenmarkt HolDirGebraucht', 'HolDirNews' => 'OneBerlin News', 'OneMagazin' => 'OneBerlin News', 'OneNews' => 'OneBerlin News', 'OneTest' => 'OneBerlin News' ) );
+	return strtr( $t, array( 'OneTest-Magazin' => 'Ratgeber von OneBerlinNews', 'OneBerlin Gebrauchtmarkt' => 'Kleinanzeigenmarkt HolDirGebraucht', 'HolDirNews' => 'OneBerlinNews', 'OneMagazin' => 'OneBerlinNews', 'OneNews' => 'OneBerlinNews', 'OneTest' => 'OneBerlinNews' ) );
 }
 /** Links auf gelöschte Seiten: Radio läuft jetzt bei Klangblick, der Rest wird normaler Text. */
 function hdn_links( $t ) {
@@ -180,7 +180,7 @@ function hdn_karte( $p, $art = 'text', $h = 'h3' ) {
 
 /** Zeitungskopf: Datum, Logo, Suche, Rubriken. */
 function hdn_kopf( $aktiv = '', $titelseite = false ) {
-	$logo  = '<img src="' . esc_url( plugins_url( 'oneberlin-news.png', __FILE__ ) ) . '" alt="OneBerlin News" width="120" height="120">';
+	$logo  = '<img src="' . esc_url( plugins_url( 'oneberlin-news.png', __FILE__ ) ) . '" alt="OneBerlinNews" width="120" height="120">';
 	$logo  = '<a class="hdn-logo" href="' . hdn_adresse() . '">' . $logo . '</a>';
 	$menue = '<a href="' . hdn_adresse() . '"' . ( 'start' === $aktiv ? ' aria-current="page"' : '' ) . '>Titelseite</a>';
 	foreach ( hdn_rubriken() as $k => $n ) {
@@ -202,7 +202,7 @@ function hdn_wetter() {
 	return $muster && 'wp_block' === $muster->post_type && 'publish' === $muster->post_status ? '<div class="hdn-wetter">' . do_blocks( $muster->post_content ) . '</div>' : '';
 }
 function hdn_app() {
-	return '<div class="hdn-app hdn-nur-web" id="app"><div class="hdn-w"><div><h2>OneBerlin News als App</h2><p>Die Zeitung auf deinem Android-Handy. Auf Wunsch meldet sie dir neue Artikel, Updates kommen automatisch.</p></div><div><a class="hdn-btn" href="https://raw.githubusercontent.com/mbverlagberlin-afk/eigener-app-store-auf-webseite/main/news/update/HolDirNews.apk" rel="nofollow">App herunterladen</a><small>Kostenlos, ab Android 8. Auch bei <a href="/app-store/#holdirnews">HolDirApps</a>.</small></div></div></div>';
+	return '<div class="hdn-app hdn-nur-web" id="app"><div class="hdn-w"><div><h2>OneBerlinNews als App</h2><p>Die Zeitung auf deinem Android-Handy. Auf Wunsch meldet sie dir neue Artikel, Updates kommen automatisch.</p></div><div><a class="hdn-btn" href="https://raw.githubusercontent.com/mbverlagberlin-afk/eigener-app-store-auf-webseite/main/news/update/HolDirNews.apk" rel="nofollow">App herunterladen</a><small>Kostenlos, ab Android 8. Auch bei <a href="/app-store/#holdirnews">HolDirApps</a>.</small></div></div></div>';
 }
 
 /** Auf die Titelseite kommt nur Frisches (heute und gestern). Ratgeber bleiben. Reicht es nicht, füllen die neuesten auf. */
@@ -288,7 +288,7 @@ add_shortcode( 'holdirnews_rubrik', function () {
 	$p = get_queried_object();
 	if ( ! hdn_ist_artikel( $p ) ) { return ''; }
 	$r = hdn_rubrik( $p );
-	return '<p class="hdn-krumen"><a href="' . hdn_adresse() . '">OneBerlin News</a> <span aria-hidden="true">/</span> <a href="' . hdn_adresse( array( 'thema' => $r ) ) . '">' . esc_html( hdn_rubriken()[ $r ] ) . '</a></p>';
+	return '<p class="hdn-krumen"><a href="' . hdn_adresse() . '">OneBerlinNews</a> <span aria-hidden="true">/</span> <a href="' . hdn_adresse( array( 'thema' => $r ) ) . '">' . esc_html( hdn_rubriken()[ $r ] ) . '</a></p>';
 } );
 add_shortcode( 'holdirnews_vorspann', function () {
 	$p = get_queried_object();
@@ -326,10 +326,10 @@ add_action( 'wp_enqueue_scripts', function () {
 
 /** Der Nachrichten-Ticker im Seitenkopf und das Live-Studio tragen den neuen Namen. */
 add_filter( 'render_block', function ( $html, $block ) {
-	return isset( $block['blockName'] ) && 'core/html' === $block['blockName'] && strpos( $html, 'id="ob-newsbar"' ) !== false ? str_replace( 'OneNews', 'OneBerlin News', $html ) : $html;
+	return isset( $block['blockName'] ) && 'core/html' === $block['blockName'] && strpos( $html, 'id="ob-newsbar"' ) !== false ? str_replace( 'OneNews', 'OneBerlinNews', $html ) : $html;
 }, 10, 2 );
 add_filter( 'do_shortcode_tag', function ( $html, $tag ) {
-	return is_string( $html ) && strpos( $tag, 'onenews' ) === 0 ? str_replace( 'OneNews', 'OneBerlin News', $html ) : $html;
+	return is_string( $html ) && strpos( $tag, 'onenews' ) === 0 ? str_replace( 'OneNews', 'OneBerlinNews', $html ) : $html;
 }, 20, 2 );
 
 /** Die alten Übersichten führen zur Zeitung. Einzelne Artikel behalten ihre Adresse. */
@@ -342,7 +342,7 @@ add_action( 'template_redirect', function () {
 		$ziel = array( 'thema' => 'berlin-brandenburg' === $s ? 'berlin' : ( 'nachrichten-aktuelles' === $s ? 'panorama' : 'oneberlin' ) );
 	}
 	if ( null !== $ziel ) {
-		wp_safe_redirect( add_query_arg( $ziel, home_url( '/news/' ) ), 301, 'OneBerlin News' );
+		wp_safe_redirect( add_query_arg( $ziel, home_url( '/news/' ) ), 301, 'OneBerlinNews' );
 		exit;
 	}
 }, 1 );
@@ -351,9 +351,9 @@ add_action( 'template_redirect', function () {
 add_filter( 'pre_get_document_title', function ( $t ) {
 	if ( ! preg_match( '#^/news/?$#', hdn_pfad() ) ) { return $t; }
 	$r = hdn_rubriken();
-	if ( '' !== hdn_wert( 'suche' ) ) { return 'Suche – OneBerlin News'; }
+	if ( '' !== hdn_wert( 'suche' ) ) { return 'Suche – OneBerlinNews'; }
 	$th = hdn_thema();
-	return 'horoskop' === $th ? 'Horoskop für heute: alle Sternzeichen – OneBerlin News' : ( isset( $r[ $th ] ) ? $r[ $th ] . ' – OneBerlin News' : 'OneBerlin News – Nachrichten aus Berlin, Deutschland und der Welt' );
+	return 'horoskop' === $th ? 'Horoskop für heute: alle Sternzeichen – OneBerlinNews' : ( isset( $r[ $th ] ) ? $r[ $th ] . ' – OneBerlinNews' : 'OneBerlinNews – Nachrichten aus Berlin, Deutschland und der Welt' );
 }, 99 );
 add_filter( 'wp_robots', function ( $r ) {
 	if ( preg_match( '#^/news/?$#', hdn_pfad() ) && '' !== hdn_wert( 'suche' ) ) { $r['noindex'] = true; }
@@ -423,4 +423,4 @@ add_filter( 'get_canonical_url', function ( $url, $p ) {
 
 // ---- Abos anlegen und Preise einstellen ----
 if ( ! class_exists( 'OBM_Abos' ) ) { require __DIR__ . '/bereich-abos.php'; }
-OBM_Abos::bereich( 'news', array( 'name' => 'OneBerlin News', 'seite' => '/news/' ) );
+OBM_Abos::bereich( 'news', array( 'name' => 'OneBerlinNews', 'seite' => '/news/' ) );

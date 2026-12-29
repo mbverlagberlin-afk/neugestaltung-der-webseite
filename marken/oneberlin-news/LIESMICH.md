@@ -1,4 +1,4 @@
-# OneBerlin News
+# OneBerlinNews
 
 Name und Logo der Nachrichtenseite (/news/) und der zugehörigen App, vom Inhaber vorgegeben.
 

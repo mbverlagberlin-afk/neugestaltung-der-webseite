@@ -27,7 +27,7 @@ diff -ruN alt/app/src/main/java/de/onemultimedia/holdirnews/MainActivity.java ne
          symbol.setImageResource(R.drawable.symbol);
          kopf.addView(symbol, new LinearLayout.LayoutParams(dp(32), dp(32)));
 -        TextView name = text("HolDirNews", 20, true, R.color.text);
-+        TextView name = text("OneBerlin News", 20, true, R.color.text);
++        TextView name = text("OneBerlinNews", 20, true, R.color.text);
          name.setLetterSpacing(-.03f);
          name.setPadding(dp(10), 0, 0, 0);
          kopf.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
@@ -75,7 +75,7 @@ diff -ruN alt/app/src/main/res/values/werte.xml neu/app/src/main/res/values/wert
  <?xml version="1.0" encoding="utf-8"?>
  <resources>
 -    <string name="app_name">HolDirNews</string>
-+    <string name="app_name">OneBerlin News</string>
++    <string name="app_name">OneBerlinNews</string>
      <color name="rot">#D3091C</color>
      <color name="gelb">#FFC629</color>
      <color name="text">#1C1413</color>
