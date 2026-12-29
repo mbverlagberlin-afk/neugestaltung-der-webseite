@@ -2,7 +2,7 @@
 /*
 Plugin Name: OneBerlinMedia Namen
 Description: Zeigt auf der ganzen Webseite die neuen Namen (OneBerlinShop, OneBerlinMedien, OneBerlinMusic und so weiter) statt der alten. Ausschalten bringt die alten Namen zurück.
-Version: 1.1.1
+Version: 1.1.2
 Author: OneBerlinMedia
 */
 if (!defined('ABSPATH')) exit;
@@ -29,7 +29,7 @@ const OBN_SAETZE = array(
 const OBN_BILDER = array(
     'uploads/2026/12/holdirshop-kachel.png' => 'kachel-shop', 'uploads/2026/12/holdirmedien-kachel.png' => 'kachel-medien',
     'uploads/2026/12/holdirmedien-vorschau.png' => 'vorschau-medien', 'uploads/2026/12/holdirnews-vorschau.png' => 'vorschau-news', 'uploads/2026/12/holdirapps-vorschaubild.png' => 'vorschau-apps',
-    'uploads/2026/12/klangblick-symbol.png' => 'oneberlinmusic-symbol-hell',
+    'uploads/2026/12/klangblick-symbol.png' => 'oneberlinmusic-symbol',
     'plugins/holdirshop/logo.png' => 'logo-shop', 'plugins/holdirmedien/logo.png' => 'logo-medien', 'plugins/holdirpartner/logo.png' => 'logo-partner',
 );
 
