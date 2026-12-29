@@ -2,14 +2,14 @@
 /**
  * Plugin Name: HolDirMedien
  * Description: Bücher, Musik und Film auf einer gemeinsamen Seite (/medien/). Führt OneBerlin Verlag, OneBerlin Records und OneBerlin Pictures zusammen. Neue Filme mit Starttermin werden im Menü „Filme“ eingetragen. Shortcode: [holdirmedien] oder [holdirmedien bereich="buecher|musik|film"].
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: OneBerlin Media
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const HDM_VERSION = '1.2.0';
+const HDM_VERSION = '1.3.0';
 
 function hdm_bereiche() { return array( 'buecher' => 'Bücher', 'musik' => 'Musik', 'film' => 'Film' ); }
 function hdm_pfad() {
@@ -83,6 +83,9 @@ add_action( 'woocommerce_process_product_meta', function ( $id ) {
 	if ( isset( $_POST['hdm_leseprobe'] ) && is_string( $_POST['hdm_leseprobe'] ) ) { update_post_meta( $id, 'hdm_leseprobe', esc_url_raw( wp_unslash( $_POST['hdm_leseprobe'] ) ) ); }
 } );
 
+/** Gesperrte Lieder bekommen keine Tondatei und führen zu ihrer eigenen Seite. */
+function hdm_ton( $t ) { return empty( $t['locked'] ) ? (string) ( $t['src'] ?? '' ) : ''; }
+
 /** Alben, einzelne Titel und Hörbücher aus Klangblick. */
 function hdm_musik() {
 	static $m = null;
@@ -94,7 +97,7 @@ function hdm_musik() {
 		$link = get_permalink( (int) $t['id'] );
 		if ( ! $link ) { continue; }
 		if ( empty( $t['album'] ) ) {
-			$m['titel'][] = array( 'titel' => hdm_klar( $t['title'] ), 'von' => hdm_klar( $t['artist'] ), 'bild' => (string) $t['cover'], 'link' => $link );
+			$m['titel'][] = array( 'titel' => hdm_klar( $t['title'] ), 'von' => hdm_klar( $t['artist'] ), 'bild' => (string) $t['cover'], 'link' => $link, 'id' => (int) $t['id'], 'ton' => hdm_ton( $t ) );
 			continue;
 		}
 		$k = $t['album'] . '|' . $t['artist'];
@@ -102,7 +105,7 @@ function hdm_musik() {
 			$m['alben'][ $k ] = array( 'id' => (int) $t['id'], 'titel' => hdm_klar( preg_replace( '#\s*\(CD\)$#', '', $t['album'] ) ), 'von' => hdm_klar( $t['artist'] ), 'jahr' => (string) $t['year'], 'bild' => (string) $t['cover'], 'zeit' => 0, 'lieder' => array() );
 		}
 		$m['alben'][ $k ]['zeit'] = max( $m['alben'][ $k ]['zeit'], (int) $t['date'] );
-		$m['alben'][ $k ]['lieder'][] = array( (int) $t['trackno'], hdm_klar( $t['title'] ), $link );
+		$m['alben'][ $k ]['lieder'][] = array( (int) $t['trackno'], hdm_klar( $t['title'] ), $link, (int) $t['id'], hdm_ton( $t ) );
 	}
 	foreach ( $m['alben'] as &$al ) {
 		usort( $al['lieder'], function ( $x, $y ) { return $x[0] - $y[0]; } );
@@ -110,7 +113,7 @@ function hdm_musik() {
 	unset( $al );
 	uasort( $m['alben'], function ( $x, $y ) { return $y['zeit'] - $x['zeit']; } );
 	foreach ( (array) ( $daten['items']['audiobook'] ?? array() ) as $h ) {
-		$m['hoerbuecher'][] = array( 'id' => (int) $h['id'], 'zeit' => (int) $h['date'], 'titel' => hdm_klar( $h['title'] ), 'text' => hdm_klar( $h['text'] ), 'bild' => (string) $h['cover'], 'teile' => count( (array) ( $h['chapters'] ?? array() ) ), 'link' => get_permalink( (int) $h['id'] ) );
+		$m['hoerbuecher'][] = array( 'id' => (int) $h['id'], 'zeit' => (int) $h['date'], 'titel' => hdm_klar( $h['title'] ), 'text' => hdm_klar( $h['text'] ), 'bild' => (string) $h['cover'], 'teile' => count( (array) ( $h['chapters'] ?? array() ) ), 'kapitel' => empty( $h['locked'] ) ? (array) ( $h['chapters'] ?? array() ) : array(), 'link' => get_permalink( (int) $h['id'] ) );
 	}
 	return $m;
 }
@@ -273,22 +276,47 @@ function hdm_seite_buecher() {
 	return $html . '</div><p class="bl-leer" id="bl-0" hidden>Dazu haben wir leider kein Buch. <button type="button" id="bl-r">Alle Bücher zeigen</button></p><p class="bl-hin">Preise inklusive Mehrwertsteuer. Du bestellst und bezahlst bei Bookmundo, dort siehst du auch die Versandkosten.</p></div></div>'
 		. '<div class="bl-autor" id="manuskripte"><div class="hdm-w"><div><h2>Du hast ein Buch geschrieben?</h2><p>Der OneBerlin Verlag veröffentlicht Bücher aus allen Genres, gedruckt und als E-Book. Schreib uns kurz, worum es in deinem Buch geht.</p></div><a class="bl-btn" href="/kontakt/">Manuskript einreichen</a></div></div></div>';
 }
+/** Ein Lied als Zeile. Ohne JavaScript führt der Link zur Seite des Liedes. */
+function hdm_lied( $id, $titel, $link, $ton, $von, $bild, $kapitel = -1 ) {
+	return '<li data-t="' . esc_attr( mb_strtolower( $titel . ' ' . $von ) ) . '"><a href="' . esc_url( $link ) . '" data-id="' . (int) $id . '" data-ton="' . esc_url( $ton ) . '" data-von="' . esc_attr( $von ) . '" data-bild="' . esc_url( $bild ) . '"' . ( $kapitel >= 0 ? ' data-kapitel="' . (int) $kapitel . '"' : '' ) . '><span class="mu-i" aria-hidden="true"></span><span class="mu-n">' . esc_html( $titel ) . '</span></a></li>';
+}
+/** Album oder Hörbuch: Cover, Angaben mit Knopf und die Lieder zum Anhören. */
+function hdm_musikzeile( $bild, $titel, $unter, $text, $lieder, $knopf, $suche ) {
+	return '<article class="mu-z" data-t="' . esc_attr( mb_strtolower( $suche ) ) . '"><div class="mu-c">' . hdm_bild( $bild, 'Cover: ' . $titel ) . '</div><div class="mu-k"><h3>' . esc_html( $titel ) . '</h3><p>' . esc_html( $unter ) . '</p>' . ( $text ? '<p class="mu-x">' . esc_html( $text ) . '</p>' : '' ) . '<button type="button" class="bl-btn" hidden>' . esc_html( $knopf ) . '</button></div><ol class="mu-l">' . $lieder . '</ol></article>';
+}
 function hdm_seite_musik() {
 	$m    = hdm_musik();
-	$html = '<div class="hdm-w"><h1 class="hdm-gross">Musik</h1>';
-	$html .= $m['alben'] ? hdm_h( 'Alben' ) . hdm_albenkarten( $m['alben'], true ) : '<div class="hdm-leer"><p>Unsere Musik ist gerade nicht erreichbar. Du findest sie auch direkt in <a href="/stream/">Klangblick</a>.</p></div>';
+	$name = function ( $x ) { return 'oneberlinrecords' === strtolower( $x ) ? 'OneBerlin Records' : $x; };
+	$html = '<div class="bl mu"><div class="bl-kopf"><div class="hdm-w"><h1>Musik</h1><div class="bl-suche" role="search"><label for="mu-q">Musik durchsuchen</label><input id="mu-q" type="search" placeholder="Lied, Album oder Name" autocomplete="off"></div></div></div><div class="hdm-w mu-w">';
+	if ( ! $m['alben'] && ! $m['titel'] && ! $m['hoerbuecher'] ) { $html .= '<p class="bl-leer">Unsere Musik ist gerade nicht erreichbar. Bitte lade die Seite gleich noch einmal.</p>'; }
+	if ( $m['alben'] ) {
+		$html .= '<section><h2>Alben</h2>';
+		foreach ( $m['alben'] as $a ) {
+			$l = '';
+			foreach ( $a['lieder'] as $x ) { $l .= hdm_lied( $x[3], $x[1], $x[2], $x[4], $name( $a['von'] ), $a['bild'] ); }
+			$n     = count( $a['lieder'] );
+			$html .= hdm_musikzeile( $a['bild'], $a['titel'], $name( $a['von'] ), implode( ', ', array_filter( array( $n . ( 1 === $n ? ' Lied' : ' Lieder' ), $a['jahr'] ) ) ), $l, 'Album abspielen', $a['titel'] . ' ' . $a['von'] );
+		}
+		$html .= '</section>';
+	}
 	if ( $m['hoerbuecher'] ) {
-		$html .= hdm_h( 'Hörbücher' ) . '<div class="hdm-filme">';
-		foreach ( $m['hoerbuecher'] as $h ) { $html .= '<article class="hdm-f quadrat">' . hdm_bild( $h['bild'], 'Cover: ' . $h['titel'] ) . '<div><h3>' . esc_html( $h['titel'] ) . '</h3><p>' . esc_html( $h['text'] ) . '</p><p class="hdm-k"><a class="hdm-btn" href="' . esc_url( $h['link'] ) . '">Hörbuch anhören</a></p></div></article>'; }
-		$html .= '</div>';
+		$html .= '<section><h2>Hörbücher</h2>';
+		foreach ( $m['hoerbuecher'] as $h ) {
+			$l = '';
+			foreach ( array_values( $h['kapitel'] ) as $i => $k ) { $l .= hdm_lied( $h['id'], hdm_klar( preg_replace( '/^\d+\s*[–-]\s*/u', '', $k['title'] ) ), $h['link'], (string) $k['src'], $h['titel'], $h['bild'], $i ); }
+			$html .= hdm_musikzeile( $h['bild'], $h['titel'], '', $h['text'], $l, 'Hörbuch abspielen', $h['titel'] . ' Hörbuch' );
+		}
+		$html .= '</section>';
 	}
 	if ( $m['titel'] ) {
-		$html .= hdm_h( 'Einzelne Lieder' ) . '<ul class="hdm-lieder">';
-		foreach ( $m['titel'] as $t ) { $html .= '<li><a href="' . esc_url( $t['link'] ) . '">' . esc_html( $t['titel'] ) . '</a></li>'; }
-		$html .= '</ul>';
+		$html .= '<section class="mu-einzeln"><h2>Einzelne Lieder</h2><ol class="mu-l">';
+		foreach ( $m['titel'] as $t ) { $html .= hdm_lied( $t['id'], $t['titel'], $t['link'], $t['ton'], $name( $t['von'] ), $t['bild'] ); }
+		$html .= '</ol></section>';
 	}
-	$html .= '<div class="hdm-leer hdm-cd"><p><b>CDs und Schallplatten</b></p><p>Neue CDs und Vinyl-Platten erscheinen hier und im <a href="/shop/">Shop</a>. Unsere Lieder laufen in <a href="/stream/">Klangblick</a> und im OneBerlin Radio.</p></div></div>';
-	return $html . hdm_label( 'OneBerlin-Records-Logo-zugeschnitten.png', 'OneBerlin Records', 'Du machst eigene Musik?', '<p>OneBerlin Records sucht eigenständige Lieder und Projekte, die zu Radio, Stream und unseren Geschichten passen. Das Genre ist offen.</p><p>Schick uns zwei bis drei Lieder als Link, eine kurze Vorstellung und deine Kontaktdaten. Bitte nur eigene Musik, an der du alle Rechte hast. Wir hören jede Einsendung an und melden uns persönlich.</p>', 'Demo einreichen', 'demos' );
+	return $html . '<p class="bl-leer" id="mu-0" hidden>Dazu haben wir leider keine Musik. <button type="button" id="mu-r">Alles zeigen</button></p></div>'
+		. '<div class="mu-mehr"><div class="hdm-w"><div><h2>Weiterhören</h2><p>Im Streaming merkst du dir Lieblingslieder und hörst unser Radio live.</p></div><a class="bl-btn" href="/stream/">Zum Streaming</a></div></div>'
+		. '<div class="bl-autor" id="demos"><div class="hdm-w"><div><h2>Du machst eigene Musik?</h2><p>OneBerlin Records sucht eigenständige Lieder, das Genre ist offen. Schick uns zwei bis drei Lieder als Link, eine kurze Vorstellung und deine Kontaktdaten. Bitte nur eigene Musik, an der du alle Rechte hast. Wir hören jede Einsendung an und melden uns persönlich.</p></div><a class="bl-btn" href="/kontakt/">Demo einreichen</a></div></div>'
+		. '<div class="mu-p" id="mu-p" role="region" aria-label="Musikspieler" hidden><img id="mu-pb" alt="" width="56" height="56"><div class="mu-pt"><b id="mu-pn"></b><span id="mu-pv"></span></div><div class="mu-ps"><button type="button" id="mu-z" aria-label="Voriges Lied"></button><button type="button" id="mu-a" aria-label="Pause"></button><button type="button" id="mu-v" aria-label="Nächstes Lied"></button></div><div class="mu-pl"><span id="mu-t1">0:00</span><input type="range" id="mu-s" min="0" max="1000" value="0" aria-label="Stelle im Lied"><span id="mu-t2">0:00</span></div><button type="button" id="mu-x" aria-label="Musikspieler schließen"></button><a id="mu-w" target="_blank" rel="sponsored noopener" hidden></a><audio id="mu-o" preload="none"></audio></div></div>';
 }
 function hdm_seite_film() {
 	$html = '<div class="hdm-w"><h1 class="hdm-gross">Film</h1>' . hdm_h( 'Filmstarts', '', '', 'filmstarts' ) . hdm_filmkarten( hdm_filme() ) . '</div>';
@@ -304,7 +332,7 @@ add_shortcode( 'holdirmedien', function ( $w ) {
 	$w = shortcode_atts( array( 'bereich' => '' ), $w );
 	$b = isset( hdm_bereiche()[ $w['bereich'] ] ) ? $w['bereich'] : '';
 	$f = 'hdm_seite_' . ( $b ? $b : 'start' );
-	return '<div class="hdm">' . ( 'buecher' === $b ? '' : hdm_kopf( $b ) ) . $f() . '<p class="hdm-w hdm-klein hdm-ende">OneBerlin Verlag, OneBerlin Records und OneBerlin Pictures gehören zu OneBerlinMedia, Inhaber Michel Nörenberg. <a href="/impressum/">Impressum</a></p></div>';
+	return '<div class="hdm">' . ( in_array( $b, array( 'buecher', 'musik' ), true ) ? '' : hdm_kopf( $b ) ) . $f() . '<p class="hdm-w hdm-klein hdm-ende">OneBerlin Verlag, OneBerlin Records und OneBerlin Pictures gehören zu OneBerlinMedia, Inhaber Michel Nörenberg. <a href="/impressum/">Impressum</a></p></div>';
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
@@ -312,6 +340,12 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( preg_match( '#^/medien/buecher/?$#', hdm_pfad() ) ) {
 		wp_enqueue_style( 'hdm-buecher', plugins_url( 'buecher.css', __FILE__ ), array( 'holdirmedien' ), HDM_VERSION );
 		wp_enqueue_script( 'hdm-buecher', plugins_url( 'buecher.js', __FILE__ ), array(), HDM_VERSION, true );
+	}
+	if ( preg_match( '#^/medien/musik/?$#', hdm_pfad() ) ) {
+		wp_enqueue_style( 'hdm-buecher', plugins_url( 'buecher.css', __FILE__ ), array( 'holdirmedien' ), HDM_VERSION );
+		wp_enqueue_style( 'hdm-musik', plugins_url( 'musik.css', __FILE__ ), array( 'hdm-buecher' ), HDM_VERSION );
+		wp_enqueue_script( 'hdm-musik', plugins_url( 'musik.js', __FILE__ ), array(), HDM_VERSION, true );
+		wp_add_inline_script( 'hdm-musik', 'var HDM_MUSIK=' . wp_json_encode( array( 'api' => rest_url( 'onestream/v1' ) ) ) . ';', 'before' );
 	}
 }, 99 );
 
