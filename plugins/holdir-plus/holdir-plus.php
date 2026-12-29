@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HolDir Plus
  * Description: Das Sammelpaket wird nicht mehr verkauft, jeder Bereich hat wieder eigene Abos in seinem Plugin. Gekaufte Zeiträume laufen unverändert weiter. Gibt außerdem jedem Kunden seine kostenlosen Leistungen im Jahr. Dazu „Zahl, was du willst“ für Rundumheld, Shortcode [rundumheld_beitrag]. Verändert nur Preise im Warenkorb, freigeschaltet wird wie bisher durch OneBerlin Markt, OneBerlin Immobilien und den Lizenzserver. Shortcode [holdir_plus].
- * Version: 1.7.0
+ * Version: 1.7.1
  * Author: OneBerlinMedia
  * Requires PHP: 7.4
  */
