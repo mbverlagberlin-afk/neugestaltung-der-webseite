@@ -2,22 +2,27 @@
 /**
  * Plugin Name: OneBerlin News
  * Description: Die Online-Zeitung OneBerlin News (/news/): führt Blogbeiträge, OneNews-Meldungen und Magazinseiten auf einer Titelseite mit Rubriken, Tageshoroskop, Suche und Live-Bereich zusammen. Shortcodes: [holdirnews], [holdirnews_kopf], [holdirnews_rubrik], [holdirnews_vorspann], [holdirnews_mehr].
- * Version: 3.0.1
+ * Version: 3.0.2
  * Author: OneBerlinMedia
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const HDN_VERSION  = '3.0.1';
+const HDN_VERSION  = '3.0.2';
 const HDN_MAGAZIN  = 'testmagazin'; // Seiten darunter sind Magazinbeiträge
 const HDN_JE_SEITE = 20;
 
 /** Früherer Name in Menü, Ticker und Texten: beim Anzeigen ersetzen. Adressen, Dateinamen und die App-Kennung bleiben. */
 function hdn_umbenannt( $html ) {
 	$neu = preg_replace( '~(?<![\\w/.-])HolDirNews(?!App|[/_-]|\\.apk)~u', 'OneBerlin News', $html );
-	return null === $neu ? $html : $neu;
+	// Ein älteres Skript im Seiteninhalt ersetzt „OneBerlin“ am Titelanfang; den Namen der Zeitung lässt es damit in Ruhe.
+	return null === $neu ? $html : str_replace( 'document.title.replace(/^OneBerlin /', 'document.title.replace(/^OneBerlin (?!News)/', $neu );
 }
+/** Das Logo direkt laden, nicht über den Bilder-Zwischenspeicher. */
+add_filter( 'jetpack_photon_skip_image', function ( $aus, $src ) {
+	return $aus || ( is_string( $src ) && strpos( $src, 'holdirnews/oneberlin-news.png' ) !== false );
+}, 10, 2 );
 add_action( 'template_redirect', function () {
 	if ( ! is_feed() && ! is_robots() ) { ob_start( 'hdn_umbenannt' ); }
 }, 0 );
@@ -175,7 +180,7 @@ function hdn_karte( $p, $art = 'text', $h = 'h3' ) {
 
 /** Zeitungskopf: Datum, Logo, Suche, Rubriken. */
 function hdn_kopf( $aktiv = '', $titelseite = false ) {
-	$logo  = '<img src="' . esc_url( plugins_url( 'logo.png', __FILE__ ) ) . '" alt="OneBerlin News" width="120" height="120">';
+	$logo  = '<img src="' . esc_url( plugins_url( 'oneberlin-news.png', __FILE__ ) ) . '" alt="OneBerlin News" width="120" height="120">';
 	$logo  = '<a class="hdn-logo" href="' . hdn_adresse() . '">' . $logo . '</a>';
 	$menue = '<a href="' . hdn_adresse() . '"' . ( 'start' === $aktiv ? ' aria-current="page"' : '' ) . '>Titelseite</a>';
 	foreach ( hdn_rubriken() as $k => $n ) {

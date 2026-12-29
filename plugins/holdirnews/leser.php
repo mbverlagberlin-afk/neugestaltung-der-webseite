@@ -133,7 +133,7 @@ function hdn_lesen( WP_REST_Request $r ) {
 		foreach ( HDN_REAKTIONEN as $k => $n ) { $zahlen[ $k ] = (int) get_post_meta( $ziel, '_hdn_r_' . $k, true ); }
 		$liste = array();
 		foreach ( get_comments( array( 'post_id' => $ziel, 'status' => 'approve', 'type' => 'comment', 'number' => 100, 'order' => 'DESC' ) ) as $c ) {
-			$liste[] = array( 'id' => (int) $c->comment_ID, 'name' => $c->comment_author, 'text' => wp_strip_all_tags( $c->comment_content ) );
+			$liste[] = array( 'id' => (int) $c->comment_ID, 'name' => hdn_umbenannt( $c->comment_author ), 'text' => wp_strip_all_tags( $c->comment_content ) );
 		}
 		$antwort = array( 'reaktionen' => $zahlen, 'eintraege' => $liste );
 	} else {
@@ -141,7 +141,7 @@ function hdn_lesen( WP_REST_Request $r ) {
 		foreach ( get_posts( array( 'post_type' => 'hdn_leserpost', 'post_status' => 'publish', 'numberposts' => min( 50, max( 1, (int) $r->get_param( 'zahl' ) ) ) ) ) as $p ) {
 			$zahlen = array();
 			foreach ( HDN_REAKTIONEN as $k => $n ) { $zahlen[ $k ] = (int) get_post_meta( $p->ID, '_hdn_r_' . $k, true ); }
-			$liste[] = array( 'id' => $p->ID, 'reaktionen' => $zahlen, 'name' => html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ), 'text' => wp_strip_all_tags( $p->post_content ),
+			$liste[] = array( 'id' => $p->ID, 'reaktionen' => $zahlen, 'name' => hdn_umbenannt( html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ) ), 'text' => wp_strip_all_tags( $p->post_content ),
 				'bild' => (string) get_the_post_thumbnail_url( $p, 'large' ) );
 		}
 		$antwort = array( 'eintraege' => $liste );
