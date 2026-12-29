@@ -1,22 +1,22 @@
 <?php
 /**
- * Plugin Name: HolDirPartner
- * Description: Aussehen und Name des Partnernetzwerks HolDirPartner (/partner/, früher AffiNetOne): Kopf mit Logo und Menü, Farben, Weiterleitung der alten Adresse, Ansicht für die Android-App. Konten, Tracking, Provisionen und Abos verwaltet weiter „AffiNetOne Netzwerk“.
- * Version: 1.1.0
+ * Plugin Name: OneBerlinPartner
+ * Description: Aussehen und Name des Affiliate-Programms OneBerlinPartner (/partner/, früher AffiNetOne): Kopf mit Menü, Farben, Weiterleitung der alten Adresse, Ansicht für die Android-App. Konten, Tracking, Provisionen und Abos verwaltet weiter „AffiNetOne Netzwerk“.
+ * Version: 1.2.0
  * Author: OneBerlinMedia
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const HDP_VERSION = '1.1.0';
+const HDP_VERSION = '1.2.0';
 
 /** Pfad der aufgerufenen Seite, ohne Fragezeichen-Teil und Schrägstriche am Rand. */
 function hdp_pfad() {
 	return trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
 }
 function hdp_seiten() {
-	return array( 'partner' => 'Überblick', 'partner-werden' => 'Händler werden', 'publisher-werden' => 'Publisher werden', 'partner-bereich' => 'Händlerbereich', 'publisher-bereich' => 'Publisherbereich' );
+	return array( 'partner' => 'Affiliate-Programm', 'partner-werden' => 'Händler werden', 'publisher-werden' => 'Publisher werden', 'partner-bereich' => 'Händlerbereich', 'publisher-bereich' => 'Publisherbereich' );
 }
 function hdp_ist_netzwerk() { return isset( hdp_seiten()[ hdp_pfad() ] ); }
 
@@ -48,7 +48,7 @@ function hdp_neu( $html ) {
 	}
 	return $neu;
 }
-function hdp_name( $text ) { return is_string( $text ) ? str_replace( 'AffiNetOne', 'HolDirPartner', $text ) : $text; }
+function hdp_name( $text ) { return is_string( $text ) ? str_replace( 'AffiNetOne', 'OneBerlinPartner', $text ) : $text; }
 
 add_filter( 'do_shortcode_tag', function ( $html, $tag ) {
 	return preg_match( '/^oneberlin_(partner|publisher)_/', $tag ) ? hdp_neu( $html ) : $html;
@@ -103,7 +103,7 @@ function hdp_kopf() {
 	foreach ( hdp_seiten() as $ziel => $name ) {
 		$menue .= '<a href="' . esc_url( home_url( '/' . $ziel . '/' ) ) . '"' . ( hdp_pfad() === $ziel ? ' aria-current="page"' : '' ) . '>' . esc_html( $name ) . '</a>';
 	}
-	return '<div class="hdp-bar"><div class="hdp-w"><a class="hdp-logo" href="' . esc_url( home_url( '/partner/' ) ) . '"><img src="' . esc_url( plugins_url( 'logo.png', __FILE__ ) ) . '" alt="HolDirPartner" width="215" height="40"></a><nav aria-label="HolDirPartner">' . $menue . '</nav></div></div>';
+	return '<div class="hdp-bar"><div class="hdp-w"><a class="hdp-logo" href="' . esc_url( home_url( '/partner/' ) ) . '">OneBerlinPartner</a><nav aria-label="Affiliate-Programm">' . $menue . '</nav></div></div>';
 }
 
 /** Direkt unter dem Kopf der Webseite einsetzen, auf jeder Seite des Netzwerks gleich. */
@@ -114,7 +114,24 @@ add_filter( 'render_block_core/template-part', function ( $html, $block ) {
 	return $html . hdp_kopf();
 }, 40, 2 );
 
+/** Texte der Übersicht in einfachen Worten. Findet sich ein alter Text nicht mehr, bleibt alles, wie es ist. */
+add_filter( 'do_shortcode_tag', function ( $html, $tag ) {
+	if ( 'oneberlin_partner_portal' !== $tag || ! is_string( $html ) || false === strpos( $html, 'ano-landing' ) ) { return $html; }
+	return strtr( $html, array(
+		'<h1>Das Partnernetzwerk für Händler und Publisher</h1>' => '<h1>Affiliate-Programm</h1>',
+		'Händler erreichen neue Kunden über Webseiten, Blogs und Portale. Publisher verdienen Provision mit Produkten, die zu ihren Inhalten passen. Eigenes Tracking, klare Regeln, keine Netzwerkgebühr auf Provisionen.' => 'Händler stellen ihre Produkte ein. Publisher bewerben sie auf ihren Webseiten und Blogs und bekommen für jeden bestätigten Verkauf Provision.',
+		'<li>Eigenes Klick- und Sales-Tracking</li>' => '<li>Klicks und Verkäufe werden gezählt</li>',
+		'<li>Deeplinks, Banner und Produkt-Feeds</li>' => '<li>Für Publisher kostenlos</li>',
+		'<h2>Zwei Seiten, ein Netzwerk</h2>' => '<h2>Für Händler und Publisher</h2>',
+		'Händler bauen den Conversion-Tag ein und laden' => 'Händler bauen unseren Zählcode in ihren Shop ein und laden',
+		'Publisher setzen Tracking-Links, Banner und Produkt-Feeds auf ihren Seiten ein.' => 'Publisher setzen Links und Banner auf ihren Seiten ein.',
+		'<section class="ano-cta">' => '<section class="ano-section hdp-nur-web"><h2>Du willst ein Banner oder einen Radiospot buchen?</h2><p class="ano-section__lead">Das ist unabhängig vom Affiliate-Programm. Unternehmen können gegen Bezahlung auf unserer Webseite, im Radio und in unseren Apps werben.</p><a class="ano-btn ano-btn--ghost" href="' . esc_url( home_url( '/werben/' ) ) . '">Werbung buchen</a></section><section class="ano-cta">',
+	) );
+}, 25, 2 );
+
 // ---- Abos anlegen und Preise einstellen ----
+// Nur auf der Testkopie: Auf der echten Webseite wird bereich-abos.php nicht mit ausgeliefert.
+if ( ! is_readable( __DIR__ . '/bereich-abos.php' ) ) { return; }
 if ( ! class_exists( 'OBM_Abos' ) ) { require __DIR__ . '/bereich-abos.php'; }
 /** Vorhandenes Produkt des Netzwerks: Stufe und Laufzeit. */
 function hdp_slug( $stufe, $jahr ) { return 'oneberlin-partner-' . $stufe . ( $jahr ? '-12-monate-2' : '-1-monat-2' ); }
@@ -126,7 +143,7 @@ function hdp_feste_abos() {
 	return $l;
 }
 OBM_Abos::bereich( 'partner', array(
-	'name' => 'HolDirPartner', 'seite' => '/partner/', 'name_fest' => true, 'fest' => hdp_feste_abos(),
+	'name' => 'OneBerlinPartner', 'seite' => '/partner/', 'name_fest' => true, 'fest' => hdp_feste_abos(),
 	'leistungen' => array( 'basis' => 'Händler Basis (200 Produkte)', 'plus' => 'Händler Plus (5.000 Produkte)', 'pro' => 'Händler Pro (unbegrenzt)' ),
 	'anwenden'   => function ( $p, $leistung, $n, $zeit ) { return $leistung && ! in_array( $zeit, array( 'monate', 'jahre' ), true ) ? 'Das Partnernetzwerk rechnet in Monaten. Wähle als Laufzeit Monate oder Jahre.' : ''; },
 	// Das Netzwerk verlängert nur über seine eigenen Produkte. Deshalb eine innere Bestellung für 0 €.

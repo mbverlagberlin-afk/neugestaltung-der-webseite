@@ -1,39 +1,82 @@
-/* HolDirPartner: Farben, Schrift und Knöpfe wie bei den anderen HolDir-Seiten */
-.hdp-bar{position:relative;background:#fff;color:#1c1413;border-bottom:1px solid #e6dbd8;font:16px/1.55 Inter,system-ui,sans-serif;margin:0!important;max-width:none!important}
-.hdp-bar *{box-sizing:border-box;min-width:0}
-.hdp-w{max-width:1240px;margin:0 auto;padding:12px max(4vw,16px) 0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px}
-.hdp-logo{padding-bottom:10px}.hdp-logo img{display:block;width:215px;height:auto}
-.hdp-bar nav{margin-left:auto;display:flex}.hdp-bar nav a{color:#1c1413;text-decoration:none;padding:14px 12px 11px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}.hdp-bar nav a:hover{color:#d3091c}.hdp-bar nav a[aria-current]{color:#d3091c;border-color:#d3091c}
-.hdp-bar :focus-visible{outline:3px solid #ffc629;outline-offset:-3px;border-radius:8px}
-.hdp-seite header.wp-block-template-part,.hdp-seite .ogs-header{margin-bottom:0!important}
-.hdp-seite main .wordads-tag,.hdp-seite main .sharedaddy{display:none!important}
-
-.hdp-seite .ano{--ano-navy:#1c1413;--ano-navy-2:#1c1413;--ano-blue:#d3091c;--ano-blue-d:#b00516;--ano-red:#1c1413;--ano-red-d:#3a2c2a;--ano-text:#1c1413;--ano-muted:#665855;--ano-line:#e6dbd8;--ano-bg:#faf5f3;--ano-r:20px;font-family:Inter,system-ui,sans-serif}
-.hdp-seite .ano h1{letter-spacing:-.035em;line-height:1.05}.hdp-seite .ano h2{letter-spacing:-.025em}
-.hdp-seite .ano-card,.hdp-seite .ano-price,.hdp-seite .ano-price--featured{box-shadow:none}
-.hdp-seite .ano-btn{min-height:48px;border-radius:14px}.hdp-seite .ano-btn--sm{min-height:38px;border-radius:10px}
-.hdp-seite .ano-btn:focus-visible,.hdp-seite .ano a:focus-visible,.hdp-seite .ano input:focus-visible,.hdp-seite .ano select:focus-visible,.hdp-seite .ano textarea:focus-visible,.hdp-seite .ano summary:focus-visible{outline-color:#ffc629}
-.hdp-seite .ano input:not([type=checkbox]):not([type=radio]),.hdp-seite .ano select,.hdp-seite .ano textarea{border-color:#a39390;border-radius:12px}
-.hdp-seite .ano input:focus,.hdp-seite .ano select:focus,.hdp-seite .ano textarea:focus{box-shadow:0 0 0 3px rgba(211,9,28,.15)}
-.hdp-seite .ano input[type=checkbox]{accent-color:#d3091c}
-.hdp-seite .ano-eyebrow{display:none}
-
-.hdp-seite .ano-hero{background:#d3091c;border-radius:0;padding:64px max(4vw,16px)}
-.hdp-seite .ano-hero__lead,.hdp-seite .ano-hero__points{color:#fff}.hdp-seite .ano-hero__points li::before{color:#ffc629}
-.hdp-seite .ano-hero .ano-btn--accent,.hdp-seite .ano-cta .ano-btn--accent{background:#ffc629;color:#1c1413!important}.hdp-seite .ano-hero .ano-btn--accent:hover,.hdp-seite .ano-cta .ano-btn--accent:hover{background:#f5b800}
-.hdp-seite .ano-cta{border-radius:0}.hdp-seite .ano-cta p{color:#fff}
-
-.hdp-seite .ano-dash__head{background:#d3091c}.hdp-seite .ano-dash__head .ano-muted{color:#fff}
-.hdp-seite .ano-nav__item.is-active{background:#fdecea}
-.hdp-seite .ano-alert:not(.ano-alert--warn){background:#faf5f3;border-color:#e6dbd8}
-.hdp-seite .ano-badge--paid{background:#efe8e6;color:#1c1413}
-.hdp-seite .ano-chart__bar{fill:#f0b9b5}.hdp-seite .ano-dot--bar{background:#f0b9b5}
-
-@media(max-width:1100px){.hdp-bar nav{margin-left:-8px;max-width:calc(100% + 16px);overflow-x:auto}.hdp-bar nav a{padding:10px 9px 9px;font-size:15px}.hdp-logo{padding-bottom:0}}
-@media(max-width:600px){.hdp-seite .ano-hero{padding-top:36px;padding-bottom:36px}}
-.hdp-bar nav a{flex:none}
-.hdp-seite .ano-narrow{margin-top:40px!important;margin-bottom:48px!important}
-.hdp-seite .ano-section--tint>*{margin-left:auto!important;margin-right:auto!important}
-.hdp-seite .ano-section--tint>.ano-section__lead{max-width:1152px}
-.hdp-seite .ano-login__links{margin-top:16px!important}.hdp-seite .ano-price__buy{margin-top:12px!important}
-.hdp-seite .ano-check{display:block;position:relative;padding-left:26px}.hdp-seite .ano-check input{position:absolute;left:0;top:3px;margin:0}
+/* OneBerlinPartner: Affiliate-Programm in Petrol, Salbei und Orange */
+.hdp-seite header.wp-block-template-part,.hdp-seite .ogs-header{margin-bottom:0!important}.hdp-seite main .sharedaddy{display:none!important}
+html:root:root:root:root body.hdp-seite .ano{--ano-navy:#0F4C5C;--ano-navy-2:#0F4C5C;--ano-blue:#0F4C5C;--ano-blue-d:#0b3a47;--ano-red:#E36414;--ano-red-d:#f07a2c;--ano-text:#1A1D20;--ano-muted:#475055;--ano-line:#cfdcd8;--ano-bg:#E2ECE9;--ano-ok:#0f6b43;--ano-warn:#8a4600;--ano-err:#b3261e;--ano-r:14px;color:#1A1D20;font:17px/1.55 Inter,system-ui,sans-serif}
+html:root:root:root:root body.hdp-seite main{background:#FBFBF9!important;margin-top:0!important;padding-top:0!important}
+html:root:root:root:root body.hdp-seite .hdp-bar{background:#E2ECE9!important;border:0!important;margin:0!important;max-width:none!important}
+html:root:root:root:root body.hdp-seite .hdp-bar *{box-sizing:border-box!important;min-width:0!important}
+html:root:root:root:root body.hdp-seite .hdp-w{max-width:none!important;margin:0!important;padding:0 max(3.125vw,16px,calc(50vw - 600px))!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:0 24px!important}
+html:root:root:root:root body.hdp-seite .hdp-logo{color:#0F4C5C!important;font:700 20px/1.3 Inter,system-ui,sans-serif!important;letter-spacing:-.02em!important;text-decoration:none!important;padding:12px 0!important}
+html:root:root:root:root body.hdp-seite .hdp-bar nav{margin-left:auto!important;display:flex!important;max-width:100%!important;overflow-x:auto!important}
+html:root:root:root:root body.hdp-seite .hdp-bar nav a{flex:none!important;color:#0F4C5C!important;text-decoration:none!important;padding:14px 12px 11px!important;font:600 16px/1.5 Inter,system-ui,sans-serif!important;border:0!important;border-bottom:3px solid transparent!important;white-space:nowrap!important}
+html:root:root:root:root body.hdp-seite .hdp-bar nav a:hover,html:root:root:root:root body.hdp-seite .hdp-bar nav a[aria-current]{border-color:#E36414!important}
+html:root:root:root:root body.hdp-seite .hdp-bar :focus-visible,html:root:root:root:root body.hdp-seite .ano :focus-visible{outline:3px solid #E36414!important;outline-offset:2px!important}
+html:root:root:root:root body.hdp-seite .ano :is(h1,h2,h3,h4){color:#0F4C5C!important;font-family:inherit!important;font-weight:700!important;letter-spacing:-.025em!important}
+html:root:root:root:root body.hdp-seite .ano .ano-hero h1{color:#fff!important;font-size:clamp(34px,4.4vw,52px)!important;line-height:1.08!important;letter-spacing:-.03em!important;margin-bottom:16px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-section>h2,html:root:root:root:root body.hdp-seite .ano .ano-cta h2{font-size:30px!important;line-height:1.2!important}
+html:root:root:root:root body.hdp-seite .ano-eyebrow{display:none!important}
+html:root:root:root:root body.hdp-seite .ano .ano-btn{min-height:48px!important;border-radius:10px!important;font-size:16px!important;white-space:normal!important;text-align:center!important}
+html:root:root:root:root body.hdp-seite .ano .ano-btn--sm{min-height:40px!important;font-size:14px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-btn--primary,html:root:root:root:root body.hdp-seite .ano .ano-btn--accent{background:#E36414!important;color:#1A1D20!important;border-color:#E36414!important}
+html:root:root:root:root body.hdp-seite .ano .ano-btn--primary:hover,html:root:root:root:root body.hdp-seite .ano .ano-btn--accent:hover{background:#f07a2c!important;border-color:#f07a2c!important}
+html:root:root:root:root body.hdp-seite .ano .ano-btn--ghost,html:root:root:root:root body.hdp-seite .ano .ano-btn--light{background:#fff!important;color:#0F4C5C!important;border-color:#0F4C5C!important}
+html:root:root:root:root body.hdp-seite .ano .ano-btn--ghost:hover,html:root:root:root:root body.hdp-seite .ano .ano-btn--light:hover{background:#E2ECE9!important}
+html:root:root:root:root body.hdp-seite .ano .ano-btn--outline-light{background:transparent!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important}
+html:root:root:root:root body.hdp-seite .ano .ano-btn--danger{background:#fff!important;color:#b3261e!important;border-color:#b3261e!important}
+html:root:root:root:root body.hdp-seite .ano :is(.ano-card,.ano-price,.ano-program,.ano-nav,.ano-kpi,.ano-table-wrap,.ano-bulk__bar,.ano-banner){background-color:#fff!important;border-color:#cfdcd8!important;box-shadow:none!important}
+html:root:root:root:root body.hdp-seite .ano .ano-hero{background:#0F4C5C!important;color:#fff!important;border-radius:0!important;padding:52px max(3.125vw,16px,calc(50vw - 600px))!important}
+html:root:root:root:root body.hdp-seite .ano .ano-hero__inner{padding:0!important;gap:40px 64px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-hero__text :is(p,li,li::before),html:root:root:root:root body.hdp-seite .ano .ano-hero__text li::before{color:#fff!important}
+html:root:root:root:root body.hdp-seite .ano .ano-hero__lead{font-size:20px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-hero .ano-card{color:#1A1D20!important;margin:0!important;border-radius:14px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-section{max-width:none!important;padding:56px max(3.125vw,16px,calc(50vw - 600px))!important;background:#FBFBF9!important}
+html:root:root:root:root body.hdp-seite .ano .ano-section--tint{background:#E2ECE9!important}
+html:root:root:root:root body.hdp-seite .ano .ano-section>*{max-width:1200px!important;margin-left:0!important;margin-right:0!important}
+html:root:root:root:root body.hdp-seite .ano .ano-section__lead{color:#1A1D20!important;max-width:66ch!important}
+html:root:root:root:root body.hdp-seite .ano .ano-feature{background-color:#E2ECE9!important;border:0!important;padding:28px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-steps{gap:28px 32px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-steps li{background:none!important;border:0!important;padding:0!important;gap:4px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-steps li::before{display:block!important;width:auto!important;height:auto!important;background:none!important;color:#0F4C5C!important;font-size:34px!important;line-height:1.1!important;margin:0 0 4px!important;border-radius:0!important}
+html:root:root:root:root body.hdp-seite .ano .ano-steps strong{color:#0F4C5C!important;font-size:19px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-steps span{color:#1A1D20!important;font-size:16px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-price{border:1px solid #cfdcd8!important;border-radius:14px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-price--featured{border:2px solid #0F4C5C!important}
+html:root:root:root:root body.hdp-seite .ano .ano-price__tag{background:#0F4C5C!important;color:#fff!important;border-radius:6px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-price__amount strong{color:#0F4C5C!important;font-weight:700!important;letter-spacing:-.02em!important}
+html:root:root:root:root body.hdp-seite .ano .ano-price__buy{font-size:15px!important;margin-top:14px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-faq details{background:#fff!important;border-color:#cfdcd8!important}
+html:root:root:root:root body.hdp-seite .ano .ano-faq details p{color:#1A1D20!important}
+html:root:root:root:root body.hdp-seite .ano .ano-cta{background:#0F4C5C!important;border-radius:0!important;padding:44px max(3.125vw,16px,calc(50vw - 600px))!important;text-align:left!important}
+html:root:root:root:root body.hdp-seite .ano .ano-cta :is(h2,p){color:#fff!important}
+html:root:root:root:root body.hdp-seite .ano .ano-cta .ano-hero__cta{justify-content:flex-start!important;margin:20px 0 0!important}
+html:root:root:root:root body.hdp-seite .ano .hdp-werbung{margin-top:28px!important;font-weight:600!important}
+html:root:root:root:root body.hdp-seite .ano :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background-color:#fff!important;border-color:#7c8f8c!important;color:#1A1D20!important;border-radius:10px!important;min-height:48px!important;font-size:16px!important}
+html:root:root:root:root body.hdp-seite .ano input[type=checkbox]{accent-color:#0F4C5C!important}
+html:root:root:root:root body.hdp-seite .ano .ano-check{display:block!important;position:relative!important;padding-left:28px!important;font-size:16px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-check input{position:absolute!important;left:0!important;top:4px!important;margin:0!important}
+html:root:root:root:root body.hdp-seite .ano .ano-field>span{font-size:16px!important;color:#0F4C5C!important}
+html:root:root:root:root body.hdp-seite .ano a:not(.ano-btn):not(.ano-nav__item){color:#0F4C5C!important;text-decoration:underline!important}
+html:root:root:root:root body.hdp-seite .ano .ano-login__links{font-size:16px!important;margin-top:16px!important}
+html:root:root:root:root body.hdp-seite .ano.ano-narrow{margin:40px auto 48px!important;padding:0 16px!important}
+html:root:root:root:root body.hdp-seite .ano .ano-dash__head,html:root:root:root:root body.hdp-seite .ano-dash__head{background:#0F4C5C!important}
+html:root:root:root:root body.hdp-seite .ano-dash__head :is(h1,h2,p,span,.ano-muted){color:#fff!important}
+html:root:root:root:root body.hdp-seite .ano-nav .ano-nav__item.is-active{background:#E2ECE9!important;color:#0F4C5C!important}
+html:root:root:root:root body.hdp-seite .ano-badge--tier{background:#E2ECE9!important;color:#0F4C5C!important}
+html:root:root:root:root body.hdp-seite .ano-badge--paid{background:#E2ECE9!important;color:#0F4C5C!important}
+html:root:root:root:root body.hdp-seite .ano-alert:not(.ano-alert--warn){background:#E2ECE9!important;border-color:#cfdcd8!important;color:#1A1D20!important}
+html:root:root:root:root body.hdp-seite .ano-chart__bar{fill:#9dbdb6!important}
+html:root:root:root:root body.hdp-seite .ano-dot--bar{background:#9dbdb6!important}
+html:root:root:root:root body.hdp-seite .ano-chart__line{stroke:#E36414!important}
+@media(max-width:1000px){html:root:root:root:root body.hdp-seite .hdp-bar nav{margin:0 -12px!important}html:root:root:root:root body.hdp-seite .hdp-logo{padding-bottom:0!important}}
+@media(max-width:640px){html:root:root:root:root body.hdp-seite .ano .ano-hero,html:root:root:root:root body.hdp-seite .ano .ano-section,html:root:root:root:root body.hdp-seite .ano .ano-cta{padding-top:36px!important;padding-bottom:36px!important}html:root:root:root:root body.hdp-seite .ano .ano-hero__lead{font-size:18px!important}html:root:root:root:root body.hdp-seite .ano .ano-hero__cta .ano-btn{width:100%!important}html:root:root:root:root body.hdp-seite .ano .ano-section>h2{font-size:26px!important}}
+/* Kopf und Fuß der Webseite */
+html:root:root:root:root body,html:root:root:root:root body .wp-site-blocks,html:root:root:root:root body main,html:root:root:root:root body .ogs-header,html:root:root:root:root body .ogs-mainbar.ogs-mainbar,html:root:root:root:root body .ogs-navbar.ogs-navbar,html:root:root:root:root body .ob-trust.ob-trust{background:#FBFBF9!important}
+html:root:root:root:root body .ogs-topbar.ogs-topbar,html:root:root:root:root body .ogs-footer.ogs-footer,html:root:root:root:root body #ob-newsbar .obn-tick.obn-tick{background:#E2ECE9!important}
+html:root:root:root:root body .ogs-header :is(p,span,a,li,b),html:root:root:root:root body .ogs-navbar.ogs-navbar a span,html:root:root:root:root body .ob-trust.ob-trust :is(li,a),html:root:root:root:root body .ogs-header .ob-staff-mobile *,html:root:root:root:root body #ob-newsbar .obn-tick.obn-tick a,html:root:root:root:root body .ogs-footer.ogs-footer :is(p,a){color:#0F4C5C!important}
+html:root:root:root:root body #ob-newsbar .obn-tick.obn-tick b{color:#0F4C5C!important}html:root:root:root:root body #ob-newsbar .obn-tick.obn-tick .obn-label{background:#0F4C5C!important}html:root:root:root:root body #ob-newsbar .obn-tick.obn-tick .obn-label *{color:#fff!important}html:root:root:root:root body .ob-trust li::before{color:#0F4C5C!important}
+html:root:root:root:root body .ogs-header .wp-block-search__inside-wrapper{background:#FBFBF9!important;border-color:#cfdcd8!important}html:root:root:root:root body .ogs-header .wp-block-search__input{background:#FBFBF9!important;color:#0F4C5C!important}
+html:root:root:root:root body .ogs-header .wp-block-search__button.wp-block-search__button{background:#0F4C5C!important;color:#fff!important}html:root:root:root:root body .ogs-header .ob-staff-login{border-color:#0F4C5C!important}html:root:root:root:root body .ogs-header svg:not(.wp-block-search__button svg){color:#0F4C5C!important}
+html:root:root:root:root body .ogs-navbar.ogs-navbar,html:root:root:root:root body .ob-trust.ob-trust,html:root:root:root:root body #ob-newsbar .obn-tick.obn-tick,html:root:root:root:root body .ogs-footer.ogs-footer,html:root:root:root:root body .ogs-footer .ogs-footer-legal{border-color:#cfdcd8!important}html:root:root:root:root body .ob-backtotop.ob-backtotop{background:#0F4C5C!important;color:#fff!important}
+html:root:root:root:root body .wc-block-mini-cart__drawer :is(.wp-block-woocommerce-mini-cart-contents,.wp-block-woocommerce-empty-mini-cart-contents-block){background:#FBFBF9!important}html:root:root:root:root body .wc-block-mini-cart__drawer :is(.wc-block-mini-cart__shopping-button,.wc-block-mini-cart__footer-checkout){background:#0F4C5C!important;color:#fff!important}
+html:root:root:root:root body .ogs-header .ob-staff-mobile svg{color:#0F4C5C!important;fill:#0F4C5C!important}
+html:root:root:root:root body .ogs-navbar.ogs-navbar{background:#0F4C5C!important;border-color:#0F4C5C!important}html:root:root:root:root body .ogs-navbar.ogs-navbar.ogs-navbar.ogs-navbar :is(a,a span,button,svg){color:#fff!important}html:root:root:root:root body .ogs-navbar.ogs-navbar .wp-block-navigation__responsive-container.is-menu-open :is(a,a span,button,svg){color:#0F4C5C!important}
+html:root:root:root:root body .ogs-header :is(p,.ob-trust li),html:root:root:root:root body .ogs-footer.ogs-footer p{color:#1A1D20!important}
