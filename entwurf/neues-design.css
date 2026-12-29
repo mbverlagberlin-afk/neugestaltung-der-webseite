@@ -1,0 +1,251 @@
+.wp-block-latest-posts.is-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px}
+.wp-block-latest-posts.is-grid>li{width:auto!important;margin:0!important}
+.home .entry-content>.obv,.home .obv{margin-top:-40px!important}
+@media(max-width:900px){.wp-block-latest-posts.is-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wp-block-latest-posts.is-grid{grid-template-columns:1fr}}
+.wp-block-latest-posts__featured-image img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+.wp-block-latest-posts__post-title{display:block;margin-top:14px;font-size:20px;font-weight:800;line-height:1.25;color:#3A2E26;text-decoration:none}
+.wp-block-latest-posts__post-title:hover{color:#A9492B}
+.wp-block-latest-posts__post-date{display:block;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A9492B}
+.wp-block-latest-posts__post-excerpt{margin-top:8px;font-size:15px;line-height:1.6;color:#6B5B4E;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+:root{--wp--preset--color--navy:#3A2E26;--wp--preset--color--navy-deep:#3A2E26;--wp--preset--color--navy-light:#3A2E26;--wp--preset--color--gold:#A9492B;--wp--preset--color--gold-dark:#A9492B;--wp--preset--color--primary:#A9492B;--wp--preset--color--primary-hover:#883820;--wp--preset--color--sky:#A9492B;--wp--preset--color--ice:#F5EDE0;--wp--preset--color--line:#E6D9C5;--wp--preset--color--surface:#F5EDE0;--wp--preset--color--contrast:#3A2E26}
+.ogs-header{background:#FFFDF8!important}
+.ogs-topbar{background:#3A2E26!important;color:#FFFDF8!important}
+.ogs-topbar a,.ogs-topbar p{color:#FFFDF8!important}
+.ogs-topbar .ob-staff-login{border-color:#A9492B!important}
+.ogs-mainbar{background:#FFFDF8!important;color:#3A2E26!important}
+.ogs-navbar{background:#FFFDF8!important;color:#3A2E26!important;border-top:1px solid #E6D9C5!important;border-bottom:3px solid #A9492B!important}
+.ogs-navbar a,.ogs-navbar .wp-block-navigation-item__content,.ogs-navbar .wp-block-navigation__submenu-icon{color:#3A2E26!important}
+.ogs-navbar a:hover{color:#A9492B!important}
+body .ogs-header .ogs-navbar nav.primary-menu a,body .ogs-header .ogs-navbar nav.primary-menu .wp-block-navigation-item__content,body .ogs-header .ogs-navbar nav.primary-menu .wp-block-navigation-item__label{color:#3A2E26!important}
+body .ogs-header .ogs-navbar nav.primary-menu a:hover{color:#A9492B!important}
+.ogs-search .wp-block-search__inside-wrapper{border:1px solid #E6D9C5!important;background:#FFFDF8!important}
+.ogs-search .wp-block-search__input{color:#3A2E26!important;background:#FFFDF8!important}
+.ogs-mainbar .ob-logo{display:block!important;width:200px;height:100px;flex:0 0 auto;background:url(https://oneberlinmedia.de/wp-content/uploads/2026/12/file_000000004f6c82108a638cc34c43d97c.png) center/contain no-repeat}
+.ogs-mainbar .ob-logo>*{display:none!important}
+.ogs-mainbar .ogs-icons,.ogs-mainbar .ogs-icons a,.ogs-mainbar .ogs-icons button,.ogs-mainbar .ogs-icons svg{color:#3A2E26!important}
+.ogs-mainbar .ogs-icons svg:not(.wc-block-mini-cart__badge){fill:#3A2E26}
+.ogs-search button,.ogs-search .wp-block-search__button{background:#A9492B!important;color:#FFFDF8!important}
+.ogs-search button svg{fill:#FFFDF8!important}
+.wc-block-mini-cart__badge{background:#A9492B!important;color:#FFFDF8!important}
+.ob-staff-mobile{color:#3A2E26!important}
+.ob-staff-mobile svg{fill:#A9492B!important}
+.ob-trust{background:#F5EDE0!important;border-bottom:1px solid #E6D9C5!important;color:#3A2E26!important}
+.ob-trust li:before{color:#A9492B!important}
+#ob-newsbar .obn-tick{background:#3A2E26!important;border-bottom:2px solid #A9492B!important}
+#ob-newsbar .obn-label,#ob-newsbar .obn-break{background:#A9492B!important}
+#ob-newsbar .obn-tag{color:#A9492B!important}
+#ob-newsbar .obn-item b{color:#E9B08F!important}
+.ogs-footer{background:#F5EDE0!important;color:#3A2E26!important;border-top:3px solid #A9492B!important}
+.ogs-footer p,.ogs-footer li{color:#3A2E26!important}
+.ogs-footer a{color:#3A2E26!important;text-decoration:none}
+.ogs-footer a:hover{color:#A9492B!important}
+.ogs-footer .ob-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.ogs-footer .ob-foot-logo img{display:block;width:240px;max-width:100%;height:auto}
+.ogs-footer .ob-foot-links{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15px;font-weight:600}
+.ogs-footer .ogs-footer-legal{border-top:1px solid #E6D9C5!important;font-size:13px;line-height:1.65;color:#54463B}
+section.vl-h{background-image:radial-gradient(circle at 80% 30%,#A9492B 0px,rgba(47,139,255,0) 48%),linear-gradient(135deg,#3A2E26 0%,#3A2E26 60%,#3A2E26 100%)!important}
+p.vl-eye,a.vl-btn.s,button.ob-backtotop,p.w-place,div.jp-swiper-button-prev.swiper-button-prev,div.jp-swiper-button-next.swiper-button-next,p.e{color:#A9492B!important}
+p.vl-lead,p.ph-l{color:#E6D9C5!important}
+section.vl-w,div.obi-hinweis.obi-hinweis-info,form.obi-filter,a.wbp,a.wbp.noskimlinks,div.w-day,span.vp-gone,div.wp-block-group.alignfull.has-background.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-69e483d2.wp-block-group-is-layout-constrained,div.wp-block-group.alignfull.has-background.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-5c6d6904.wp-block-group-is-layout-constrained,div.check-wrap{background-color:#F5EDE0!important}
+article.vk,div.obi-tarif.obi-tarif-basis,div.obi-tarif.obi-tarif-plus,div.obi-tarif,div.obi-hinweis.obi-hinweis-info,label.obi-tarif,form.obi-filter,div.obm-schritt,div.obm-preis-box,fieldset.obm-fotos,fieldset.obm-anbieter,a.wb.noskimlinks,div.ogr-card.ogr-weather,div.w-day,div.wp-block-group.has-border-color.is-vertical.is-layout-flex.wp-container-core-group-is-layout-98be3714.wp-block-group-is-layout-flex,div.obs-premium-status{border-color:#E6D9C5!important}
+a.vl-btn,button.oneradio-toggle,button.wc-block-components-button.wp-element-button.wc-block-components-drawer__close.contained,a.wc-block-components-button.wp-element-button.wc-block-mini-cart__footer-cart.is-style-outline.wp-block-woocommerce-mini-cart-cart-button-block,a.wc-block-components-button.wp-element-button.wc-block-mini-cart__footer-checkout.wp-block-woocommerce-mini-cart-checkout-button-block,a.ph-btn.p,a.obi-btn,span.obi-tarif-band,button.obi-btn,a.obm-btn.obm-btn-gold,button.obm-btn.obm-btn-gold,a.wbp.g,a.wbp.g.noskimlinks,a.act,a.b,a.wp-block-button__link.has-text-color.has-background.wp-element-button{background-color:#A9492B!important}
+a.vl-btn.s,div.obi-tarif.obi-tarif-premium,label.obi-tarif.aktiv,div.obm-preis-box.top,a.obm-btn.obm-btn-gold,button.obm-btn.obm-btn-gold,a.wp-block-button__link.has-text-color.has-border-color.wp-element-button{border-color:#A9492B!important}
+div.mg-box{border-top-color:#A9492B!important}
+header.mg-mast,a.on,a.mg-more{border-bottom-color:#A9492B!important}
+div.onx-box.onx-type-html,button.onx-close,div.onx-body,div.oga-rot,a.ph-btn.p,div.obi,h2.obi-h,div.obi-tarife.obi-tarife-gross,div.obi-tarif.obi-tarif-basis,span.obi-tp,a.obi-btn,div.obi-tarif.obi-tarif-plus,div.obi-tarif.obi-tarif-premium,span.obi-tarif-band,div.obi-tarife.obi-tarife-gross.obi-tarife-2,div.obi-tarif,button.obi-btn,div.obi-hinweis.obi-hinweis-info,form.obi-form,div.obi-tarife,label.obi-tarif.aktiv,label.obi-tarif,div.onx-slot.onx-align-center.onx-type-html,div.obi-zeile,div.obi-kopf,form.obi-filter,div.obm.obm-konto,div.obm-kopf,h2.obm-titel,a.obm-btn.obm-btn-gold,div.obm-leer,div.obm.obm-formular,form.obm-form,div.obm-zeile,fieldset.obm-fotos,div.obm-vorhanden,fieldset.obm-anbieter,label.obm-check,button.obm-btn.obm-btn-gold,a.wbp.g,a.wbp,h3.wbh,img.emoji,a.wbp.noskimlinks,a.wbp.g.noskimlinks,section.mg,nav.mg-nav,a.on,div.mg-in,div.mg-cover,article.mg-lead,a.mg-more,aside.mg-side,div.mg-pri,div.mg-sec,div.w-temp,p.w-desc,a.vp-btn,div.dm,div.g,a.b,a.wp-block-button__link.has-text-color.has-background.wp-element-button,h1.as-brand{color:#3A2E26!important}
+button.onx-close,div.oneradio-bar,button.ob-backtotop,div.mg-top,header.mg-mast,div.mg-box,button.as-chip.on{background-color:#3A2E26!important}
+img.oneradio-logo{background-color:#3A2E26!important}
+hr.ob-torline{background-image:linear-gradient(90deg,#A9492B 0px,#A9492B 64px,#A9492B 64px,#A9492B 100%)!important}
+section.ph,div.wp-block-group.alignfull.has-text-color.has-background.wp-elements-1.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-4bb05705.wp-block-group-is-layout-constrained{background-image:linear-gradient(135deg,#3A2E26 0%,#3A2E26 45%,#3A2E26 100%)!important}
+p.ph-e,ul.ph-t,div.mg-top{color:#E9B08F!important}
+div.obm-hero{background-image:linear-gradient(135deg,#3A2E26,#3A2E26)!important}
+p.mg-kick{color:#3A2E26!important}
+button.as-chip.on{border-color:#3A2E26!important}
+div.mg-pri{border-top-color:#3A2E26!important}
+div.ot-hero{background-image:linear-gradient(135deg,#3A2E26,#A9492B)!important}
+p.has-text-color.wp-block-paragraph{color:#A9492B!important}
+div.ban-ph{background-image:linear-gradient(135deg,#3A2E26,#3A2E26 55%,rgb(46,196,182))!important}
+a.vl-btn,button.oneradio-toggle,button.wc-block-components-button.wp-element-button.wc-block-components-drawer__close.contained,a.wc-block-components-button.wp-element-button.wc-block-mini-cart__footer-cart.is-style-outline.wp-block-woocommerce-mini-cart-cart-button-block,a.wc-block-components-button.wp-element-button.wc-block-mini-cart__footer-checkout.wp-block-woocommerce-mini-cart-checkout-button-block,a.ph-btn.p,a.obi-btn,span.obi-tarif-band,button.obi-btn,a.obm-btn.obm-btn-gold,button.obm-btn.obm-btn-gold,a.wbp.g,a.wbp.g.noskimlinks,a.act,a.b,a.wp-block-button__link.has-text-color.has-background.wp-element-button{color:#FFFDF8!important}
+html body a.pl{color:#E9B08F!important}
+html body button.chip.on,html body span.play.pbtn,html body a.obs-btn,html body span.obs-plan-badge,html body button.obps-btn,html body a.obps-btn,html body a.pk-pill.g,html body button.obp-btn.sm,html body a.obp-btn,html body a.wp-block-button__link.wp-element-button{background-color:#A9492B!important}
+html body div.obhw,html body div.obs-plan,html body #obm-route,html body #obm-sw,html body form.obm-filter,html body a.obm-chip,html body a.obp-logo{border-color:#E6D9C5!important}
+html body a.obs-btn.obs-btn-ghost,html body p.pk-eye,html body b.obp-ini,html body a.ph-btn.s,html body a.noskimlinks,html body a.wp-block-button__link.wp-element-button,html body a.sd-link-color{color:#A9492B!important}
+html body a.obs-btn.obs-btn-ghost,html body div.obs-plan.obs-plan-premium,html body div.obs-plan.obs-plan-premium.obs-plan-best,html body a.pk-pill.g,html body a.wp-block-button__link.wp-element-button{border-color:#A9492B!important}
+html body #obm-s,html body #obm-z,html body #obm-t{border-color:#3A2E26!important}
+html body #obm-sw,html body div.obm.obm-markt,html body form.obm-filter,html body button.obm-btn,html body details.obm-mehr,html body div.obm-mehr-inhalt,html body div.obm-chips,html body a.obm-chip,html body p.obm-zahl,html body button.obps-btn,html body div.obps-price,html body a.obps-btn,html body a.pk-pill.g,html body a.obp-logo,html body main.wp-block-group.is-layout-flow.wp-block-group-is-layout-flow,html body div.entry-content.alignfull.ogs-full.wp-block-post-content.is-layout-flow.wp-block-post-content-is-layout-flow,html body div.wp-block-group.alignfull.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-1f73e06b.wp-block-group-is-layout-constrained,html body div.wp-block-columns.are-vertically-aligned-center.is-layout-flex.wp-container-core-columns-is-layout-7387b849.wp-block-columns-is-layout-flex,html body div.wp-block-column.is-vertically-aligned-center.is-layout-flow.wp-block-column-is-layout-flow,html body figure.wp-block-image.size-large.has-custom-border,html body img.wp-image-289886,html body p.wp-block-paragraph,html body div.wp-block-buttons.is-layout-flex.wp-block-buttons-is-layout-flex,html body div.wp-block-button,html body div.wp-block-button.is-style-outline.is-style-outline--2,html body div.wp-block-group.alignfull.has-background.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-423fc9ac.wp-block-group-is-layout-constrained,html body p.has-text-align-center.wp-block-paragraph,html body div.wp-block-group.alignfull.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-1410371d.wp-block-group-is-layout-constrained,html body div.sharedaddy.sd-sharing-enabled,html body div.robots-nocontent.sd-block.sd-social.sd-social-icon-text.sd-sharing,html body div.sd-content,html body li.share-facebook,html body li.share-x,html body li.share-end,html body p.share-customize-link,html body div.sharedaddy.sd-block.sd-like.jetpack-likes-widget-wrapper.jetpack-likes-widget-loaded,html body div.likes-widget-placeholder.post-likes-widget-placeholder,html body span.button,html body iframe.post-likes-widget.jetpack-likes-widget,html body span.sd-text-color{color:#3A2E26!important}
+html body #obm-sw,html body section.pk-w,html body div.wp-block-group.alignfull.has-background.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-423fc9ac.wp-block-group-is-layout-constrained{background-color:#F5EDE0!important}
+html body button.obm-btn{border-color:#3A2E26!important}
+html body span.cur,html body b.obp-ini{background-color:#3A2E26!important}
+html body p.pk-lead{color:#E6D9C5!important}
+html body button.chip.on,html body span.play.pbtn,html body a.obs-btn,html body span.obs-plan-badge,html body button.obps-btn,html body a.obps-btn,html body a.pk-pill.g,html body button.obp-btn.sm,html body a.obp-btn,html body a.wp-block-button__link.wp-element-button{color:#FFFDF8!important}
+body .ogs-header .ogs-navbar nav.primary-menu .wp-block-navigation__container{column-gap:23px}
+body .ogs-header .ogs-navbar nav.primary-menu .wp-block-navigation__responsive-container.is-menu-open{background:#FFFDF8!important;color:#3A2E26!important}
+body .ogs-header .ogs-navbar nav.primary-menu button.wp-block-navigation__responsive-container-close,body .ogs-header .ogs-navbar nav.primary-menu button.wp-block-navigation__responsive-container-close svg{color:#3A2E26!important;fill:#3A2E26!important}
+html .oneradio-bar{--a:var(--oneradio-accent,#A9492B)}
+html .hdp .hdp-steps li::before,html .ano-steps li::before,html :is(.oneradio-bar,.oneradio-toggle,.on-break,.on-badge,.obs,.hl-btn,.hds-hero,.hdm-hero,.hd-hero,.rhb,.hdn-ki,.obi-badge,.hdi-hero,.obm-badge-verkauft,.hdg-hero,.ano-badge--tier,.ano-hero,.ano-price__tag,.ano-cta,.ano-program__logo--text,.ano-dash__head,.av-hero,.as-h,.as-cta,.ph),html :is(.ogs-tg:hover,.hdp .hdp-top,.hdm .hdm-btn,.hd .hd-btn,.hdn .hdn-btn,.hdn .hdn-r,.hdn-aufmacher .hdn-t,.obi-seiten .current,.obm-seiten .aktuell,.hdp-seite .ano-hero__lead,.hdp-seite .ano-hero__points,.ph-btn.s),html :is(.ogs-contactbox h3,.on-break a,.obs h1,.obs p,.rhb button,.ano-hero h1,.ano-cta h2,.avk button,.as-h h1,.as-cta h2,.ph h1),html :is(.on-nav a.act,.hdp .hdp-top h1,.hdp a.hdp-btn,.hd-chips button[aria-pressed="true"],.hdn-bild.leer span,.hdp-seite .ano-cta p,.ph h2.ph-h),html :is(#ob-newsbar .obn-break,#ob-newsbar .obn-btxt,#ob-newsbar .obn-tick,#ob-newsbar .obn-label),html :is(.hds .hds-btn.dunkel,.hdn .hdn-aufmacher .hdn-x,.hdn .hdn-aufmacher .hdn-z,.hdi .hdi-btn.rot,.hdi .hdi-btn.dunkel,.hdg .hdg-btn.rot,.hdg .hdg-btn.dunkel,.hdp-seite .ano-dash__head .ano-muted),html #zh-konto h2,html .hdn .hdn-kopf nav a,html .hdn .hdn-aufmacher h2 a,html .hdn-kopf nav a,html .hdi .hdi-hero a.frei,html .hdg .hdg-hero a.frei{color:#FFFDF8}
+html :is(.oneradio-bar,.oneradio-logo,.zh),html #ob-newsbar .obn-tick{background-color:#46372C}
+html .oneradio-icon{border-left-color:#FFFDF8}
+html :is(.ogs-eyebrow,.hp-eye,.ph-e){color:#E9C7A6}
+html .ogs-topbar{background-color:#46372C!important}
+html .ogs-topbar,html .rhb p:not(#x){color:#E6D9C5!important}
+html :is(.ogs-topbar p,.ogs-contactbox p,.ano-cta p,.as-cta p),html :is(.ogs-contactbox,.ano-eyebrow--light,.ano-hero__lead,.ano-hero__points,.as-lead,.ph-l,.ph-t),html .hdp .hdp-top > p,html .ano-dash__head .ano-eyebrow,html .ano-dash__head .ano-muted{color:#E6D9C5}
+html :is(.ogs-logo.ob-logo .ob-name,.sw .btn.main,.obm .obm-btn:hover,.obm .obm-filter .obm-btn,.obm .obm-btn-gold:hover,.obm .obm-chip.aktiv,.obm .obm-chip:hover),html :is(.ogs-logo.ob-logo .ob-name i,.ogs-logo.ob-logo .ob-name b,.hds-seite .ogs-cat-box .ogs-cur > a,.hds-seite .ogs-cat-box .ogs-cur > a *,.obm .obm-form button[type="submit"]),html :is(.ogs-icons svg,.ogs-contactbox a,.hdn-h h2,.as-jump a),html :is(.ogs-btn.p,.ogs-btn.l,.ogs-svc .btn,.obi .obi-btn,.obm-btn:hover,.obm-chip.aktiv,.obm-chip:hover,.obm .obm-btn-gold),html .obs-k a.r,html .obi a.obi-btn,html :is(.zh,.ano-btn--primary,.ano-btn--accent,.ano-btn--outline-light,.ano-dash__title,.obs-pack-btn),html .rhb h2:not(#x),html .obm .obm-filter .obm-btn:hover,html .obm .obm-form button[type="submit"]:hover{color:#FFFDF8!important}
+html .ogs-icons svg{fill:#FFFDF8}
+html :is(.ogs-shop li.product,.hdp a.hdp-btn2,.rhb .rhb-e input,.hdn-form input:not([type="checkbox"]),.hdn .hdn-emojis button,.obi-form input[type="text"],.obi-form input[type="email"],.hdi .hdi-find input,.obi .obi-filter input,.obi .obi-filter select,.obi-form input[type="number"],.obi-form input[type="date"],.obi-form input[type="tel"],.obm-form input[type="text"],.obm-form input[type="number"],.hdg .hdg-find input,.ano input[type="text"],.ano input[type="email"],.ano input[type="url"],.ano input[type="password"],.ano input[type="number"],.ano input[type="date"],.ano input[type="search"],.avk input[type="text"],.avk input[type="email"]),html :is(.ogs-cat-box,.ogs-tg,.filter-toggle,.ogs-card,.ogr-card,.obpk-card,.obs-l,.obk-x,.hl-c,.hds,.obhw,.hdm,.hd,.hd-mock,.sw,.hdn,.obi-karte,.obi-tarif,.hdi,.hdi-tel,.ar,.ar-bar,.obm-btn,.obm-chip,.obm-karte,.obm-box,.obm-konto-zeile,.hdg,.hdg-tel,.ano-btn--ghost,.ano-btn--light,.ano-btn--danger,.ano-card,.ano-price,.ano-program,.ano-program__logo,.ano-nav,.ano-kpi,.ano-table-wrap,.ano-bulk__bar,.ano-banner,.hdp-bar,.av,.as,.obs-pack),html :is(.ogs-btn.s,.hdp .hdp-on,.hdn-bild.hoch,.obm .obm-btn),html :is(.on-break span,.obk-g a,.hds-stapel a,.hd-chips button,.rhb form,.hdn-reaktionen button,.hdn-form textarea,.obi-filter input,.obi-filter select,.obi-form select,.obi-form textarea,.obm-filter input,.obm-filter select,.obm-form select,.obm-form textarea,.ano select,.ano textarea,.ano-steps li,.ano-faq details),html #ob-newsbar .obn-tag,html .hd #hd-find,html #ob-newsbar .obn-label i,html :is(.hdp .hdp-top .hdp-price,.hdm .hdm-btn.zwei,.hdm .hdm-btn.hell,.avk .w .c),html .hds .hds-find input[type="search"],html #zh-konto a{background-color:#FFFDF8}
+html .ano-checklist li::before,html .ogs-shop li.product:hover,html :is(.ogs-card:hover,.ogs-btn.s,.hdn-bild.hoch,.as:hover),html :is(.obpk-card,.obbt-badge,.hl-c,.obhw,.obi-hinweis-info,.obi-rang-1,.hdi-preis,.hdg-preis,.ano-alert,.as),html :is(.obk-g a,.hd-chips button,.obi-filter input,.obi-filter select,.obi-form select,.obi-form textarea,.obm-filter input,.obm-filter select,.obm-form select,.obm-form textarea,.ano select,.ano textarea),html:root body .hl-c,html :is(.rhb .rhb-w span,.rhb .rhb-e input,.hdn .hdn-emojis button,.obi-form input[type="text"],.obi-form input[type="email"],.hdi .hdi-kat a,.obm-form input[type="text"],.obm-form input[type="number"],.hdg .hdg-kat a,.ano input[type="text"],.ano input[type="email"],.ano input[type="url"],.ano input[type="password"],.ano input[type="number"],.ano input[type="date"],.ano input[type="search"]),html .hdp-seite .ano-alert:not(.ano-alert--warn),html .avk .w .c{border-color:#E6D9C5}
+html .ogs-cat-box{scrollbar-color:#E6D9C5 #FFFDF8}
+html .ogs-cat-box li > ul > li > a,html .as-cta a,html .obs-pack-featured .obs-pack-btn{color:#46372C!important}
+html :where(body.ob-area-software) main :where(h1, h2, h3, h4, h5, h6),html :is(.ogs-list li,.hl-a b,.obi-tarif ul,.as-grp h2,.obs-pack h3,.obs-pack li),html body.ob-area-software main,html .ano-faq details p,html :is(.ob-trust,.hl-a,.hl-pr,.hp,.hp-h2,.obhw,.obi,.obi-btn,.obi-tarif-band,.obi-tag-2,.obm,.ano-badge,.ano-program__desc,.as,.obs-pack-price),html :is(.ogr-weather .w-temp,.ogr-weather .w-desc,.ph-btn.p),html .obi a.obi-btn,html .obm-form label.obm-check,html .as .t.g{color:#46372C}
+html .ogs-contactbox,html .as-cta{background-image:linear-gradient(135deg,#46372C,#46372C)}
+html :is(.on-break,.on-badge,.obs,.hl-btn,.hds-hero,.hdm-hero,.hd-hero,.hdi-hero,.hdg-hero,.av-hero,.obs-pack-btn),html .on-nav a.act,html #ob-newsbar .obn-break,html #ob-newsbar .obn-label,html:root body .hl-btn,html :is(.ogs-svc .btn,.hdm .hdm-btn,.hd .hd-btn,.hdn .hdn-btn,.hdn .hdn-r,.obi .obi-badge-miete,.obm .obm-btn-gold,.hdp-seite .ano-hero,.hdp-seite .ano-dash__head),html .sw .btn.main:hover,html :is(.rhb button,.hdn-kopf nav,.hdn-h h2,.avk button),html .hdn-kopf nav a:hover,html :is(.hdi .hdi-btn.rot,.hdg .hdg-btn.rot,.obm .obm-filter .obm-btn),html .obm .obm-form button[type="submit"]{background-color:#A9492B}
+html .obi .obi-tarif li::before,html :is(.on-break span,.on-tick b,.hdp-hint a,.hdm a,.hdm-b summary,.hd a,.hd-mock span,.hdn a,.hdn-ticker time,.hdn-krumen a,.hdi a,.hdi-kat svg,.obi a,.ar-back a,.ar-box b,.hdg a,.hdg-kat svg,.obm a,.av a,.as u),html :is(.obbt-badge,.hdn-stern,.ar-kick),html #ob-newsbar .obn-tag,html :is(.hp-head .hp-eye,.sw .kick,.ogr-weather .w-place,.obi .obi-link,.as .t),html :is(.hdneu a:hover b,.hds-bar nav a:hover,.hds-bar nav a[aria-current],.hdn-a:hover h2 a,.hdn-a:hover h3 a,.hdp-bar nav a:hover,.hdp-bar nav a[aria-current]),html .hdp article a,html :is(.hdp a.hdp-btn2,.hdm-lieder a:hover,.hd-pick button.on,.hdn-zeichen:target h2,.hdn-bz button.meins),html :is(.hdm .hdm-btn.zwei,.hdm .hdm-btn.hell,.avk .m.f),html .hdm .hdm-bar nav a:hover,html .hdm .hdm-bar nav a[aria-current],html .hdn .hdn-bz button.meins{color:#A9492B}
+html :is(.on-vid,.rhb,.obm-badge-verkauft),html .hdp .hdp-top,html .hdn-aufmacher .hdn-t,html :is(.hds .hds-btn.dunkel,.sw .btn.main,.hdi .hdi-btn.dunkel,.hdg .hdg-btn.dunkel,.obm .obm-btn:hover,.obm .obm-chip.aktiv,.obm .obm-chip:hover),html :is(.hds .hds-btn.dunkel:hover,.hdi .hdi-btn.dunkel:hover,.hdg .hdg-btn.dunkel:hover),html .hd-ph a,html .hd-chips button[aria-pressed="true"],html .hdn-kopf nav a[aria-current]{background-color:#3A2E26}
+html .on-tick{background-color:rgba(107,91,78,0.12)}
+html .on-tick p{border-bottom-color:rgba(107,91,78,0.25)}
+html .on-nav a{background-color:rgba(107,91,78,0.15)}
+html .on-card,html .on-off{background-color:rgba(107,91,78,0.1)}
+html :is(.obbt-badge,.ob-trust,.hdp-hint,.hdm-ohne,.hdm-neu,.hdm-leer,.hdm-label,.hdn-bild,.hdn-form,.obi-filter,.obi-bild,.obi-hinweis-ok,.obi-hinweis-fehler,.obi-hinweis-info,.obi-status,.obi-tag,.obm-hinweis-ok,.obm-hinweis-fehler,.obm-hinweis-info,.ano-notice--error,.ano-notice--success,.ano-alert,.ano-badge,.ano-badge--paid,.as-w),html .obk-g a:hover,html .hdn .hdn-sterne a,html:root body .hl-a .hl-im,html :is(.hl-a .hl-im,.hp-sec.bg,.hdp .hdp-end,.rhb .rhb-f,.obi .obi-bild,.obi .obi-tag,.ano-btn--danger:hover,.as .t),html :is(.hdp .hdp-table td:last-child,.hdp a.hdp-btn2:hover,.hdi .hdi-kat a:hover,.hdg .hdg-kat a:hover),html .hdp .hdp-table thead th:last-child,html .rhb .rhb-w input:checked + span,html .hdm .hdm-btn.zwei:hover,html .sw figure,html .hdp-seite .ano-alert:not(.ano-alert--warn),html .avk .m.g{background-color:#F5EDE0}
+html :is(.ob-trust,.hds-bar,.hdm-bar,.hdn-zeichen,.hdn-bz,.ar-box,.hdp-bar,.obs-pack),html .hdm-lieder li,html .hdn-ticker li,html :is(.sw .idx,.sw .p,.hdn-links .hdn-a,.hdn-liste .hdn-a),html .sw dl div{border-bottom-color:#E6D9C5}
+html #ob-newsbar .obn-tick{border-bottom-color:#C99B5B}
+html #ob-newsbar .obn-item b,html .as-eye{color:#C99B5B}
+html .obs-k a.g,html :is(.hds .hds-btn,.hdm .hdm-wann,.hdi .hdi-btn,.obi .obi-tag-2,.hdg .hdg-btn),html :is(.hds-appband,.hdm-app,.hd-own,.hdn-app,.hdi-app-band,.hdg-app-band,.av-y),html .hdm .hdm-btn.hell:hover,html .hdn .hdn-sterne a:hover,html .hdp-seite .ano-hero .ano-btn--accent,html .hdp-seite .ano-cta .ano-btn--accent{background-color:#EACB94}
+html :is(.obs-k a.g,.hds-seite .ogs-cat-box a,.obi .obi-detail h2),html :is(.obk-g a,.hdneu a,.sw a,.obi-detail h2),html :is(.hdp .hdp-on,.hds-seite .filter-toggle,.obi .obi-h,.obi .obi-tarif-band,.obm .obm-btn),html :is(.hds-seite main h1,.hds-seite main h2,.hds-seite main h3,.hds-appband small a),html :is(.hds-seite .single-product-page .price,.hds-seite .single-product-page .price *,.hdn-wetter .ogr-weather .w-place,.hdp-seite .ano-hero .ano-btn--accent,.hdp-seite .ano-cta .ano-btn--accent),html .obi{color:#3A2E26!important}
+html .obs-k a.g:hover,html :is(.hds .hds-btn:hover,.hdi .hdi-btn:hover,.hdg .hdg-btn:hover),html .hdp-seite .ano-hero .ano-btn--accent:hover,html .hdp-seite .ano-cta .ano-btn--accent:hover,html .ph-btn.p{background-color:#DDB673}
+html .obs-k a.r:hover,html .hdp a.hdp-btn:hover,html:root body .hl-btn:hover,html :is(.ogs-svc .btn:hover,.hdm .hdm-btn:hover,.hd .hd-btn:hover,.hdn .hdn-btn:hover,.obm .obm-btn-gold:hover),html :is(.hdm .hdm-btn.rand:hover,.hdi .hdi-btn.rot:hover,.hdg .hdg-btn.rot:hover,.obm .obm-filter .obm-btn:hover),html .rhb button:hover,html .avk button:hover,html .obm-badge-verkauft,html .obm .obm-form button[type="submit"]:hover{background-color:#883820}
+html :is(.obk h2,.hds-seite main,.hds-appband h2,.hds-appband p,.hds-appband small,.hdm-autoren b,.hdm-lieder a,.hd-chips button,.hd-f b,.sw h3,.rhb form,.hdn-reaktionen button,.hdn-form textarea,.obi-filter label,.obi-form label,.obi-form select,.obi-form textarea,.ar h1,.ar h2,.ar p,.av-y a),html:root body .hp-h2,html:root body .hl-pr,html:root body .hl-a b,html :is(.hp,.hp-h2,.hdp-hint,.hds,.hdm,.hd,.sw,.hdn,.hdn-artikel,.hdi,.ar,.hdg,.obm,.hdp-bar,.av,.avk),html :is(.hdp .hdp-top .hdp-price,.hdn-wetter .ogr-weather .w-temp,.hdn-wetter .ogr-weather .w-desc),html :is(.hdp .hdp-test button,.hd a.hd-t,.rhb .rhb-w span,.rhb .rhb-e input,.hdn .hdn-suche input,.hdn .hdn-suche button,.hdn .hdn-sterne a,.hdn-form input:not([type="checkbox"]),.hdi .hdi-find input,.hdi .hdi-kat a,.obi .obi-filter input,.obi .obi-filter select,.obi-form input[type="text"],.obi-form input[type="number"],.obi-form input[type="email"],.obi-form input[type="date"],.obi-form input[type="tel"],.obi .obi-tarif ul,.ar-box td:first-child,.hdg .hdg-find input,.hdg .hdg-kat a,.obm h1.obm-titel,.obm h2.obm-titel,.obm .obm-filter input,.obm .obm-filter select,.obm .obm-form select,.obm .obm-form textarea,.avk input[type="text"],.avk input[type="email"]),html :is(.hds-bar nav a,.hdm-b h3 a,.hd-bar nav a,.hdn-a h2 a,.hdn-a h3 a,.hdi-bar nav a,.hdg-bar nav a,.hdp-bar nav a),html :is(.hds .hds-find input[type="search"],.obm .obm-form input[type="text"],.obm .obm-form input[type="number"]),html :is(.hds .hds-btn,.rhb .rhb-f,.hdi .hdi-btn,.obi .obi-tag,.hdg .hdg-btn,.obm .obm-chip,.hdp-seite .ano-badge--paid),html .hdm .hdm-btn.hell:hover,html :is(.hdm .hdm-bar nav a,.hdm .hdm-app small a,.hdn .hdn-app small a),html .hdm-b details li a,html .hd #hd-find{color:#3A2E26}
+html .obk-g a:hover,html:root body .hl-c:hover,html .hds-bar nav a[aria-current],html .hdp-bar nav a[aria-current],html .hdm .hdm-bar nav a[aria-current],html .rhb .rhb-w input:checked + span,html :is(.hdm .hdm-warn,.obm .obm-btn-gold,.obm-karte:hover),html .sw .btn.main:hover,html :is(.hdi .hdi-kat a:hover,.hdg .hdg-kat a:hover,.obm .obm-form button[type="submit"]),html .obi .obi-karte:hover,html .obm .obm-filter .obm-btn,html .obm-hinweis-fehler,html .obm-hinweis-info,html .avk .w .c:has(:checked){border-color:#A9492B}
+html:root body .hp-link,html .hp-link,html :is(.hp-sec .hp-eye,.hp-head .hp-eye,.hds-seite .ogs-tg),html .sw .cols a{color:#A9492B!important}
+html :is(.hdneu a,.hdm-autoren li,.sw dl,.sw h3,.ar h2),html :is(.hd-mock,.hdi-tel,.hdg-tel){border-top-color:#3A2E26}
+html :is(.hdneu span,.hdn-bz button,.av-g p,.avk details),html .hdp article p,html :is(.hdp .hdp-steps span,.hdp .hdp-faq p,.hdp .hdp-c a,.sw .txt > p,.hdn-artikel p.hdn-vorspann,.hdn .hdn-bz button),html .hdp .hdp-end .hdp-small a,html :is(.sw .lead,.sw .cols,.hdn .hdn-x),html .ar-lead,html .obm-st-aus{color:#54463B}
+html .hdp{--ink:#3A2E26}
+html .hdp{--soft:#54463B}
+html .hdp{--line:#E6D9C5}
+html .hdp{--red:#A9492B}
+html .hdp .hdp-test,html .avk input[type="text"],html .avk input[type="email"]{border-color:#6B5B4E}
+html .hdp-hint,html .rhb .rhb-f,html .hdn-stimmen li{border-left-color:#A9492B}
+html .hds-seite .ogs-cat-box{border-color:#E6D9C5!important}
+html .hds-seite .ogs-cat-box .ogs-cur > a,html .obi .obi-btn,html .obi a.obi-btn{background-color:#A9492B!important}
+html .hds-seite .ogs-cat-box .ogs-cur > a{border-color:#A9492B!important}
+html .hds-seite .filter-toggle{border-color:#CDBDA6!important}
+html .hdm-ohne,html #zh-konto p{color:#CDBDA6}
+html .hd-ph a,html .hdn-reaktionen button,html .hd-chips button[aria-pressed="true"],html :is(.sw .btn,.obi .obi-rang-1,.obm .obm-btn),html .obm .obm-chip.aktiv,html .obm .obm-chip:hover{border-color:#3A2E26}
+html :is(.hd-mock,.hdi-tel,.hdg-tel){border-right-color:#3A2E26}
+html :is(.hd-mock,.hdi-tel,.hdg-tel){border-left-color:#3A2E26}
+html .hd-mock div,html .ar-box td,html .hdn-bz{border-top-color:#E6D9C5}
+html .sw .head,html .hdn form.hdn-suche{border-bottom-color:#3A2E26}
+html .rhb p.rhb-k:not(#x){color:#CDBDA6!important}
+html .hdn-bild.leer{background-image:linear-gradient(135deg,#A9492B,#6F2E1B)}
+html .hdn-ki{background-color:rgba(58,46,38,0.65)}
+html .hdp-seite .ano-hero__points li::before,html .hdn .hdn-aufmacher:hover h2 a{color:#EACB94}
+html .hdn-h,html .ar-bar{border-bottom-color:#A9492B}
+html .hdn-artikel p.hdn-angabe{border-bottom-color:#CDBDA6}
+html :is(.hdn-form,.ar-box,.obs-pack){border-top-color:#A9492B}
+html :is(.hdn-form input:not([type="checkbox"]),.obi .obi-filter input,.obi .obi-filter select,.obi-form input[type="text"],.obi-form input[type="number"],.obi-form input[type="email"],.obi-form input[type="date"],.obi-form input[type="tel"],.obm .obm-filter input,.obm .obm-filter select,.obm .obm-form select,.obm .obm-form textarea,.hdp-seite .ano select,.hdp-seite .ano textarea),html :is(.hdn-form textarea,.obi-form select,.obi-form textarea),html .obm .obm-form input[type="text"],html .obm .obm-form input[type="number"],html .hdp-seite .ano input:not([type="checkbox"]):not([type="radio"]){border-color:#CDBDA6}
+html .obi{--n:#46372C}
+html .obi{--g:#C99B5B}
+html .obi{--m:#6B5B4E}
+html .obi{--l:#E6D9C5}
+html .obi-badge-miete{background-color:#7A5A2E}
+html :is(.obi-hinweis-fehler,.ano-btn--danger,.ano-notice--error){border-color:#E9B08F}
+html .obi-tarif li::before{color:#7A5A2E}
+html :is(.hdi-preis.top,.obi .obi-rang-2,.hdg-preis.top,.obm-karte.top),html .obm-tipps{border-color:#EACB94}
+html .obi{--n:#3A2E26}
+html .obi{--g:#EACB94}
+html .obi .obi-btn:hover,html .obi a.obi-btn:hover{background-color:#883820!important}
+html .obi form.obi-filter,html .obi .obi-hinweis-info{background-color:#F5EDE0!important}
+html .obi .obi-tarif-premium,html .obi .obi-tarif.aktiv,html .obi .obi-tarif:has(input:checked){border-color:#EACB94!important}
+html .obi .obi-tarif-band{background-color:#EACB94!important}
+html .ar-box,html .obs-pack{border-right-color:#E6D9C5}
+html .ar-box,html .obs-pack{border-left-color:#E6D9C5}
+html .obm{--navy:#46372C}
+html .obm{--gold:#C99B5B}
+html .obm{--grau:#6B5B4E}
+html .obm{--hell:#F5EDE0}
+html .obm{--rand:#E6D9C5}
+html :is(.obm-st-on,.obm-st-aus,.ano-dot--bar),html .hdp-seite .ano-badge--paid{background-color:#E6D9C5}
+html .obm{--navy:#3A2E26}
+html .obm{--gold:#EACB94}
+html .obm .obm-btn-gold:hover,html .obm .obm-filter .obm-btn:hover,html .obm .obm-form button[type="submit"]:hover{border-color:#883820}
+html .ano{--ano-navy:#46372C}
+html .ano{--ano-navy-2:#46372C}
+html .ano,html .hdp-seite .ano{--ano-blue:#A9492B}
+html .ano{--ano-blue-d:#A9492B}
+html .ano{--ano-red:#A9492B}
+html .ano{--ano-red-d:#A9492B}
+html .ano{--ano-text:#46372C}
+html .ano,html .hdp-seite .ano{--ano-muted:#6B5B4E}
+html .ano,html .hdp-seite .ano{--ano-line:#E6D9C5}
+html .ano,html .hdp-seite .ano{--ano-bg:#F5EDE0}
+html .ano{--ano-err:#A9492B}
+html :is(.ano-badge--declined,.ano-badge--rejected,.ano-badge--suspended){background-color:#F6E7DB}
+html .ano-chart__bar{fill:#E6D9C5}
+html .ano-banner > img{background-image:repeating-conic-gradient(#F5EDE0 0%,#F5EDE0 25%,#FFFDF8 0%,#FFFDF8 50%)}
+html .hdp-seite .ano{--ano-navy:#3A2E26}
+html .hdp-seite .ano{--ano-navy-2:#3A2E26}
+html .hdp-seite .ano{--ano-blue-d:#883820}
+html .hdp-seite .ano{--ano-red:#3A2E26}
+html .hdp-seite .ano{--ano-red-d:#3A2E26}
+html .hdp-seite .ano{--ano-text:#3A2E26}
+html .hdp-seite .ano input[type="checkbox"],html .avk .c input{accent-color:#A9492B}
+html .hdp-seite .ano-chart__bar{fill:#E9B08F}
+html .hdp-seite .ano-dot--bar{background-color:#E9B08F}
+html .as-h{background-image:radial-gradient(circle at 82% 28%,rgba(201,155,91,0.26) 0px,rgba(212,175,55,0) 42%),radial-gradient(circle at 8% 90%,rgba(169,73,43,0.3) 0px,rgba(47,139,255,0) 45%),linear-gradient(135deg,#46372C 0%,#46372C 60%,#46372C 100%)}
+html .as .t.g,html .as-cta a,html .obs-pack-featured .obs-pack-btn{background-color:#C99B5B}
+html .obs-pack-featured{border-top-color:#C99B5B}
+html .ph{background-image:linear-gradient(135deg,#46372C 0%,#46372C 45%,#46372C 100%)}
+html .ph-t li::before{color:#DDB673}
+html body{background-color:#FAF4EA!important;color:#3A2E26}
+html body .ogs-header .ogs-topbar{background:#F1E6D5!important;color:#54463B!important}
+html body .ogs-header .ogs-topbar a,html body .ogs-header .ogs-topbar p,html body .ogs-header .ogs-topbar span{color:#54463B!important}
+html body .ogs-header,html body .ogs-mainbar,html body .ogs-navbar{background:#FFFDF8!important}
+html body .ogs-header .ogs-navbar{border-top:1px solid #EDE2D0!important;border-bottom:1px solid #E6D9C5!important}
+html body .ogs-header .ogs-navbar nav.primary-menu .wp-block-navigation__container{row-gap:2px}
+html body .ob-trust{background:#FAF4EA!important;border-bottom:1px solid #EDE2D0!important}
+html body #ob-newsbar .obn-tick{background:#F1E6D5!important;border-bottom:1px solid #E6D9C5!important;color:#3A2E26!important}
+html body #ob-newsbar .obn-tick a,html body #ob-newsbar .obn-item{color:#3A2E26!important}
+html body #ob-newsbar .obn-item b{color:#A9492B!important}
+html body .ogs-footer{background:#F1E6D5!important;border-top:1px solid #E6D9C5!important}
+html body :is(.obs,.hdm-hero,.hds-hero,.hd-hero,.hdi-hero,.hdg-hero,.av-hero,.ano-hero,section.ph){background:#F3E7D5!important;color:#3A2E26!important}
+html body :is(.obs,.hdm-hero,.hds-hero,.hd-hero,.hdi-hero,.hdg-hero,.av-hero,.ano-hero,section.ph) :is(h1,h2){color:#3A2E26!important}
+html body :is(.obs,.hdm-hero,.hds-hero,.hd-hero,.hdi-hero,.hdg-hero,.av-hero,section.ph) p,html body .ano-hero__lead,html body .ano-hero li,html body section.ph li{color:#54463B!important}
+html body section.ph p.ph-e,html body .ano-hero .ano-eyebrow{color:#A9492B!important}
+html body .obs-k a.g,html body :is(.hds-hero,.hdi-hero,.hdg-hero) a:is(.hds-btn,.hdi-btn,.hdg-btn),html body .hdm-hero .hdm-btn.hell,html body .ano-hero .ano-btn--accent{background:#A9492B!important;color:#FFFDF8!important}
+html body .obs-k a.r,html body .hdm-hero .hdm-btn.rand,html body .ano-hero .ano-btn--outline{background:transparent!important;color:#3A2E26!important;border-color:#B79F82!important;box-shadow:inset 0 0 0 1.5px #B79F82!important}
+html body :is(.hdm-app,.hds-appband,.hd-own,.hdi-app-band,.hdg-app-band,.hdn-app,.av-y){background:#EADBC3!important}
+html body main :is(.hdm,.sw,.hdn,.ar,.hd,.hdi,.hdg,.av,.obk-x,.hp-band,.hp-sec):not(.hdm-app):not(.hdn-app):not(.hdi-app-band):not(.hdg-app-band):not(.av-hero):not(.av-y){background-color:transparent!important}
+html body .alignfull.has-background:is([style*="#ffffff"],[style*="#FFFFFF"],[style*="#F5F8FC"],[style*="#f5f8fc"]){background-color:transparent!important}
+html body .av[style*="#f7f1ef"]{background:#F5EDE0!important}
+html body main :is(.hdneu a,.wp-block-latest-posts li){border-top-color:#D9C8AE!important}
+html body #ob-newsbar .obn-label,html body #ob-newsbar .obn-label *{color:#FFFDF8!important}
+html body .ogs-footer :is(a,p,li,span,h6){color:#54463B!important}
+html body .ogs-footer .ogs-footer-legal{border-top-color:#DCCBB1!important}
+html body .hdp-seite .ano-hero .ano-btn--accent,html body .ano-hero .ano-btn--accent{color:#FFFDF8!important}
+html body .ano-hero .ano-btn--outline-light{color:#3A2E26!important;border-color:#B79F82!important}
+html body :is(.hdi-app-band,.hdg-app-band) a:not([class]){color:#883820!important}
+html body a.zh{background:#46372C!important}
+html body a.zh .zh-t b{color:#EACB94!important}
+html body a.zh .zh-c,html body a.zh s{background:#EACB94!important;color:#3A2E26!important}
+html body a.ogs-btn{background:#A9492B!important;border-color:#A9492B!important;color:#FFFDF8!important}
+html body .wp-element-button[style*="#d3091c"],html body main a.wp-element-button:not(.zhk-btn){background-color:#A9492B!important;color:#FFFDF8!important}
+html body main .is-style-outline>a.wp-element-button{background-color:transparent!important;color:#883820!important}
+html body main [style*="linear-gradient"]:not([style*="#e8c75a"]):is([style*="#0B1F44"],[style*="#0b1f44"],[style*="#0B1B3F"],[style*="#07122C"],[style*="#07122c"]){background:#46372C!important}
+html body main a[style*="background:#0B1F44"]{background:#3A2E26!important}
+html body .hds-seite .wc-block-product .wp-block-button__link{background-color:#A9492B!important;color:#FFFDF8!important}
+html body.hdp-seite .ano-hero a.ano-btn.ano-btn--accent,html body .hdp-seite .ano-hero a.ano-btn.ano-btn--accent{color:#FFFDF8!important}
+html body .ano-hero li::before{color:#A9492B!important}
+html body .av-hero :is(a,b,span,strong,div){color:#3A2E26!important}
+html body a.ogs-btn.s{background:transparent!important;color:#883820!important}
+html body .ogs-band.alt{background:#F5EDE0!important}
+html body main :is(.ogs-band,.ogs-sec) :is(h2,h3){color:#3A2E26!important}
+html body main .ogs-band :is(p,li){color:#54463B!important}
+html body main .ogs-band p[class*="ey"],html body main .ogs-band li::before,html body main .ogs-band li svg{color:#A9492B!important}
+html body section.ph a.ph-btn.s{border-color:#C9A98F!important;color:#883820!important}
+html body main [style*="#e8c75a 100%"]{background:#EADBC3!important;box-shadow:none!important}
+html body main [style*="#e8c75a 100%"] :is(p,h2){color:#3A2E26!important}
+html body .obs-pack li.no{color:#75675A!important}
+html body.hds-seite .wc-block-product .wp-block-button__link{background-color:#A9492B!important;color:#FFFDF8!important}
+html body main .ogs-band .ogs-contactbox h3{color:#FFFDF8!important}
+html body main .ogs-band .ogs-contactbox p{color:#E6D9C5!important}
+html body .av-hero img[src$="logo-weiss.svg"]{background:#46372C;border-radius:14px;padding:8px 16px;box-sizing:border-box;width:auto!important;height:64px!important}
+html body a.obm-btn.obm-btn-gold,html body button.obm-btn.obm-btn-gold{color:#FFFDF8!important}html body :is(.ws-l,.hdn-melden,.sw dt,.sw figcaption,.sw .end){color:#6B5B4E!important}

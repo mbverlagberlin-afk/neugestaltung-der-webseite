@@ -1,0 +1,106 @@
+.wp-block-latest-posts.is-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px}.wp-block-latest-posts.is-grid>li{width:auto!important;margin:0!important}.home .entry-content>.obv,.home .obv{margin-top:-40px!important}@media(max-width:900px){.wp-block-latest-posts.is-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.wp-block-latest-posts.is-grid{grid-template-columns:1fr}}.wp-block-latest-posts__featured-image img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}.wp-block-latest-posts__post-title{display:block;margin-top:14px;font-size:20px;font-weight:800;line-height:1.25;color:#111;text-decoration:none}.wp-block-latest-posts__post-title:hover{color:#D00000}.wp-block-latest-posts__post-date{display:block;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#D00000}.wp-block-latest-posts__post-excerpt{margin-top:8px;font-size:15px;line-height:1.6;color:#4A5568;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+:root{--wp--preset--color--navy:#111;--wp--preset--color--navy-deep:#000;--wp--preset--color--navy-light:#2A2A2A;--wp--preset--color--gold:#D00000;--wp--preset--color--gold-dark:#D00000;--wp--preset--color--primary:#D00000;--wp--preset--color--primary-hover:#A80000;--wp--preset--color--sky:#D00000;--wp--preset--color--ice:#F6F6F6;--wp--preset--color--line:#E6E6E6;--wp--preset--color--surface:#F6F6F6;--wp--preset--color--contrast:#111}
+.ogs-header{background:#fff!important}
+.ogs-topbar{background:#111!important;color:#fff!important}
+.ogs-topbar a,.ogs-topbar p{color:#fff!important}
+.ogs-topbar .ob-staff-login{border-color:#D00000!important}
+.ogs-mainbar{background:#fff!important;color:#111!important}
+.ogs-navbar{background:#fff!important;color:#111!important;border-top:1px solid #E6E6E6!important;border-bottom:3px solid #D00000!important}
+.ogs-navbar a,.ogs-navbar .wp-block-navigation-item__content,.ogs-navbar .wp-block-navigation__submenu-icon{color:#111!important}
+.ogs-navbar a:hover{color:#D00000!important}
+body .ogs-header .ogs-navbar nav.primary-menu a,body .ogs-header .ogs-navbar nav.primary-menu .wp-block-navigation-item__content,body .ogs-header .ogs-navbar nav.primary-menu .wp-block-navigation-item__label{color:#111!important}
+body .ogs-header .ogs-navbar nav.primary-menu a:hover{color:#D00000!important}
+.ogs-search .wp-block-search__inside-wrapper{border:1px solid #CFCFCF!important;background:#fff!important}
+.ogs-search .wp-block-search__input{color:#111!important;background:#fff!important}
+.ogs-mainbar .ob-logo{display:block!important;width:200px;height:100px;flex:0 0 auto;background:url(https://oneberlinmedia.de/wp-content/uploads/2026/12/file_000000004f6c82108a638cc34c43d97c.png) center/contain no-repeat}
+.ogs-mainbar .ob-logo>*{display:none!important}
+.ogs-mainbar .ogs-icons,.ogs-mainbar .ogs-icons a,.ogs-mainbar .ogs-icons button,.ogs-mainbar .ogs-icons svg{color:#111!important}
+.ogs-mainbar .ogs-icons svg:not(.wc-block-mini-cart__badge){fill:#111}
+.ogs-search button,.ogs-search .wp-block-search__button{background:#D00000!important;color:#fff!important}
+.ogs-search button svg{fill:#fff!important}
+.wc-block-mini-cart__badge{background:#D00000!important;color:#fff!important}
+.ob-staff-mobile{color:#111!important}
+.ob-staff-mobile svg{fill:#D00000!important}
+.ob-trust{background:#F6F6F6!important;border-bottom:1px solid #E6E6E6!important;color:#111!important}
+.ob-trust li:before{color:#D00000!important}
+#ob-newsbar .obn-tick{background:#111!important;border-bottom:2px solid #D00000!important}
+#ob-newsbar .obn-label,#ob-newsbar .obn-break{background:#D00000!important}
+#ob-newsbar .obn-tag{color:#D00000!important}
+#ob-newsbar .obn-item b{color:#FF5A5A!important}
+.ogs-footer{background:#F6F6F6!important;color:#111!important;border-top:3px solid #D00000!important}
+.ogs-footer p,.ogs-footer li{color:#111!important}
+.ogs-footer a{color:#111!important;text-decoration:none}
+.ogs-footer a:hover{color:#D00000!important}
+.ogs-footer .ob-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.ogs-footer .ob-foot-logo img{display:block;width:240px;max-width:100%;height:auto}
+.ogs-footer .ob-foot-links{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15px;font-weight:600}
+.ogs-footer .ogs-footer-legal{border-top:1px solid #E0E0E0!important;font-size:13px;line-height:1.65;color:#444}
+/* Farb-Angleichung aller Seiten */
+section.vl-h{background-image:radial-gradient(circle at 80% 30%, #D00000 0px, rgba(47, 139, 255, 0) 48%), linear-gradient(135deg, #111111 0%, #111111 60%, #2A2A2A 100%)!important}
+p.vl-eye,a.vl-btn.s,button.ob-backtotop,p.w-place,div.jp-swiper-button-prev.swiper-button-prev,div.jp-swiper-button-next.swiper-button-next,p.e{color:#D00000!important}
+p.vl-eye,a.vl-btn.s,button.ob-backtotop,p.w-place,div.jp-swiper-button-prev.swiper-button-prev,div.jp-swiper-button-next.swiper-button-next,p.e{outline-color:#D00000!important}
+p.vl-lead,p.ph-l{color:#E6E6E6!important}
+p.vl-lead,p.ph-l{outline-color:#E6E6E6!important}
+section.vl-w,div.obi-hinweis.obi-hinweis-info,form.obi-filter,a.wbp,a.wbp.noskimlinks,div.w-day,span.vp-gone,div.wp-block-group.alignfull.has-background.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-69e483d2.wp-block-group-is-layout-constrained,div.wp-block-group.alignfull.has-background.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-5c6d6904.wp-block-group-is-layout-constrained,div.check-wrap.c8ekz0d5g.cadid3duc,div.check-wrap.cohxe09r2.cutvh5lag,div.check-wrap.cjna05rhv.cs97g4cfg,div.check-wrap.c2zdd4hmq.c5kudilqd,div.check-wrap.cxf8iqjq5.cy1tne3vf,div.check-wrap.cbgvskqgj.cpapa3v4q,div.check-wrap.cdnrua08d.czbw7a0xt,div.check-wrap.cz2jqy13s.ct8aiagnf,div.check-wrap.ca3e8ja6j.cdlcmrevk,div.check-wrap.caxptg4hb.cgholl2fv,div.check-wrap.cuv10ewqg.cjgv7ur6c,div.check-wrap.czuku7yxu.cj01zqxp6,div.check-wrap.cgnioraaw.cf9qxjyod,div.check-wrap.cumj0imud.c8t06qnqa,div.check-wrap.clqmfxwsi.crnn6coob,div.check-wrap.cc1l48d1x.cmcqbfdgw,div.check-wrap.cmuwvu1l3.cg9654c5j,div.check-wrap.ccwo3eefv.cioit6ljt,div.check-wrap.c2b3t7gur.c4h1eyhcc,div.check-wrap.c8v10wt4x.crwsmxjix,div.check-wrap.c6pw161cc.cyewpw1fq,div.check-wrap.c2jhhdplt.c498v4tas,div.check-wrap.c7ea4qvpv.cpgvg65mp,div.check-wrap.cp7r8u0j7.crdj19wl4,div.check-wrap.c6w4bf70e.c921td5tt,div.check-wrap.c40y0f6l8.ca81emtu4,div.check-wrap.cvtpwbmn7.ctrkygi6k,div.check-wrap.cpxlkj9x9.cx5ar3b54,div.check-wrap.cs0opef0z.cband33ty,div.check-wrap.c11ptucao.ctof9ni9p,div.check-wrap.ct70a0sjr.cey5hdcg3,div.check-wrap.cuusx92mz.cg64zv7d1,div.check-wrap.cbrkh2eoe.cy6uboif3,div.check-wrap.cm71pu9ir.cf8i2vgti,div.check-wrap.ce987nhma.cvpvctudm,div.check-wrap.cqmvxiqlq.cv3b6u5ql,div.check-wrap.c7r9uc8rr.cui9pv4in,div.check-wrap.cc40w2ool.cu2p9od1z,div.check-wrap.cpbhpdt84.cihus08ye,div.check-wrap.cyjz931n5.co4dsyzl0{background-color:#F6F6F6!important}
+article.vk,div.obi-tarif.obi-tarif-basis,div.obi-tarif.obi-tarif-plus,div.obi-tarif,div.obi-hinweis.obi-hinweis-info,label.obi-tarif,form.obi-filter,div.obm-schritt,div.obm-preis-box,fieldset.obm-fotos,fieldset.obm-anbieter,a.wb.noskimlinks,div.ogr-card.ogr-weather,div.w-day,div.wp-block-group.has-border-color.is-vertical.is-layout-flex.wp-container-core-group-is-layout-98be3714.wp-block-group-is-layout-flex,div.obs-premium-status{border-top-color:#E6E6E6!important}
+article.vk,div.obi-tarif.obi-tarif-basis,div.obi-tarif.obi-tarif-plus,div.obi-tarif,div.obi-hinweis.obi-hinweis-info,label.obi-tarif,form.obi-filter,div.obm-schritt,div.obm-preis-box,fieldset.obm-fotos,fieldset.obm-anbieter,a.wb.noskimlinks,div.ogr-card.ogr-weather,div.w-day,div.wp-block-group.has-border-color.is-vertical.is-layout-flex.wp-container-core-group-is-layout-98be3714.wp-block-group-is-layout-flex,div.obs-premium-status{border-bottom-color:#E6E6E6!important}
+article.vk,div.obi-tarif.obi-tarif-basis,div.obi-tarif.obi-tarif-plus,div.obi-tarif,div.obi-hinweis.obi-hinweis-info,label.obi-tarif,form.obi-filter,div.obm-schritt,div.obm-preis-box,fieldset.obm-fotos,fieldset.obm-anbieter,a.wb.noskimlinks,div.ogr-card.ogr-weather,div.w-day,div.wp-block-group.has-border-color.is-vertical.is-layout-flex.wp-container-core-group-is-layout-98be3714.wp-block-group-is-layout-flex,div.obs-premium-status{border-left-color:#E6E6E6!important}
+article.vk,div.obi-tarif.obi-tarif-basis,div.obi-tarif.obi-tarif-plus,div.obi-tarif,div.obi-hinweis.obi-hinweis-info,label.obi-tarif,form.obi-filter,div.obm-schritt,div.obm-preis-box,fieldset.obm-fotos,fieldset.obm-anbieter,a.wb.noskimlinks,div.ogr-card.ogr-weather,div.w-day,div.wp-block-group.has-border-color.is-vertical.is-layout-flex.wp-container-core-group-is-layout-98be3714.wp-block-group-is-layout-flex,div.obs-premium-status{border-right-color:#E6E6E6!important}
+a.vl-btn,button.oneradio-toggle,button.wc-block-components-button.wp-element-button.wc-block-components-drawer__close.contained,a.wc-block-components-button.wp-element-button.wc-block-mini-cart__footer-cart.is-style-outline.wp-block-woocommerce-mini-cart-cart-button-block,a.wc-block-components-button.wp-element-button.wc-block-mini-cart__footer-checkout.wp-block-woocommerce-mini-cart-checkout-button-block,a.ph-btn.p,a.obi-btn,span.obi-tarif-band,button.obi-btn,a.obm-btn.obm-btn-gold,button.obm-btn.obm-btn-gold,a.wbp.g,a.wbp.g.noskimlinks,a.act,a.b,a.wp-block-button__link.has-text-color.has-background.wp-element-button{background-color:#D00000!important}
+a.vl-btn.s,div.obi-tarif.obi-tarif-premium,label.obi-tarif.aktiv,div.obm-preis-box.top,a.obm-btn.obm-btn-gold,button.obm-btn.obm-btn-gold,div.mg-box,a.wp-block-button__link.has-text-color.has-border-color.wp-element-button{border-top-color:#D00000!important}
+a.vl-btn.s,div.obi-tarif.obi-tarif-premium,label.obi-tarif.aktiv,div.obm-preis-box.top,a.obm-btn.obm-btn-gold,button.obm-btn.obm-btn-gold,header.mg-mast,a.on,a.mg-more,a.wp-block-button__link.has-text-color.has-border-color.wp-element-button{border-bottom-color:#D00000!important}
+a.vl-btn.s,div.obi-tarif.obi-tarif-premium,label.obi-tarif.aktiv,div.obm-preis-box.top,a.obm-btn.obm-btn-gold,button.obm-btn.obm-btn-gold,a.wp-block-button__link.has-text-color.has-border-color.wp-element-button{border-left-color:#D00000!important}
+a.vl-btn.s,div.obi-tarif.obi-tarif-premium,label.obi-tarif.aktiv,div.obm-preis-box.top,a.obm-btn.obm-btn-gold,button.obm-btn.obm-btn-gold,a.wp-block-button__link.has-text-color.has-border-color.wp-element-button{border-right-color:#D00000!important}
+div.onx-box.onx-type-html,button.onx-close,div.onx-body,div.oga-rot,a.ph-btn.p,div.obi,h2.obi-h,div.obi-tarife.obi-tarife-gross,div.obi-tarif.obi-tarif-basis,span.obi-tp,a.obi-btn,div.obi-tarif.obi-tarif-plus,div.obi-tarif.obi-tarif-premium,span.obi-tarif-band,div.obi-tarife.obi-tarife-gross.obi-tarife-2,div.obi-tarif,button.obi-btn,div.obi-hinweis.obi-hinweis-info,form.obi-form,div.obi-tarife,label.obi-tarif.aktiv,label.obi-tarif,div.onx-slot.onx-align-center.onx-type-html,div.obi-zeile,div.obi-kopf,form.obi-filter,div.obm.obm-konto,div.obm-kopf,h2.obm-titel,a.obm-btn.obm-btn-gold,div.obm-leer,div.obm.obm-formular,form.obm-form,div.obm-zeile,fieldset.obm-fotos,div.obm-vorhanden,fieldset.obm-anbieter,label.obm-check,button.obm-btn.obm-btn-gold,a.wbp.g,a.wbp,h3.wbh,img.emoji,a.wbp.noskimlinks,a.wbp.g.noskimlinks,section.mg,nav.mg-nav,a.on,div.mg-in,div.mg-cover,article.mg-lead,a.mg-more,aside.mg-side,div.mg-pri,div.mg-sec,div.w-temp,p.w-desc,a.vp-btn,div.dm,div.g,a.b,a.wp-block-button__link.has-text-color.has-background.wp-element-button,h1.as-brand{color:#111111!important}
+div.onx-box.onx-type-html,button.onx-close,div.onx-body,div.oga-rot,a.ph-btn.p,div.obi,h2.obi-h,div.obi-tarife.obi-tarife-gross,div.obi-tarif.obi-tarif-basis,span.obi-tp,a.obi-btn,div.obi-tarif.obi-tarif-plus,div.obi-tarif.obi-tarif-premium,span.obi-tarif-band,div.obi-tarife.obi-tarife-gross.obi-tarife-2,div.obi-tarif,button.obi-btn,div.obi-hinweis.obi-hinweis-info,form.obi-form,div.obi-tarife,label.obi-tarif.aktiv,label.obi-tarif,div.onx-slot.onx-align-center.onx-type-html,div.obi-zeile,div.obi-kopf,form.obi-filter,div.obm.obm-konto,div.obm-kopf,h2.obm-titel,a.obm-btn.obm-btn-gold,div.obm-leer,div.obm.obm-formular,form.obm-form,div.obm-zeile,fieldset.obm-fotos,div.obm-vorhanden,fieldset.obm-anbieter,label.obm-check,button.obm-btn.obm-btn-gold,a.wbp.g,a.wbp,h3.wbh,img.emoji,a.wbp.noskimlinks,a.wbp.g.noskimlinks,section.mg,nav.mg-nav,a.on,div.mg-in,div.mg-cover,article.mg-lead,a.mg-more,aside.mg-side,div.mg-pri,div.mg-sec,div.w-temp,p.w-desc,a.vp-btn,div.dm,div.g,a.b,a.wp-block-button__link.has-text-color.has-background.wp-element-button,h1.as-brand{outline-color:#111111!important}
+button.onx-close,div.oneradio-bar,button.ob-backtotop,div.mg-top,header.mg-mast,div.mg-box,button.as-chip.on{background-color:#111111!important}
+img.oneradio-logo{background-color:#2A2A2A!important}
+hr.ob-torline{background-image:linear-gradient(90deg, #D00000 0px, #D00000 64px, #D00000 64px, #D00000 100%)!important}
+section.ph,div.wp-block-group.alignfull.has-text-color.has-background.wp-elements-1.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-4bb05705.wp-block-group-is-layout-constrained{background-image:linear-gradient(135deg, #111111 0%, #111111 45%, #2A2A2A 100%)!important}
+p.ph-e,ul.ph-t,div.mg-top{color:#FF6B6B!important}
+p.ph-e,ul.ph-t,div.mg-top{outline-color:#FF6B6B!important}
+div.obm-hero{background-image:linear-gradient(135deg, #111111, #2A2A2A)!important}
+p.mg-kick{color:#2A2A2A!important}
+p.mg-kick{outline-color:#2A2A2A!important}
+div.mg-pri,button.as-chip.on{border-top-color:#111111!important}
+div.ot-hero{background-image:linear-gradient(135deg, #111111, #D00000)!important}
+p.has-text-color.wp-block-paragraph{color:#FF8A8A!important}
+p.has-text-color.wp-block-paragraph{outline-color:#FF8A8A!important}
+button.as-chip.on{border-bottom-color:#111111!important}
+button.as-chip.on{border-left-color:#111111!important}
+button.as-chip.on{border-right-color:#111111!important}
+div.ban-ph{background-image:linear-gradient(135deg, #111111, #2A2A2A 55%, rgb(46, 196, 182))!important}
+
+a.vl-btn,button.oneradio-toggle,button.wc-block-components-button.wp-element-button.wc-block-components-drawer__close.contained,a.wc-block-components-button.wp-element-button.wc-block-mini-cart__footer-cart.is-style-outline.wp-block-woocommerce-mini-cart-cart-button-block,a.wc-block-components-button.wp-element-button.wc-block-mini-cart__footer-checkout.wp-block-woocommerce-mini-cart-checkout-button-block,a.ph-btn.p,a.obi-btn,span.obi-tarif-band,button.obi-btn,a.obm-btn.obm-btn-gold,button.obm-btn.obm-btn-gold,a.wbp.g,a.wbp.g.noskimlinks,a.act,a.b,a.wp-block-button__link.has-text-color.has-background.wp-element-button{color:#fff!important}
+
+/* Farb-Angleichung 2 */
+html body a.pl{color:#FF6B6B!important}
+html body button.chip.on,html body span.play.pbtn,html body a.obs-btn,html body span.obs-plan-badge,html body button.obps-btn,html body a.obps-btn,html body a.pk-pill.g,html body button.obp-btn.sm,html body a.obp-btn,html body a.wp-block-button__link.wp-element-button{background-color:#D00000!important}
+html body div.obhw,html body div.obs-plan,html body #obm-route,html body #obm-sw,html body form.obm-filter,html body a.obm-chip,html body a.obp-logo{border-top-color:#E6E6E6!important}
+html body div.obhw,html body div.obs-plan,html body #obm-route,html body #obm-sw,html body form.obm-filter,html body a.obm-chip,html body a.obp-logo{border-bottom-color:#E6E6E6!important}
+html body div.obhw,html body div.obs-plan,html body #obm-route,html body #obm-sw,html body form.obm-filter,html body a.obm-chip,html body a.obp-logo{border-left-color:#E6E6E6!important}
+html body div.obhw,html body div.obs-plan,html body #obm-route,html body #obm-sw,html body form.obm-filter,html body a.obm-chip,html body a.obp-logo{border-right-color:#E6E6E6!important}
+html body a.obs-btn.obs-btn-ghost,html body p.pk-eye,html body b.obp-ini,html body a.ph-btn.s,html body a.noskimlinks,html body a.wp-block-button__link.wp-element-button,html body a.sd-link-color{color:#D00000!important}
+html body a.obs-btn.obs-btn-ghost,html body div.obs-plan.obs-plan-premium,html body div.obs-plan.obs-plan-premium.obs-plan-best,html body a.pk-pill.g,html body a.wp-block-button__link.wp-element-button{border-top-color:#D00000!important}
+html body a.obs-btn.obs-btn-ghost,html body div.obs-plan.obs-plan-premium,html body div.obs-plan.obs-plan-premium.obs-plan-best,html body a.pk-pill.g,html body a.wp-block-button__link.wp-element-button{border-bottom-color:#D00000!important}
+html body a.obs-btn.obs-btn-ghost,html body div.obs-plan.obs-plan-premium,html body div.obs-plan.obs-plan-premium.obs-plan-best,html body a.pk-pill.g,html body a.wp-block-button__link.wp-element-button{border-left-color:#D00000!important}
+html body a.obs-btn.obs-btn-ghost,html body div.obs-plan.obs-plan-premium,html body div.obs-plan.obs-plan-premium.obs-plan-best,html body a.pk-pill.g,html body a.wp-block-button__link.wp-element-button{border-right-color:#D00000!important}
+html body #obm-s,html body #obm-z,html body #obm-t{border-top-color:#2A2A2A!important}
+html body #obm-s,html body #obm-z,html body #obm-t{border-bottom-color:#2A2A2A!important}
+html body #obm-s,html body #obm-z,html body #obm-t{border-left-color:#2A2A2A!important}
+html body #obm-s,html body #obm-z,html body #obm-t{border-right-color:#2A2A2A!important}
+html body #obm-sw,html body div.obm.obm-markt,html body form.obm-filter,html body button.obm-btn,html body details.obm-mehr,html body div.obm-mehr-inhalt,html body div.obm-chips,html body a.obm-chip,html body p.obm-zahl,html body button.obps-btn,html body div.obps-price,html body a.obps-btn,html body a.pk-pill.g,html body a.obp-logo,html body main.wp-block-group.is-layout-flow.wp-block-group-is-layout-flow,html body div.entry-content.alignfull.ogs-full.wp-block-post-content.is-layout-flow.wp-block-post-content-is-layout-flow,html body div.wp-block-group.alignfull.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-1f73e06b.wp-block-group-is-layout-constrained,html body div.wp-block-columns.are-vertically-aligned-center.is-layout-flex.wp-container-core-columns-is-layout-7387b849.wp-block-columns-is-layout-flex,html body div.wp-block-column.is-vertically-aligned-center.is-layout-flow.wp-block-column-is-layout-flow,html body figure.wp-block-image.size-large.has-custom-border,html body img.wp-image-289886,html body p.wp-block-paragraph,html body div.wp-block-buttons.is-layout-flex.wp-block-buttons-is-layout-flex,html body div.wp-block-button,html body div.wp-block-button.is-style-outline.is-style-outline--2,html body div.wp-block-group.alignfull.has-background.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-423fc9ac.wp-block-group-is-layout-constrained,html body p.has-text-align-center.wp-block-paragraph,html body div.wp-block-group.alignfull.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-1410371d.wp-block-group-is-layout-constrained,html body div.sharedaddy.sd-sharing-enabled,html body div.robots-nocontent.sd-block.sd-social.sd-social-icon-text.sd-sharing,html body div.sd-content,html body li.share-facebook,html body li.share-x,html body li.share-end,html body p.share-customize-link,html body div.sharedaddy.sd-block.sd-like.jetpack-likes-widget-wrapper.jetpack-likes-widget-loaded,html body div.likes-widget-placeholder.post-likes-widget-placeholder,html body span.button,html body iframe.post-likes-widget.jetpack-likes-widget,html body span.sd-text-color{color:#111111!important}
+html body #obm-sw,html body section.pk-w,html body div.wp-block-group.alignfull.has-background.has-global-padding.is-layout-constrained.wp-container-core-group-is-layout-423fc9ac.wp-block-group-is-layout-constrained{background-color:#F6F6F6!important}
+html body button.obm-btn{border-top-color:#111111!important}
+html body button.obm-btn{border-bottom-color:#111111!important}
+html body button.obm-btn{border-left-color:#111111!important}
+html body button.obm-btn{border-right-color:#111111!important}
+html body span.cur,html body b.obp-ini{background-color:#111111!important}
+html body p.pk-lead{color:#E6E6E6!important}
+html body button.chip.on,html body span.play.pbtn,html body a.obs-btn,html body span.obs-plan-badge,html body button.obps-btn,html body a.obps-btn,html body a.pk-pill.g,html body button.obp-btn.sm,html body a.obp-btn,html body a.wp-block-button__link.wp-element-button{color:#fff!important}
+
+
+/* Menue: Platz fuer Abos, Handymenue lesbar */
+body .ogs-header .ogs-navbar nav.primary-menu .wp-block-navigation__container{column-gap:23px}
+body .ogs-header .ogs-navbar nav.primary-menu .wp-block-navigation__responsive-container.is-menu-open{background:#fff!important;color:#111!important}
+body .ogs-header .ogs-navbar nav.primary-menu button.wp-block-navigation__responsive-container-close,body .ogs-header .ogs-navbar nav.primary-menu button.wp-block-navigation__responsive-container-close svg{color:#111!important;fill:#111!important}
