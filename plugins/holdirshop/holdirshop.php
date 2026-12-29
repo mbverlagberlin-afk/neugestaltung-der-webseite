@@ -2,14 +2,14 @@
 /**
  * Plugin Name: HolDirShop
  * Description: Aussehen und Name des Shops HolDirShop (/shop/): Kopf mit Logo und Menü auf allen Shopseiten, Startbereich, Ansicht für die Android-App. Produkte, Warenkorb und Bezahlung verwaltet weiter WooCommerce.
- * Version: 1.4.0
+ * Version: 1.4.1
  * Author: OneBerlinMedia
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const HDS_VERSION = '1.4.0';
+const HDS_VERSION = '1.4.1';
 
 function hds_ist_liste() {
 	return function_exists( 'is_shop' ) && is_shop() && ! is_search() && ! is_paged();
@@ -88,8 +88,12 @@ function hds_kopf() {
 
 /** Produktseite: im Kaufbereich nur der erste Absatz, der ganze Text steht darunter in der Beschreibung. */
 add_filter( 'render_block_woocommerce/product-summary', function ( $html ) {
-	if ( ! hds_ist_shop() || ! is_product() || substr_count( $html, '<p' ) < 2 ) { return $html; }
-	return preg_replace( '#</p>.*</p>#s', '</p><p><a class="hds-mehr" href="#tab-title-description">Alle Angaben zum Produkt</a></p>', $html, 1 );
+	if ( ! hds_ist_shop() || ! is_product() ) { return $html; }
+	// Nur den Text selbst kürzen: Bei Büchern stehen Autor und Format im selben Block davor.
+	return preg_replace_callback( '#(<div class="wc-block-components-product-summary[^>]*>)(.*?)(</div>)#s', function ( $m ) {
+		if ( substr_count( $m[2], '<p' ) < 2 ) { return $m[0]; }
+		return $m[1] . substr( $m[2], 0, strpos( $m[2], '</p>' ) + 4 ) . '<p><a class="hds-mehr" href="#tab-title-description">Alle Angaben zum Produkt</a></p>' . $m[3];
+	}, $html, 1 );
 }, 20 );
 add_filter( 'render_block_woocommerce/add-to-cart-form', function ( $html ) { return preg_replace( '#Size Guide\s*</a>#', 'Größentabelle</a>', $html ); }, 20 );
 
@@ -130,5 +134,8 @@ add_filter( 'pre_option_wcpay_multi_currency_enable_auto_currency', function () 
 add_filter( 'wcpay_multi_currency_override_selected_currency', function () { return 'EUR'; }, 99 );
 
 // ---- Abos anlegen und Preise einstellen ----
-if ( ! class_exists( 'OBM_Abos' ) ) { require __DIR__ . '/bereich-abos.php'; }
-OBM_Abos::bereich( 'shop', array( 'name' => 'HolDirShop', 'seite' => '/shop/' ) );
+// Nur auf der Testkopie: Auf der echten Webseite wird bereich-abos.php nicht mit ausgeliefert.
+if ( is_readable( __DIR__ . '/bereich-abos.php' ) ) {
+	if ( ! class_exists( 'OBM_Abos' ) ) { require __DIR__ . '/bereich-abos.php'; }
+	OBM_Abos::bereich( 'shop', array( 'name' => 'HolDirShop', 'seite' => '/shop/' ) );
+}
