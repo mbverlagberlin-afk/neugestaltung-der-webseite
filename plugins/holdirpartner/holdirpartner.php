@@ -1,15 +1,15 @@
 <?php
 /**
  * Plugin Name: OneBerlinPartner
- * Description: Aussehen und Name des Affiliate-Programms OneBerlinPartner (/partner/, früher AffiNetOne): Kopf mit Menü, Farben, Weiterleitung der alten Adresse, Ansicht für die Android-App. Konten, Tracking, Provisionen und Abos verwaltet weiter „AffiNetOne Netzwerk“.
- * Version: 1.2.0
+ * Description: Aussehen und Name des Affiliate-Programms OneBerlinPartner (/partner/, früher AffiNetOne): Kopf mit Logo und Menü, Farben, Weiterleitung der alten Adresse, Ansicht für die Android-App. Konten, Tracking, Provisionen und Abos verwaltet weiter „AffiNetOne Netzwerk“.
+ * Version: 1.3.0
  * Author: OneBerlinMedia
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const HDP_VERSION = '1.2.0';
+const HDP_VERSION = '1.3.0';
 
 /** Pfad der aufgerufenen Seite, ohne Fragezeichen-Teil und Schrägstriche am Rand. */
 function hdp_pfad() {
@@ -98,12 +98,20 @@ add_action( 'wp_head', function () {
 	<?php
 }, 1 );
 
+/** Logo auch im Browser-Tab und in der Vorschau beim Teilen, nur auf den Seiten des Netzwerks. */
+add_filter( 'get_site_icon_url', function ( $url ) { return ! is_admin() && hdp_ist_netzwerk() ? plugins_url( 'symbol.webp', __FILE__ ) : $url; }, 99 );
+add_filter( 'jetpack_open_graph_tags', function ( $t ) {
+	if ( ! hdp_ist_netzwerk() ) { return $t; }
+	unset( $t['og:image:secure_url'] );
+	return array_merge( $t, array( 'og:image' => plugins_url( 'symbol.webp', __FILE__ ), 'og:image:width' => 512, 'og:image:height' => 512, 'og:image:alt' => 'OneBerlinPartner' ) );
+}, 99 );
+
 function hdp_kopf() {
 	$menue = '';
 	foreach ( hdp_seiten() as $ziel => $name ) {
 		$menue .= '<a href="' . esc_url( home_url( '/' . $ziel . '/' ) ) . '"' . ( hdp_pfad() === $ziel ? ' aria-current="page"' : '' ) . '>' . esc_html( $name ) . '</a>';
 	}
-	return '<div class="hdp-bar"><div class="hdp-w"><a class="hdp-logo" href="' . esc_url( home_url( '/partner/' ) ) . '">OneBerlinPartner</a><nav aria-label="Affiliate-Programm">' . $menue . '</nav></div></div>';
+	return '<div class="hdp-bar"><div class="hdp-w"><a class="hdp-logo" href="' . esc_url( home_url( '/partner/' ) ) . '"><img src="' . esc_url( plugins_url( 'logo.webp', __FILE__ ) . '?v=' . HDP_VERSION ) . '" alt="" width="64" height="64">OneBerlinPartner</a><nav aria-label="Affiliate-Programm">' . $menue . '</nav></div></div>';
 }
 
 /** Direkt unter dem Kopf der Webseite einsetzen, auf jeder Seite des Netzwerks gleich. */
