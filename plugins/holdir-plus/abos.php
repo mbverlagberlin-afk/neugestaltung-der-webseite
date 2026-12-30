@@ -1,5 +1,9 @@
-<?php // Alte Links auf die frühere Seite „Abos“ führen zu HolDir Plus, solange es keine eigene Seite „Abos“ gibt.
+<?php // Seiten, die es nicht mehr gibt. Alte Links, auch aus den Apps, führen zum passenden Ziel statt auf eine Fehlerseite.
 if (!defined('ABSPATH')) exit;
+const HDP_ALT = array('holdir-plus' => '/', 'oneberlin-plus' => '/', 'abos' => '/', 'services' => '/', 'premium' => '/stream/', 'immobilien/objekte' => '/immobilien/');
 add_action('template_redirect', function () {
-    $p = get_page_by_path('abos'); if (hdp_url() && !($p && $p->post_status === 'publish') && preg_match('~^/abos/?$~', (string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH))) { wp_safe_redirect(hdp_url(), 301); exit; }
-}, 1);
+    $pfad = trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    if (!isset(HDP_ALT[$pfad]) || is_page()) return;
+    $rest = 'immobilien/objekte' === $pfad ? (string) wp_unslash($_SERVER['QUERY_STRING'] ?? '') : '';
+    wp_safe_redirect(home_url(HDP_ALT[$pfad]) . ($rest !== '' ? '?' . $rest : ''), 301); exit;
+}, -2000);

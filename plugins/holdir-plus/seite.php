@@ -38,8 +38,8 @@ foreach (array('woocommerce_login_redirect', 'woocommerce_registration_redirect'
 
 // Im Kundenkonto steht der eigene Stand.
 add_action('woocommerce_account_dashboard', function () {
-    if (!hdp_url()) return; $uid = get_current_user_id(); $on = hdp_active($uid); if (!$on && !hdp_verkauf()) return; $l = hdp_left($uid);
-    echo '<div style="border:1px solid #ddd;border-left:5px solid #d00000;border-radius:12px;padding:18px 20px;margin:20px 0"><strong style="font-size:18px">HolDir Plus</strong><p style="margin:6px 0 10px">' . esc_html($on ? 'Aktiv bis ' . wp_date('d.m.Y', hdp_until($uid)) . '. Top-Anzeigen: ' . hdp_times($l['plus:top']) . '. Immobilien-Premium: ' . hdp_times($l['plus:immo']) . '.' : 'Ein Jahr ohne Werbung, mit Top-Anzeigen und Immobilien-Premium für ' . hdp_price() . '.') . '</p><a href="' . esc_url(hdp_url()) . '">' . ($on ? 'Vorteile ansehen' : 'HolDir Plus kennenlernen') . '</a></div>';
+    $uid = get_current_user_id(); $on = hdp_active($uid); if (!$on && !(hdp_url() && hdp_verkauf())) return; $l = hdp_left($uid);
+    echo '<div style="border:1px solid #ddd;border-left:5px solid #d00000;border-radius:12px;padding:18px 20px;margin:20px 0"><strong style="font-size:18px">HolDir Plus</strong><p style="margin:6px 0 10px">' . esc_html($on ? 'Aktiv bis ' . wp_date('d.m.Y', hdp_until($uid)) . '. Top-Anzeigen: ' . hdp_times($l['plus:top']) . '. Immobilien-Premium: ' . hdp_times($l['plus:immo']) . '.' : 'Ein Jahr ohne Werbung, mit Top-Anzeigen und Immobilien-Premium für ' . hdp_price() . '.') . '</p>' . (hdp_url() ? '<a href="' . esc_url(hdp_url()) . '">' . ($on ? 'Vorteile ansehen' : 'HolDir Plus kennenlernen') . '</a>' : '') . '</div>';
 });
 
 /** Statt des Sammelpakets: jeder Bereich mit seinen eigenen Abos. Wer Plus noch hat, sieht oben seinen Stand. */
